@@ -5,8 +5,25 @@ autonomy:
 scope:
   repositories: []
   allowed_paths:
-    - src/
-    - tests/
+    - packages/ui/src/
+    - packages/ui/tests/
+    - apps/web/src/app/page.tsx
+    - apps/web/src/app/globals.css
+    - apps/web/src/app/citizen/
+    - apps/web/src/app/business/
+    - apps/web/src/app/assessment/
+    - apps/web/src/app/services/
+    - packages/engine/src/
+    - packages/engine/tests/
+    - packages/engine/prompts/
+    - packages/knowledge/src/
+    - packages/knowledge/tests/
+    - packages/knowledge/data/
+    - knowledge-vault/
+    - packages/api/src/
+    - packages/api/tests/
+    - apps/web/src/app/api/
+    - tests/integration/
     - README.md
   protected_paths:
     - .github/

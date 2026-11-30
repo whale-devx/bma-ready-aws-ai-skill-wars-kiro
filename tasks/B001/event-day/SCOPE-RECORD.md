@@ -1,6 +1,6 @@
 # B001 scope record
 
-Status: draft for MOB confirmation. Prepared 2026-11-30 (Bangkok, UTC+07:00). Nothing here is approved until MOB records the decision on MOB-01.
+Status: approved by MOB (`whale-devx`) on 2026-11-30 at 11:10 Bangkok time (UTC+07:00), for MOB-01 ([#1](https://github.com/whale-devx/bma-ready-aws-ai-skill-wars-kiro/issues/1)). Prepared the same day.
 
 ## What changed from the original scope
 
@@ -12,7 +12,7 @@ None reported. The operator stated on 2026-11-30 that the organizer announced no
 - Fabricated outcome data is prohibited, including preassigned AI predictions and hardcoded outputs. Test doubles stay under `tests/` paths and never reach a runtime or demo path.
 - Deliverables: GitHub repository, Kiro Activity Log as JSON, backup video of at most three minutes (using it costs five points), and a pitch deck with at most eight content slides.
 
-## P0 journey (proposed, needs MOB confirmation)
+## P0 journey (approved)
 
 Café and restaurant readiness for a fixed food premises in Ratchathewi, using the two official routes in the [contract](../../../contracts/public.md):
 
@@ -35,7 +35,13 @@ P1 (not P0): export of the checklist (FR-10).
 | U004-01, U004-02, U004-03 | @whale-devx |
 | DEMO-01 to DEMO-04 | All four, with the lead function from each card |
 
-## Open decisions
+## Event repository
 
-- MOB confirms or replaces the proposed P0 journey.
-- MOB records whether this repository, which also held the preparation workspace, is acceptable as the event repository. Its single root commit is dated 2026-11-30T10:05:16+07:00, after 09:45. See the MOB-01 comment for details.
+- Repository: https://github.com/whale-devx/bma-ready-aws-ai-skill-wars-kiro (public, default branch `main`).
+- Root commit: `57191f596cde0c7f65e758f966817a1db53d075d`, author and committer time 2026-11-30T10:05:16+07:00. It is the only root, and every reachable commit is dated after 09:45.
+- No `.env.local` and no old `.git` are tracked.
+- Decision: MOB (`whale-devx`) chose this repository as the event repository on 2026-11-30. It also holds the preparation workspace that was imported at 10:21. The organizer can review that history; it has not been rewritten.
+
+## Still open
+
+- The organizer's on-site brief: the team reports no changes. Record any later announcement here and on MOB-01.
