@@ -1,22 +1,35 @@
-import type { AnswerKey, Invoke, InvokeResult, ItemDef, KiroPrompt, Source } from "../src/contract";
-import standIn from "./fixtures/rules.provisional.json";
+import type {
+  AnswerKey,
+  Invoke,
+  InvokeResult,
+  KiroPrompt,
+  LoadCatalogResult,
+  LoadRulesResult,
+  Mode,
+  ServiceId,
+} from "../src/contract";
+import approved from "./fixtures/rules.json";
 
 /**
  * Test mode label. Every test in this suite uses a scripted fake invoke; none calls a model.
- * Swap the import above to "./fixtures/rules.json" when MOB places the approved double.
+ * Rules and catalog data come from the MOB-approved U002 test double (MOB-02).
  */
-export const TEST_MODE = "fake-invoke, stand-in fixture (unapproved)";
+export const TEST_MODE = "fake-invoke, MOB-approved test double";
 
-export interface RulesFixture {
-  catalogRevision: string;
-  dataStatus: string;
-  reviewed: boolean;
-  sources: Source[];
-  items: ItemDef[];
+export type RulesVariant = "reviewed" | "partial";
+
+/** The approved U002 test double, typed against the engine's contract copy. */
+export interface EngineFixture {
+  loadRules: Record<RulesVariant, Record<ServiceId, LoadRulesResult>> & {
+    failing: LoadRulesResult;
+  };
+  loadCatalog: { success: LoadCatalogResult; failing: LoadCatalogResult };
+  invoke: Record<"classify" | "explain", Record<"success" | "failure" | "timeout", InvokeResult>>;
+  mode: Mode;
 }
 
-export function loadRulesFixture(): RulesFixture {
-  return standIn as unknown as RulesFixture;
+export function loadFixture(): EngineFixture {
+  return approved as unknown as EngineFixture;
 }
 
 export interface FakeInvoke extends Invoke {
