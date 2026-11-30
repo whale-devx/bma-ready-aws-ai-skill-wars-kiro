@@ -199,7 +199,11 @@ export function AssessmentIntake({
           situationRef={situationRef}
           onChange={setSituation}
           onUseExample={() => {
-            setDraft((d) => clearStalePicks({ ...d, situation: copy.exampleText }));
+            setDraft((d) => ({
+              ...d,
+              situation: copy.exampleText,
+              declarations: { ...copy.exampleDeclarations },
+            }));
             situationRef.current?.focus();
           }}
           onSubmit={onSubmit("describe")}

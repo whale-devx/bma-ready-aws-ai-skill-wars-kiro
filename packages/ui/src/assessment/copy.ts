@@ -17,7 +17,16 @@ export const copy = {
     `ข้อความยาวเกิน ${n(SITUATION_MAX)} ตัวอักษร (ตอนนี้ ${n(count)}) กรุณาตัดออก ${n(count - SITUATION_MAX)} ตัวอักษร`,
   exampleTitle: "ตัวอย่าง (แก้ไขได้)",
   exampleHint: "ตัวอย่างนี้เป็นเพียงข้อความตั้งต้น ไม่มีผลการตรวจล่วงหน้า",
-  exampleText: "ร้านกาแฟเล็ก ๆ ในซอยรางน้ำ เขตราชเทวี ขายเครื่องดื่มและขนม มีที่นั่งไม่เกิน 10 ที่",
+  exampleText:
+    "ร้านกาแฟเล็ก ๆ ในซอยรางน้ำ เขตราชเทวี ขายเครื่องดื่มและขนม มีที่นั่งไม่เกิน 10 ที่ พื้นที่ร้านทั้งหมด 40 ตารางเมตร ฉันเป็นคนไทย เปิดร้านในนามบุคคลธรรมดาและจะไปยื่นเรื่องที่สำนักงานเขตด้วยตนเอง ตอนนี้มีบัตรประจำตัวประชาชน สำเนาทะเบียนบ้านของฉัน และสัญญาเช่าพื้นที่ร้านแล้ว แต่ยังไม่มีใบรับรองแพทย์และยังไม่ได้อบรมสุขาภิบาลอาหาร",
+  /** Checklist declarations that match the example text. Editing the text clears them. */
+  exampleDeclarations: {
+    "thai-id-card": "declared",
+    "house-registration-applicant": "declared",
+    "premises-right-evidence": "declared",
+    "medical-certificate": "missing",
+    "food-hygiene-training": "missing",
+  } as Record<string, "declared" | "missing">,
   useExample: "ใช้ตัวอย่างนี้",
   submit: "ตรวจความพร้อม",
   // S04
