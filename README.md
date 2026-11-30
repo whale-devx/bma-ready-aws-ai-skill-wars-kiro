@@ -50,7 +50,7 @@ This workspace uses Neon Postgres for the source registry and a private `uploads
 BMA_LIVE_ASSESS=1 BMA_DEVELOPER_MODE=1 bun run dev --hostname 127.0.0.1 --port 3100
 ```
 
-Unit tests use a synthetic model and never call Kiro. Only a run with this switch on counts as live Kiro evidence.
+Each Kiro call has a 45-second deadline by default. Set `BMA_KIRO_TIMEOUT_MS` (1000 to 120000) to change it. Unit tests use a synthetic model and never call Kiro. Only a run with this switch on counts as live Kiro evidence.
 ## Developer Mode trace
 Developer Mode is for the presenter on the demo machine. It is off by default. When off, `POST /api/assess` sends no `x-request-id` header and `GET /api/dev/trace/:requestId` returns 404.
 

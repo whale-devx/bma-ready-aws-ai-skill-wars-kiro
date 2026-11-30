@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createApp } from "../src/app";
 import type { AssessSuccess, InvokePort } from "../src/assess/types";
-import { createLiveAssess } from "../src/compose";
+import { createLiveAssess, kiroTimeoutMs } from "../src/compose";
 import { TraceStore } from "../src/trace/trace";
 
 const TEXT = "ฉันเป็นคนไทย จะเปิดร้านอาหารที่เขตราชเทวี ในนามตัวเอง และจะไปยื่นเรื่องเอง";
@@ -107,5 +107,51 @@ describe("live composition with a synthetic model (not live Kiro)", () => {
     const res = await post(app, { situation: TEXT, answers: { area_sqm: "120" } });
     const id = res.headers.get("x-request-id") as string;
     expect(traces.get(id)?.kiroCalls).toBe(2);
+  });
+});
+
+describe("kiroTimeoutMs", () => {
+  it("defaults to 45 s and accepts only a bounded integer", () => {
+    expect(kiroTimeoutMs(undefined)).toBe(45_000);
+    expect(kiroTimeoutMs("60000")).toBe(60_000);
+    expect(kiroTimeoutMs("10")).toBe(45_000);
+    expect(kiroTimeoutMs("999999")).toBe(45_000);
+    expect(kiroTimeoutMs("abc")).toBe(45_000);
+  });
+});
+
+describe("failure rehearsals through the composition (synthetic)", () => {
+  const withArea = { situation: TEXT, answers: { area_sqm: "120" } };
+  it("returns 503 when the rule registry cannot load, after classify only", async () => {
+    const log: string[] = [];
+    const store = {
+      loadCatalog: async () => ({ ok: false as const }),
+      loadRules: async () => ({ ok: false as const }),
+    };
+    const app = createApp({
+      assess: createLiveAssess({ invoke: syntheticInvoke(log), store }),
+      expectedMode: "live",
+    });
+    const res = await post(app, withArea);
+    expect(res.status).toBe(503);
+    expect(await res.json()).toMatchObject({
+      error: { code: "assessment_unavailable", retryable: true },
+    });
+    expect(log).toEqual(["classify"]);
+  });
+
+  it("returns 504 when Kiro times out at explain, with no further call", async () => {
+    const log: string[] = [];
+    const base = syntheticInvoke(log);
+    const invoke: InvokePort = async (p) => {
+      if (p.stage !== "explain") return base(p);
+      log.push("explain");
+      return { ok: false, reason: "timeout" };
+    };
+    const app = createApp({ assess: createLiveAssess({ invoke }), expectedMode: "live" });
+    const res = await post(app, withArea);
+    expect(res.status).toBe(504);
+    expect(await res.json()).toMatchObject({ error: { code: "timeout", retryable: true } });
+    expect(log).toEqual(["classify", "explain"]);
   });
 });
