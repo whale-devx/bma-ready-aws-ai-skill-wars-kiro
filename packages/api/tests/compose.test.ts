@@ -108,3 +108,46 @@ describe("live composition with a synthetic model (not live Kiro)", () => {
     expect(traces.get(id)?.kiroCalls).toBe(2);
   });
 });
+
+describe("six-step trace through the composition (synthetic model)", () => {
+  it("records every step with rule and source IDs and no resident text", async () => {
+    const traces = new TraceStore();
+    const app = createApp({
+      assess: createLiveAssess({ invoke: syntheticInvoke([]) }),
+      expectedMode: "live",
+      traces,
+    });
+    const res = await post(app, { situation: TEXT, answers: { area_sqm: "200.01" } });
+    const t = traces.get(res.headers.get("x-request-id") as string);
+    expect(t?.steps.map((s) => s.step)).toEqual([
+      "classify",
+      "retrieve",
+      "analyze",
+      "decide",
+      "generate",
+      "validate",
+    ]);
+    expect(t?.steps.every((s) => s.status === "ok")).toBe(true);
+    expect(t?.steps[1]?.ids.length).toBeGreaterThan(0);
+    expect(t?.kiroCalls).toBe(2);
+    expect(JSON.stringify(t)).not.toContain("ราชเทวี");
+  });
+
+  it("records the failed step for a registry failure", async () => {
+    const traces = new TraceStore();
+    const { failingStore } = await import("../src/compose");
+    const app = createApp({
+      assess: createLiveAssess({ invoke: syntheticInvoke([]), store: failingStore }),
+      expectedMode: "live",
+      traces,
+    });
+    const res = await post(app, { situation: TEXT, answers: { area_sqm: "120" } });
+    expect(res.status).toBe(503);
+    const t = traces.get(res.headers.get("x-request-id") as string);
+    expect(t?.steps[1]).toMatchObject({
+      step: "retrieve",
+      status: "failed",
+      reason: "rules_unavailable",
+    });
+  });
+});

@@ -2,7 +2,13 @@ export { buildClassifyPayload, CLASSIFY_PROMPT_VERSION } from "../prompts/classi
 export type { ExplainInput, ExplainItem } from "../prompts/explain";
 export { buildExplainPayload, EXPLAIN_PROMPT_VERSION } from "../prompts/explain";
 export { formatAreaMicro, parseAreaMicro } from "./area";
-export type { AssessDeps, ExpectedAssessment } from "./assess";
+export type {
+  AssessDeps,
+  ExpectedAssessment,
+  TraceReport,
+  TraceSink,
+  TraceStepName,
+} from "./assess";
 export { assess } from "./assess";
 export type { ClassifyResult, ExtractedFacts } from "./classify";
 export { classifySituation, parseClassifyOutput } from "./classify";
