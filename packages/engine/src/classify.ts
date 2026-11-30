@@ -35,24 +35,24 @@ const FACT_KEYS = [
 
 const MAX_EVIDENCE = 400;
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
+export function isPlainObject(value: unknown): value is Record<string, unknown> {
   if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
   const proto = Object.getPrototypeOf(value);
   return proto === Object.prototype || proto === null;
 }
 
-function hasExactKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
+export function hasExactKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
   const own = Object.keys(value);
   return own.length === keys.length && keys.every((key) => Object.hasOwn(value, key));
 }
 
 /** Collapses whitespace so quotes survive JSON escaping and line wrapping. */
-function normalizeText(text: string): string {
+export function normalizeText(text: string): string {
   return text.normalize("NFC").replace(/\s+/gu, " ").trim();
 }
 
 /** Accepts an object or a JSON string, optionally wrapped in one code fence. */
-function coerceJson(raw: RawModelValue): unknown {
+export function coerceJson(raw: RawModelValue): unknown {
   if (typeof raw !== "string") return raw;
   const fenced = /^\s*```(?:json)?\s*([\s\S]*?)\s*```\s*$/i.exec(raw);
   try {

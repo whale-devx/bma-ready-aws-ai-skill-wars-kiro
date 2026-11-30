@@ -1,4 +1,4 @@
-import { buildExplainPayload, type ExplainItem } from "../prompts/explain";
+import { buildExplainPayload, type ExplainInput, type ExplainItem } from "../prompts/explain";
 import { formatAreaMicro } from "./area";
 import type {
   AssessPorts,
@@ -12,6 +12,7 @@ import type {
   VerifiedFacts,
 } from "./contract";
 import { INCOMPLETE_NOTICE, NOT_READY_NOTICE, READY_NOTICE } from "./copy";
+import { buildCandidate, parseExplainOutput } from "./explain";
 import { errorBody, runIntake } from "./intake";
 
 /** What the deterministic stage expects the explanation to say. Supplied by the composition. */
@@ -50,17 +51,6 @@ function readItemIds(req: { declaredItems?: unknown; answers?: unknown }): Ids {
   }
   if (missing.some((id) => (declared as string[]).includes(id))) return null;
   return { declared: declared as string[], missing };
-}
-
-/** Accepts an object or a JSON string, optionally wrapped in one code fence. */
-function coerceJson(raw: unknown): unknown {
-  if (typeof raw !== "string") return raw;
-  const fenced = /^\s*```(?:json)?\s*([\s\S]*?)\s*```\s*$/i.exec(raw);
-  try {
-    return JSON.parse(fenced ? (fenced[1] ?? "") : raw);
-  } catch {
-    return null;
-  }
 }
 
 const fail = (reason: "timeout" | "failure"): ErrorBody =>
@@ -166,7 +156,7 @@ export async function assess(
     });
   }
   const usedSources = new Set(items.flatMap((i) => i.sourceIds));
-  const payload = buildExplainPayload({
+  const explainInput: ExplainInput = {
     serviceId,
     status: expected.status,
     dataStatus: rules.dataStatus,
@@ -175,7 +165,8 @@ export async function assess(
     sources: rules.sources
       .filter((s) => usedSources.has(s.id))
       .map((s) => ({ id: s.id, title: s.title })),
-  });
+  };
+  const payload = buildExplainPayload(explainInput);
 
   let invoked: Awaited<ReturnType<AssessPorts["invoke"]>>;
   try {
@@ -185,13 +176,26 @@ export async function assess(
   }
   if (!invoked.ok) return fail(invoked.reason);
 
+  // The model may return only a reason and source IDs per item. Anything else is a 503.
+  const explanations = parseExplainOutput(invoked.value, items);
+  if (!explanations) return errorBody("assessment_unavailable");
+  const candidate = buildCandidate(explainInput, rules, explanations);
+
   let vetted: ReturnType<AssessPorts["validateAssessment"]>;
   try {
-    vetted = ports.validateAssessment(coerceJson(invoked.value), { facts, rules, request });
+    vetted = ports.validateAssessment(candidate, { facts, rules, request });
   } catch {
     return errorBody("assessment_unavailable");
   }
   if (!vetted.ok) return errorBody("assessment_unavailable");
+  // Code owns the route, status and questions; a vetted value that disagrees is refused.
+  if (
+    vetted.value.serviceId !== serviceId ||
+    vetted.value.status !== expected.status ||
+    vetted.value.questions.length > 0
+  ) {
+    return errorBody("assessment_unavailable");
+  }
   if (ports.mode !== "live" && vetted.value.status === "ready") {
     return errorBody("assessment_unavailable");
   }

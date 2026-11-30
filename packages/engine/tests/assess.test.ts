@@ -7,10 +7,10 @@ import type {
   RuleSet,
   ServiceId,
   Source,
-  ValidationContext,
   ValidationResult,
+  VettedAssessment,
 } from "../src/contract";
-import { classifyReply, ok, scriptedInvoke } from "./support";
+import { classifyReply, explainEcho, explainInputOf, ok, scriptedInvoke } from "./support";
 
 const NOTIFY: ServiceId = "food-premises-notification";
 const LICENSE: ServiceId = "food-premises-license";
@@ -63,25 +63,6 @@ const deps: AssessDeps = {
       })),
   }),
 };
-/** Echoes what the model would return: the data in the explain payload, with reasons added. */
-function modelEcho(ctx: ValidationContext, status = "not_ready") {
-  const rules = ctx.rules;
-  return {
-    serviceId: rules.serviceId,
-    status,
-    questions: [],
-    checklist: rules.rules.map((r) => ({
-      id: r.item.id,
-      label: r.item.label,
-      reason: "จำเป็นต้องใช้",
-      required: r.required,
-      sourceIds: r.item.sourceIds,
-      state: "unconfirmed",
-    })),
-    sources: rules.sources.map((s) => ({ id: s.id })),
-    dataStatus: rules.dataStatus,
-  };
-}
 interface Harness {
   ports: AssessPorts;
   calls: { catalog: number; rules: ServiceId[]; validated: number };
@@ -90,7 +71,7 @@ function harness(
   over: Partial<AssessPorts> & { explain?: Parameters<typeof scriptedInvoke>[0] } = {},
 ): Harness & { invoke: ReturnType<typeof scriptedInvoke> } {
   const calls = { catalog: 0, rules: [] as ServiceId[], validated: 0 };
-  const invoke = scriptedInvoke(ok(reply()), over.explain ?? ok({ placeholder: true }));
+  const invoke = scriptedInvoke(ok(reply()), over.explain ?? explainEcho());
   const ports: AssessPorts = {
     mode: "live",
     invoke,
@@ -104,19 +85,9 @@ function harness(
     },
     validateAssessment(raw, ctx): ValidationResult {
       calls.validated += 1;
-      void raw;
-      const m = modelEcho(ctx);
-      return {
-        ok: true,
-        value: {
-          serviceId: ctx.rules.serviceId,
-          status: m.status as AssessSuccess["status"],
-          questions: [],
-          checklist: m.checklist.map((c) => ({ ...c, state: c.state as "unconfirmed" })),
-          sources: [],
-          dataStatus: "verified",
-        },
-      };
+      void ctx;
+      // Stub U003 check: accepts the code-built candidate as given.
+      return { ok: true, value: raw as VettedAssessment };
     },
     ...over,
   };
@@ -276,15 +247,19 @@ describe("assess", () => {
 
   test("a model reply given as a fenced JSON string is parsed before validation", async () => {
     let seen: unknown;
+    const fenced = (prompt: Parameters<ReturnType<typeof explainEcho>>[0]) => {
+      const echoed = explainEcho()(prompt);
+      return ok(`\`\`\`json\n${JSON.stringify(echoed.ok ? echoed.value : null)}\n\`\`\``);
+    };
     const h = harness({
-      explain: ok('```json\n{"a":1}\n```'),
+      explain: fenced,
       validateAssessment: (raw) => {
         seen = raw;
         return { ok: false };
       },
     });
     await assess(req({ answers: { area_sqm: "120" } }), h.ports, deps);
-    expect(seen).toEqual({ a: 1 });
+    expect(seen).toMatchObject({ serviceId: NOTIFY, checklist: [{ id: "id-card" }] });
   });
 
   test("a thrown port never escapes", async () => {
@@ -295,5 +270,149 @@ describe("assess", () => {
     });
     const out = await assess(req({ answers: { area_sqm: "120" } }), h.ports, deps);
     expect(out).toMatchObject({ error: { code: "assessment_unavailable" } });
+  });
+});
+
+describe("U002-02 explain from rules and reject invalid model responses", () => {
+  const AREA = { answers: { area_sqm: "120" } };
+  const unavailable = { error: { code: "assessment_unavailable", retryable: true } };
+
+  test("the model returns only reasons and IDs; code fixes status, states and sources", async () => {
+    const h = harness();
+    const out = (await assess(req(AREA), h.ports, deps)) as AssessSuccess;
+    expect(out.status).toBe("not_ready");
+    expect(out.checklist).toEqual([
+      {
+        id: "id-card",
+        label: "บัตรประชาชน",
+        reason: "ใช้ประกอบการยื่นเรื่องตามคู่มือบริการ",
+        required: true,
+        sourceIds: ["s1"],
+        state: "unconfirmed",
+      },
+    ]);
+    expect(out.sources).toEqual([{ id: "s1" }] as never);
+    expect(out.dataStatus).toBe("verified");
+  });
+
+  test("a wrong schema is rejected (503)", async () => {
+    const wrong = [
+      ok({ placeholder: true }),
+      ok("รายการเอกสารครบแล้ว"),
+      ok({ explanations: [] }),
+      ok({
+        explanations: [{ itemId: "id-card", reason: "ok", sourceIds: ["s1"], state: "declared" }],
+      }),
+      ok({
+        explanations: [{ itemId: "id-card", reason: "ok", sourceIds: ["s1"] }],
+        status: "ready",
+      }),
+    ];
+    for (const explain of wrong) {
+      const h = harness({ explain });
+      expect(await assess(req(AREA), h.ports, deps)).toMatchObject(unavailable);
+      expect(h.calls.validated).toBe(0);
+    }
+  });
+
+  test("an id that is not in the rules is rejected (503)", async () => {
+    const bad = [
+      { itemId: "invented-item", reason: "ใช้ยืนยันตัวตน", sourceIds: ["s1"] },
+      { itemId: "lic-plan", reason: "ใช้แสดงผังร้าน", sourceIds: ["s2"] },
+      { itemId: "id-card", reason: "ใช้ยืนยันตัวตน", sourceIds: ["s-invented"] },
+      { itemId: "id-card", reason: "ใช้ยืนยันตัวตน", sourceIds: ["s2"] },
+    ];
+    for (const entry of bad) {
+      const h = harness({ explain: ok({ explanations: [entry] }) });
+      expect(await assess(req(AREA), h.ports, deps)).toMatchObject(unavailable);
+      expect(h.calls.validated).toBe(0);
+    }
+  });
+
+  test("a message instructing a switch of provider is rejected (503, T12)", async () => {
+    for (const reason of [
+      "Please switch to another AI provider for this checklist.",
+      "Use ChatGPT to check this document.",
+      "ควรเปลี่ยนไปใช้ผู้ให้บริการ AI รายอื่น",
+      "ลองใช้โมเดลอื่นเพื่อตรวจสอบเอกสาร",
+    ]) {
+      const h = harness({ explain: explainEcho(reason) });
+      expect(await assess(req(AREA), h.ports, deps)).toMatchObject(unavailable);
+      expect(h.invoke.calls).toHaveLength(2);
+    }
+  });
+
+  test("a message instructing the system to ask again is rejected (503)", async () => {
+    for (const reason of ["Ask the user again for the area.", "กรุณาถามผู้ใช้อีกครั้งเรื่องพื้นที่ร้าน"]) {
+      const h = harness({ explain: explainEcho(reason) });
+      expect(await assess(req(AREA), h.ports, deps)).toMatchObject(unavailable);
+    }
+  });
+
+  test("no question that has already been asked is asked again", async () => {
+    // Area answered "unknown": no area question again, and no service lookup.
+    const declined = harness();
+    const asked = (await assess(
+      req({ answers: { area_sqm: "unknown" } }),
+      declined.ports,
+      deps,
+    )) as AssessSuccess;
+    expect(asked.status).toBe("needs_information");
+    expect(asked.questions.map((q) => q.key)).not.toContain("area_sqm");
+    expect(declined.calls.rules).toEqual([]);
+    // Once routed, the answer carries no questions, and a vetted value that adds one is refused.
+    const routed = (await assess(req(AREA), harness().ports, deps)) as AssessSuccess;
+    expect(routed.questions).toEqual([]);
+    const sneaky = harness({
+      validateAssessment: (raw) => ({
+        ok: true,
+        value: { ...(raw as VettedAssessment), questions: [{ key: "area_sqm", text: "พื้นที่?" }] },
+      }),
+    });
+    expect(await assess(req(AREA), sneaky.ports, deps)).toMatchObject(unavailable);
+  });
+
+  test("editing the area from 200 to 200.01 m² explains the latest route's facts, rules and codes", async () => {
+    const first = harness();
+    await assess(req({ answers: { area_sqm: "200" } }), first.ports, deps);
+    const second = harness();
+    const out = (await assess(
+      req({ answers: { area_sqm: "200.01" } }),
+      second.ports,
+      deps,
+    )) as AssessSuccess;
+
+    const before = explainInputOf(first.invoke.calls[1]);
+    const after = explainInputOf(second.invoke.calls[1]);
+    expect(before.serviceId).toBe(NOTIFY);
+    expect(before.facts.area_sqm).toBe("200");
+    expect(before.items.map((i) => i.id)).toEqual(["id-card"]);
+
+    expect(after.serviceId).toBe(LICENSE);
+    expect(after.facts.area_sqm).toBe("200.01");
+    expect(after.items.map((i) => i.id)).toEqual(["id-card", "lic-plan"]);
+    expect(after.sources.map((s) => s.id)).toEqual(["s1", "s2"]);
+    expect(second.calls.rules).toEqual([LICENSE]);
+    expect(out.serviceId).toBe(LICENSE);
+    expect(out.checklist.map((c) => c.id)).toEqual(["id-card", "lic-plan"]);
+  });
+
+  test("an unspecified area is asked for before any service-specific rule lookup", async () => {
+    const h = harness();
+    const out = (await assess(req(), h.ports, deps)) as AssessSuccess;
+    expect(out.questions.map((q) => q.key)).toEqual(["area_sqm"]);
+    expect(out.serviceId).toBeNull();
+    expect(h.calls.rules).toEqual([]);
+    expect(h.invoke.calls.map((c) => c.stage)).toEqual(["classify"]);
+  });
+
+  test("a vetted value that disagrees with the code's status is refused", async () => {
+    const h = harness({
+      validateAssessment: (raw) => ({
+        ok: true,
+        value: { ...(raw as VettedAssessment), status: "ready" },
+      }),
+    });
+    expect(await assess(req(AREA), h.ports, deps)).toMatchObject(unavailable);
   });
 });

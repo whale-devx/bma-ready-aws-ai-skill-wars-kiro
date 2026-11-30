@@ -1,3 +1,4 @@
+import type { ExplainInput } from "../prompts/explain";
 import type {
   AnswerKey,
   Invoke,
@@ -36,14 +37,20 @@ export interface FakeInvoke extends Invoke {
   calls: KiroPrompt[];
 }
 
-/** Returns scripted results in order; an Error entry is thrown. Extra calls throw loudly. */
-export function scriptedInvoke(...script: Array<InvokeResult | Error>): FakeInvoke {
+export type ScriptStep = InvokeResult | Error | ((prompt: KiroPrompt) => InvokeResult);
+
+/**
+ * Returns scripted results in order; an Error entry is thrown and a function entry is called
+ * with the prompt. Extra calls throw loudly.
+ */
+export function scriptedInvoke(...script: ScriptStep[]): FakeInvoke {
   const calls: KiroPrompt[] = [];
   const fn = (async (prompt: KiroPrompt) => {
     calls.push(prompt);
     const step = script[calls.length - 1];
     if (step === undefined) throw new Error(`unexpected invoke call #${calls.length}`);
     if (step instanceof Error) throw step;
+    if (typeof step === "function") return step(prompt);
     return step;
   }) as FakeInvoke;
   fn.calls = calls;
@@ -74,4 +81,26 @@ export function classifyReply(spec: FactSpec): { facts: Record<string, unknown> 
 
 export function ok(value: unknown): InvokeResult {
   return { ok: true, value };
+}
+
+/** Decodes the JSON data block of an explain payload. */
+export function explainInputOf(prompt: KiroPrompt | undefined): ExplainInput {
+  if (prompt?.stage !== "explain") throw new Error("not an explain prompt");
+  const match = /<data>\n([\s\S]*)\n<\/data>$/.exec(prompt.payload);
+  if (!match?.[1]) throw new Error("no data block");
+  return JSON.parse(JSON.parse(match[1]));
+}
+
+/** A well-formed explain reply for the items in the prompt, citing each item's first source. */
+export function explainEcho(reason = "ใช้ประกอบการยื่นเรื่องตามคู่มือบริการ") {
+  return (prompt: KiroPrompt): InvokeResult => {
+    const input = explainInputOf(prompt);
+    return ok({
+      explanations: input.items.map((item) => ({
+        itemId: item.id,
+        reason,
+        sourceIds: item.sourceIds.slice(0, 1),
+      })),
+    });
+  };
 }

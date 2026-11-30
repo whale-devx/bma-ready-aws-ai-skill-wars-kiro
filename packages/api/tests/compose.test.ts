@@ -14,7 +14,10 @@ const FACTS = {
   area_sqm: { value: "unknown", evidence: null },
 };
 
-/** Synthetic model. For `explain` it echoes the deterministic input with a reason added. */
+/**
+ * Synthetic model. For `explain` it returns only a reason and source IDs per item, the
+ * explain-v2 reply shape. The engine builds the full assessment from code.
+ */
 function syntheticInvoke(log: string[]): InvokePort {
   return async ({ stage, payload }) => {
     log.push(stage);
@@ -24,15 +27,11 @@ function syntheticInvoke(log: string[]): InvokePort {
     return {
       ok: true,
       value: {
-        serviceId: input.serviceId,
-        status: input.status,
-        questions: [],
-        checklist: input.items.map((i: Record<string, unknown>) => ({
-          ...i,
+        explanations: input.items.map((i: { id: string; sourceIds: string[] }) => ({
+          itemId: i.id,
           reason: "จำเป็นต้องใช้",
+          sourceIds: i.sourceIds,
         })),
-        sources: input.sources.map((s: { id: string }) => ({ id: s.id })),
-        dataStatus: input.dataStatus,
       },
     };
   };
