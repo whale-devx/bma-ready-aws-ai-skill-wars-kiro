@@ -22,8 +22,8 @@ export function selectRoute(areaMicro: bigint | "unknown"): RouteDecision {
   if (areaMicro <= NOTIFICATION_MAX_MICRO) {
     return { kind: "route", serviceId: "food-premises-notification" };
   }
-  if (areaMicro <= PILOT_MAX_MICRO) return { kind: "route", serviceId: "food-premises-license" };
-  return { kind: "beyond_pilot" };
+  // No pilot ceiling: every area above 200 m² routes to the license (EH0206).
+  return { kind: "route", serviceId: "food-premises-license" };
 }
 
 const SCOPE_FACTS = [
@@ -42,7 +42,8 @@ export function decidePilot(facts: VerifiedFacts): PilotEligibility {
   const reasons: string[] = [];
   for (const [fact] of SCOPE_FACTS) {
     const value = facts[fact];
-    if (value === "other") reasons.push(`${fact}_other`);
+    // Only a non-food premises is out of scope; any district or applicant is served.
+    if (value === "other" && fact === "premisesType") reasons.push(`${fact}_other`);
     else if (value === "unknown") reasons.push(`${fact}_unknown`);
   }
   const route = selectRoute(facts.areaMicro);

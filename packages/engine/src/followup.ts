@@ -1,4 +1,4 @@
-import { NOTIFICATION_MAX_MICRO, PILOT_MAX_MICRO } from "./area";
+import { NOTIFICATION_MAX_MICRO } from "./area";
 import type { AnswerKey, PilotEligibility, Question, ServiceId, VerifiedFacts } from "./contract";
 import { QUESTION_TEXT } from "./copy";
 
@@ -38,9 +38,9 @@ function factValue(facts: VerifiedFacts, key: Exclude<AnswerKey, "area_sqm">): s
 /** Keys whose value is confirmed outside the pilot scope. Unknown never counts as out of scope. */
 export function outOfScopeKeys(facts: VerifiedFacts): AnswerKey[] {
   return ASK_ORDER.filter((key) => {
-    if (key === "area_sqm")
-      return facts.areaMicro !== "unknown" && facts.areaMicro > PILOT_MAX_MICRO;
-    return factValue(facts, key) === "other";
+    // Only a non-food premises is out of scope. Any district, applicant, filing method and
+    // area is served; areas above 200 m² route to the license (EH0206).
+    return key === "premises_type" && factValue(facts, key) === "other";
   });
 }
 
@@ -71,7 +71,7 @@ export function decidePilot(facts: VerifiedFacts): PilotEligibility {
   if (unknown.length > 0 || facts.areaMicro === "unknown") {
     return { serviceId: null, eligible: false, reasons: unknown.map((key) => `unknown:${key}`) };
   }
-  for (const key of Object.keys(IN_SCOPE) as Exclude<AnswerKey, "area_sqm">[]) {
+  for (const key of ["premises_type"] as const) {
     if (factValue(facts, key) !== IN_SCOPE[key]) {
       return { serviceId: null, eligible: false, reasons: [`out_of_scope:${key}`] };
     }
