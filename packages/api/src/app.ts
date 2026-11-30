@@ -3,6 +3,8 @@ import { Elysia, t } from "elysia";
 import { type AssessRouteDeps, assessRoute, unavailableAssess } from "./assess/route";
 import { checkDatabase } from "./db/client";
 import { checkStorage } from "./storage";
+import { traceRoute } from "./trace/route";
+import { TraceStore } from "./trace/trace";
 
 const okResponse = t.Object({ status: t.Literal("ok") });
 const unavailableResponse = t.Object({ status: t.Literal("unavailable") });
@@ -23,10 +25,17 @@ function readinessRoute(path: string, check: () => Promise<void>) {
   );
 }
 
-export const app = createApp({ assess: unavailableAssess, expectedMode: "live" });
+/** Developer Mode is off unless the demo machine sets BMA_DEVELOPER_MODE=1. */
+export const developerTraces =
+  process.env.BMA_DEVELOPER_MODE === "1" ? new TraceStore() : undefined;
+export const app = createApp({
+  assess: unavailableAssess,
+  expectedMode: "live",
+  traces: developerTraces,
+});
 
 export function createApp(deps: AssessRouteDeps) {
-  return new Elysia({ prefix: "/api" })
+  const base = new Elysia({ prefix: "/api" })
     .use(openapi({ path: "/openapi", specPath: "/openapi/json" }))
     .get("/health", () => ({ status: "ok" as const }), {
       response: { 200: okResponse },
@@ -34,4 +43,5 @@ export function createApp(deps: AssessRouteDeps) {
     .use(readinessRoute("/health/database", checkDatabase))
     .use(readinessRoute("/health/storage", checkStorage))
     .use(assessRoute(deps));
+  return deps.traces ? base.use(traceRoute(deps.traces)) : base;
 }
