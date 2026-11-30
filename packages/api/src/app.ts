@@ -1,6 +1,7 @@
 import { openapi } from "@elysiajs/openapi";
 import { Elysia, t } from "elysia";
 import { type AssessRouteDeps, assessRoute, unavailableAssess } from "./assess/route";
+import { createLiveAssess } from "./compose";
 import { checkDatabase } from "./db/client";
 import { checkStorage } from "./storage";
 import { traceRoute } from "./trace/route";
@@ -29,7 +30,8 @@ function readinessRoute(path: string, check: () => Promise<void>) {
 export const developerTraces =
   process.env.BMA_DEVELOPER_MODE === "1" ? new TraceStore() : undefined;
 export const app = createApp({
-  assess: unavailableAssess,
+  // Real Kiro runs only when the demo machine opts in. Otherwise the endpoint fails closed.
+  assess: process.env.BMA_LIVE_ASSESS === "1" ? createLiveAssess() : unavailableAssess,
   expectedMode: "live",
   traces: developerTraces,
 });
