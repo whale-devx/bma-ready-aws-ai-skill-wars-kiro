@@ -416,3 +416,87 @@ describe("U002-02 explain from rules and reject invalid model responses", () => 
     expect(await assess(req(AREA), h.ports, deps)).toMatchObject(unavailable);
   });
 });
+
+describe("assess trace sink (Developer Mode, outside the contract)", () => {
+  type Rec = { step: string; status: string; reason?: string; ids?: string[] };
+  const recorder = () => {
+    const log: Rec[] = [];
+    const d: AssessDeps = {
+      ...deps,
+      trace: (step, r) => log.push({ step, status: r.status, reason: r.reason, ids: r.ids }),
+    };
+    return { log, d };
+  };
+  const STEPS = ["classify", "retrieve", "analyze", "decide", "generate", "validate"];
+
+  test("reports all six steps in order on success, with rule and source IDs", async () => {
+    const { log, d } = recorder();
+    await assess(req({ answers: { area_sqm: "120" } }), harness().ports, d);
+    expect(log.map((r) => r.step)).toEqual(STEPS);
+    expect(log.every((r) => r.status === "ok")).toBe(true);
+    expect(log[1]?.ids).toContain("s1");
+    expect(log[3]?.ids?.[0]).toBe("not_ready");
+  });
+
+  test("skips the rest with a reason when no route is selected", async () => {
+    const { log, d } = recorder();
+    await assess(req(), harness().ports, d);
+    expect(log.map((r) => [r.step, r.status])).toEqual([
+      ["classify", "ok"],
+      ["retrieve", "skipped"],
+      ["analyze", "skipped"],
+      ["decide", "skipped"],
+      ["generate", "skipped"],
+      ["validate", "skipped"],
+    ]);
+    expect(log[1]?.reason).toBe("no_route_needs_information");
+    expect(log[2]?.reason).toBe("after_retrieve");
+  });
+
+  test("marks the failing step on an explain timeout and a registry failure", async () => {
+    const t = recorder();
+    await assess(
+      req({ answers: { area_sqm: "120" } }),
+      harness({ explain: { ok: false, reason: "timeout" } }).ports,
+      t.d,
+    );
+    expect(t.log.find((r) => r.step === "generate")).toMatchObject({
+      status: "failed",
+      reason: "explain_timeout",
+    });
+    expect(t.log.at(-1)).toMatchObject({ step: "validate", status: "skipped" });
+    const r = recorder();
+    await assess(
+      req({ answers: { area_sqm: "120" } }),
+      harness({ loadRules: async () => ({ ok: false }) }).ports,
+      r.d,
+    );
+    expect(r.log[1]).toMatchObject({
+      step: "retrieve",
+      status: "failed",
+      reason: "rules_unavailable",
+    });
+    expect(r.log).toHaveLength(6);
+  });
+
+  test("a throwing sink never changes the result", async () => {
+    const d: AssessDeps = {
+      ...deps,
+      trace: () => {
+        throw new Error("sink");
+      },
+    };
+    const out = (await assess(
+      req({ answers: { area_sqm: "120" } }),
+      harness().ports,
+      d,
+    )) as AssessSuccess;
+    expect(out.serviceId).toBe(NOTIFY);
+  });
+
+  test("never passes resident text to the sink", async () => {
+    const { log, d } = recorder();
+    await assess(req({ answers: { area_sqm: "120" } }), harness().ports, d);
+    expect(JSON.stringify(log)).not.toContain("ราชเทวี");
+  });
+});
