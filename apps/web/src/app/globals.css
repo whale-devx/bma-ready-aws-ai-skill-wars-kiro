@@ -625,3 +625,17 @@ body {
     padding: 0.25rem 1rem;
   }
 }
+/* S05 reasons the result is not ready */
+.bma-app .bma-gaps {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bma-line);
+  border-radius: 0.625rem;
+}
+.bma-app .bma-gaps .bma-h2 {
+  font-size: 1.125rem;
+  margin-bottom: 0.25rem;
+}
+.bma-app .bma-gaps ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}

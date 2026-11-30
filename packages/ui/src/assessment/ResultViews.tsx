@@ -33,6 +33,47 @@ export function displayedState(
   return declarations[item.id] ?? item.state;
 }
 
+/**
+ * Plain-language reasons the result is not "ready", derived only from the response:
+ * questions, checklist item states and dataStatus. Nothing is inferred beyond those fields.
+ */
+export function explainGaps(
+  result: AssessSuccess,
+  declarations: Draft["declarations"] = {},
+): string[] {
+  if (result.status === "ready" || result.status === "unsupported" || !result.serviceId) return [];
+  const count = (state: ItemState, requiredOnly: boolean) =>
+    result.checklist.filter(
+      (i) => (!requiredOnly || i.required) && displayedState(i, declarations) === state,
+    ).length;
+  const gaps: string[] = [];
+  if (result.questions.length === 0) gaps.push(rc.gapNoQuestions);
+  const unconfirmed = count("unconfirmed", true);
+  if (unconfirmed > 0) gaps.push(rc.gapUnconfirmed(unconfirmed));
+  const missing = count("missing", true);
+  if (missing > 0) gaps.push(rc.gapMissing(missing));
+  const unresolved = count("unresolved", false);
+  if (unresolved > 0) gaps.push(rc.gapUnresolved(unresolved));
+  if (result.dataStatus !== "verified") gaps.push(rc.gapReview);
+  return gaps;
+}
+
+function GapList({ ids, gaps }: { ids: string; gaps: string[] }) {
+  if (gaps.length === 0) return null;
+  return (
+    <section className="bma-gaps" aria-labelledby={`${ids}-gaps`}>
+      <h2 id={`${ids}-gaps`} className="bma-h2">
+        {rc.gapsTitle}
+      </h2>
+      <ul>
+        {gaps.map((g) => (
+          <li key={g}>{g}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function StatusTag({ result }: { result: AssessSuccess }) {
   const tag = statusTag[result.status];
   return (
@@ -87,6 +128,7 @@ export function OverviewStep(props: {
           <StatusTag result={result} />
           <CoverageNotice result={result} />
           {result.dataStatus === "verified" && result.notice && <p>{result.notice}</p>}
+          <GapList ids={ids} gaps={explainGaps(result)} />
           {result.status === "ready" && <p>{rc.notApproval}</p>}
           <div className="bma-row">
             {result.checklist.length > 0 ? (
@@ -164,6 +206,9 @@ export function ChecklistStep(props: {
       <div aria-live="polite" className="bma-hint">
         {props.unsent > 0 ? rc.unsentDeclarations(props.unsent) : ""}
       </div>
+      {allRequiredDeclared(result, props.declarations) && result.dataStatus !== "verified" && (
+        <p className="bma-banner bma-banner--info">{rc.allDeclaredButUnreviewed}</p>
+      )}
       <div className="bma-row">
         <Button className="bma-btn" onPress={props.onRecheck}>
           <Search aria-hidden="true" focusable="false" size={18} />
@@ -370,4 +415,11 @@ function uniqueByUrl(sources: readonly Source[]): Source[] {
     seen.add(s.url);
     return true;
   });
+}
+
+function allRequiredDeclared(result: AssessSuccess, declarations: Draft["declarations"]): boolean {
+  const declarable = result.checklist.filter((i) => i.required && i.state !== "unresolved");
+  return (
+    declarable.length > 0 && declarable.every((i) => displayedState(i, declarations) === "declared")
+  );
 }
