@@ -1,4 +1,5 @@
 import { Elysia, t } from "elysia";
+import type { TraceStore } from "../trace/trace";
 import { errorBody, statusFor } from "./errors";
 import { isJsonContentType, parseAssessRequest, readJsonBody } from "./request";
 import { isAssessSuccess, isErrorBody } from "./response";
@@ -9,6 +10,8 @@ export interface AssessRouteDeps {
   assess: AssessFn;
   /** The only runtime mode this server may return. Production uses "live". */
   expectedMode: Mode;
+  /** Developer Mode only. When set, each request gets an x-request-id header and a trace. */
+  traces?: TraceStore;
 }
 
 /** Used until U002 and U003 are wired in. It fails closed and never returns a stored result. */
@@ -26,11 +29,16 @@ const errorSchema = t.Object({
   }),
 });
 
-export function assessRoute({ assess, expectedMode }: AssessRouteDeps) {
+export function assessRoute({ assess, expectedMode, traces }: AssessRouteDeps) {
   return new Elysia().post(
     "/assess",
     async ({ request, set }) => {
       set.headers["cache-control"] = "no-store";
+      if (traces) {
+        const requestId = crypto.randomUUID();
+        traces.start(requestId);
+        set.headers["x-request-id"] = requestId;
+      }
       const fail = (code: ErrorCode): ErrorBody => {
         set.status = statusFor(code);
         return errorBody(code);

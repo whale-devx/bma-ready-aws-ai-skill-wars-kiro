@@ -43,6 +43,16 @@ This workspace uses Neon Postgres for the source registry and a private `uploads
 3. Start the app. Visit [database readiness](http://127.0.0.1:3100/api/health/database) and [storage readiness](http://127.0.0.1:3100/api/health/storage). These server-side probes check the migrated columns and private bucket, returning HTTP 200 on success or 503 when unavailable.
 4. Run `bun run storage:smoke` for a private object write, read-back and cleanup using a fresh synthetic key.
 
+## Developer Mode trace
+Developer Mode is for the presenter on the demo machine. It is off by default. When off, `POST /api/assess` sends no `x-request-id` header and `GET /api/dev/trace/:requestId` returns 404.
+
+```sh
+BMA_DEVELOPER_MODE=1 bun run dev --hostname 127.0.0.1 --port 3100
+```
+
+With it on, each `POST /api/assess` response carries an `x-request-id` header. Read the redacted trace with `GET /api/dev/trace/<that id>`. The trace holds step status, duration, counts, rule or source IDs, a short reason code for a skipped or failed step, and the number of Kiro calls counted at the adapter. It never holds resident text, prompts or model output. The public response body does not change. Traces are kept in memory (last 100) and are lost on restart.
+
+The trace does not yet record the six pipeline steps until the engine is wired to call `trace.step()` ([#24](https://github.com/whale-devx/bma-ready-aws-ai-skill-wars-kiro/issues/24)).
 ## Checks
 
 ```sh
