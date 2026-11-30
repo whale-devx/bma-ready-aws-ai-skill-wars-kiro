@@ -1,5 +1,5 @@
-import { WorkspaceStatus } from "@bma/ui";
+import { WelcomeScreen } from "@bma/ui";
 
 export default function Page() {
-  return <WorkspaceStatus />;
+  return <WelcomeScreen startHref="/business" />;
 }
