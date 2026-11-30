@@ -84,3 +84,6 @@ export function WorkspaceStatus() {
     </main>
   );
 }
+
+export type { AssessmentIntakeProps } from "./assessment/AssessmentIntake";
+export { AssessmentIntake } from "./assessment/AssessmentIntake";
