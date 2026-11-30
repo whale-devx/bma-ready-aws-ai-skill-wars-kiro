@@ -1,0 +1,62 @@
+{
+  "requestId": "daec3659-0693-44ca-90c5-91663bf983c3",
+  "steps": [
+    {
+      "step": "classify",
+      "status": "ok",
+      "durationMs": 10047,
+      "counts": {
+        "questions": 1
+      },
+      "ids": []
+    },
+    {
+      "step": "retrieve",
+      "status": "skipped",
+      "durationMs": 0,
+      "counts": {},
+      "ids": [],
+      "reason": "no_route_needs_information"
+    },
+    {
+      "step": "analyze",
+      "status": "skipped",
+      "durationMs": 0,
+      "counts": {},
+      "ids": [],
+      "reason": "after_retrieve"
+    },
+    {
+      "step": "decide",
+      "status": "skipped",
+      "durationMs": 0,
+      "counts": {},
+      "ids": [],
+      "reason": "after_retrieve"
+    },
+    {
+      "step": "generate",
+      "status": "skipped",
+      "durationMs": 0,
+      "counts": {},
+      "ids": [],
+      "reason": "after_retrieve"
+    },
+    {
+      "step": "validate",
+      "status": "skipped",
+      "durationMs": 0,
+      "counts": {},
+      "ids": [],
+      "reason": "after_retrieve"
+    }
+  ],
+  "kiroCalls": 1,
+  "kiro": [
+    {
+      "stage": "classify",
+      "outcome": "ok",
+      "durationMs": 10046
+    }
+  ]
+}

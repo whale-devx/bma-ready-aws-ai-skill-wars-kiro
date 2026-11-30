@@ -1,0 +1,124 @@
+{
+  "requestId": "5de485da-e5d3-448c-9eac-d38ddc7707be",
+  "steps": [
+    {
+      "step": "classify",
+      "status": "ok",
+      "durationMs": 10941,
+      "counts": {},
+      "ids": [
+        "food-premises-notification"
+      ]
+    },
+    {
+      "step": "retrieve",
+      "status": "ok",
+      "durationMs": 4,
+      "counts": {
+        "rules": 15,
+        "applicable": 10
+      },
+      "ids": [
+        "rule-eh0207-thai-id-card",
+        "rule-eh0207-application-form",
+        "rule-eh0207-name-change-certificate",
+        "rule-eh0207-house-registration-applicant",
+        "rule-eh0207-house-registration-premises",
+        "rule-eh0207-food-hygiene-training",
+        "rule-eh0207-premises-right-evidence",
+        "rule-eh0207-medical-certificate",
+        "rule-eh0207-location-sketch-map",
+        "rule-eh0207-premises-plan-or-photos",
+        "gb-eh0207-cond",
+        "gb-eh0207-chan",
+        "gb-eh0207-doc-01",
+        "gb-eh0207-doc-03",
+        "gb-eh0207-doc-04",
+        "gb-eh0207-doc-05",
+        "gb-eh0207-doc-06",
+        "gb-eh0207-doc-08",
+        "gb-eh0207-doc-10",
+        "gb-eh0207-doc-12",
+        "gb-eh0207-doc-13",
+        "gb-eh0207-doc-14",
+        "rg-2026-food-premises-amend-2"
+      ]
+    },
+    {
+      "step": "analyze",
+      "status": "ok",
+      "durationMs": 0,
+      "counts": {
+        "declared": 0,
+        "missing": 0
+      },
+      "ids": []
+    },
+    {
+      "step": "decide",
+      "status": "ok",
+      "durationMs": 0,
+      "counts": {
+        "items": 10
+      },
+      "ids": [
+        "needs_information",
+        "data_partial",
+        "evidence_unreviewed",
+        "form_pending:form-eh0207-application",
+        "unconfirmed:thai-id-card",
+        "unconfirmed:application-form",
+        "unconfirmed:house-registration-applicant",
+        "unconfirmed:house-registration-premises",
+        "unconfirmed:food-hygiene-training",
+        "unconfirmed:premises-right-evidence",
+        "unconfirmed:medical-certificate",
+        "unconfirmed:location-sketch-map",
+        "unconfirmed:premises-plan-or-photos"
+      ]
+    },
+    {
+      "step": "generate",
+      "status": "ok",
+      "durationMs": 15610,
+      "counts": {
+        "explanations": 10
+      },
+      "ids": []
+    },
+    {
+      "step": "validate",
+      "status": "ok",
+      "durationMs": 1,
+      "counts": {
+        "checklist": 10,
+        "sources": 10
+      },
+      "ids": [
+        "gb-eh0207-doc-01",
+        "gb-eh0207-doc-03",
+        "gb-eh0207-doc-04",
+        "gb-eh0207-doc-05",
+        "gb-eh0207-doc-06",
+        "gb-eh0207-doc-08",
+        "gb-eh0207-doc-10",
+        "gb-eh0207-doc-12",
+        "gb-eh0207-doc-13",
+        "gb-eh0207-doc-14"
+      ]
+    }
+  ],
+  "kiroCalls": 2,
+  "kiro": [
+    {
+      "stage": "classify",
+      "outcome": "ok",
+      "durationMs": 10941
+    },
+    {
+      "stage": "explain",
+      "outcome": "ok",
+      "durationMs": 15609
+    }
+  ]
+}
