@@ -23,6 +23,7 @@ import {
   prepareRequest,
   pruneDeclarations,
 } from "./draft";
+import { clearStalePicks, createLatestGate } from "./latest";
 import {
   ChecklistStep,
   displayedState,
@@ -76,7 +77,7 @@ export function AssessmentIntake({
   const areaRef = useRef<HTMLInputElement>(null);
   const navigated = useRef(false);
   // Only the latest request may change the screen. Older replies are dropped.
-  const latest = useRef(0);
+  const gate = useRef(createLatestGate()).current;
   const inFlight = useRef<AbortController | null>(null);
 
   const assess = useMutation({
@@ -102,14 +103,14 @@ export function AssessmentIntake({
     inFlight.current?.abort();
     const controller = new AbortController();
     inFlight.current = controller;
-    const token = ++latest.current;
+    const token = gate.begin();
     setReturnTo(from);
     go("evaluating");
     assess.mutate(
       { request, signal: controller.signal },
       {
         onSuccess: (outcome) => {
-          if (token !== latest.current) return;
+          if (!gate.isLatest(token)) return;
           if (outcome.kind === "success") {
             const body = outcome.body;
             // A route change or a new checklist drops declarations that no longer apply.
@@ -133,7 +134,7 @@ export function AssessmentIntake({
           }
         },
         onError: () => {
-          if (token !== latest.current) return; // aborted or replaced
+          if (!gate.isLatest(token)) return; // aborted or replaced
           setFailure({ kind: "network" });
           go("error");
         },
@@ -142,8 +143,8 @@ export function AssessmentIntake({
   };
 
   /** Validates locally; sends only when every check passes. */
-  const submitFrom = (from: Step) => {
-    const prepared = prepareRequest(draft);
+  const submitFrom = (from: Step, source: Draft = draft) => {
+    const prepared = prepareRequest(source);
     if (!prepared.ok) {
       setErrors(prepared.errors);
       if (prepared.errors.situation) {
@@ -160,7 +161,7 @@ export function AssessmentIntake({
 
   const cancelEvaluation = () => {
     inFlight.current?.abort();
-    latest.current++; // any late reply is now stale
+    gate.invalidate(); // any late reply is now stale
     go(returnTo === "evaluating" ? "describe" : returnTo);
   };
 
@@ -177,8 +178,9 @@ export function AssessmentIntake({
   };
 
   const setChoice = (key: ChoiceKey, value: string | undefined) =>
-    setDraft((d) => ({ ...d, choices: { ...d.choices, [key]: value } }));
-  const setArea = (area: Draft["area"]) => setDraft((d) => ({ ...d, area }));
+    setDraft((d) => clearStalePicks({ ...d, choices: { ...d.choices, [key]: value } }));
+  const setArea = (area: Draft["area"]) => setDraft((d) => clearStalePicks({ ...d, area }));
+  const setSituation = (situation: string) => setDraft((d) => clearStalePicks({ ...d, situation }));
 
   const onSubmit = (from: Step) => (event: FormEvent) => {
     event.preventDefault();
@@ -195,9 +197,9 @@ export function AssessmentIntake({
           backHref={backHref}
           headingRef={headingRef}
           situationRef={situationRef}
-          onChange={(situation) => setDraft((d) => ({ ...d, situation }))}
+          onChange={setSituation}
           onUseExample={() => {
-            setDraft((d) => ({ ...d, situation: copy.exampleText }));
+            setDraft((d) => clearStalePicks({ ...d, situation: copy.exampleText }));
             situationRef.current?.focus();
           }}
           onSubmit={onSubmit("describe")}
@@ -338,8 +340,13 @@ export function AssessmentIntake({
           errors={errors}
           headingRef={headingRef}
           situationRef={situationRef}
-          onChange={(situation) => setDraft((d) => ({ ...d, situation }))}
-          onRetry={() => submitFrom("error")}
+          onChange={setSituation}
+          onRetry={() => {
+            // Keep the typed values, drop picks made for the failed attempt, send once.
+            const kept = clearStalePicks(draft);
+            setDraft(kept);
+            submitFrom("error", kept);
+          }}
           onFix={() => go("describe")}
         />
       )}
