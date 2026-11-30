@@ -1,6 +1,6 @@
 # Smoke and log export procedure
 
-Status: draft for the MOB-02 owner to confirm. Run each step on the team laptop and record the result in MOB-02. Steps marked UNKNOWN depend on information the organizer has not provided in writing.
+Status: steps written by MOB on 2026-11-30. Not yet confirmed by a run, see Results. Run each step on the team laptop and record the result in MOB-02. Steps marked UNKNOWN depend on information the organizer has not provided in writing.
 
 ## Credential and runtime smoke
 
@@ -19,3 +19,12 @@ Status: draft for the MOB-02 owner to confirm. Run each step on the team laptop 
 4. Check the file: it opens as valid JSON, every session is dated 2026-11-30 and none comes from a pre-event session.
 5. Scan the file for secrets and credentials before submitting, for example with `gitleaks dir <path>`, and review the result by hand. Record the scan result.
 6. Submit the log with the repository by 14:00 and keep the submission receipt.
+
+## Results
+
+| Date (ICT) | Step | Result |
+|---|---|---|
+| 2026-11-30 11:10 | Kiro CLI version | `kiro-cli 3.7.1` |
+| 2026-11-30 11:10 | Event credential | Not confirmed. The logged-in account was not confirmed as the event-issued credential, so the bounded smoke (step 5) was not run. |
+| 2026-11-30 11:10 | Runtime checks (steps 2–4) | `bun run lint`, `bun run typecheck`, `bun run test:unit` and `bun run build` passed on the M1 branch. See the M1 pull request. |
+| 2026-11-30 11:10 | Log export method | Pending. The organizer's export method has not been obtained. |
