@@ -52,7 +52,7 @@ BMA_DEVELOPER_MODE=1 bun run dev --hostname 127.0.0.1 --port 3100
 
 With it on, each `POST /api/assess` response carries an `x-request-id` header. Read the redacted trace with `GET /api/dev/trace/<that id>`. The trace holds step status, duration, counts, rule or source IDs, a short reason code for a skipped or failed step, and the number of Kiro calls counted at the adapter. It never holds resident text, prompts or model output. The public response body does not change. Traces are kept in memory (last 100) and are lost on restart.
 
-The trace does not yet record the six pipeline steps until the engine is wired to call `trace.step()` ([#24](https://github.com/whale-devx/bma-ready-aws-ai-skill-wars-kiro/issues/24)).
+Kiro calls are counted when the runtime port is wrapped with `tracedInvoke` from `packages/api/src/trace/context.ts`. The trace does not yet record the six pipeline steps until the engine is given a trace port ([#24](https://github.com/whale-devx/bma-ready-aws-ai-skill-wars-kiro/issues/24)).
 ## Checks
 
 ```sh

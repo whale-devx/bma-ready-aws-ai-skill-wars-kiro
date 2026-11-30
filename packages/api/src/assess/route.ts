@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
-import type { TraceStore } from "../trace/trace";
+import { runWithTrace } from "../trace/context";
+import type { Trace, TraceStore } from "../trace/trace";
 import { errorBody, statusFor } from "./errors";
 import { isJsonContentType, parseAssessRequest, readJsonBody } from "./request";
 import { isAssessSuccess, isErrorBody } from "./response";
@@ -34,9 +35,10 @@ export function assessRoute({ assess, expectedMode, traces }: AssessRouteDeps) {
     "/assess",
     async ({ request, set }) => {
       set.headers["cache-control"] = "no-store";
+      let trace: Trace | undefined;
       if (traces) {
         const requestId = crypto.randomUUID();
-        traces.start(requestId);
+        trace = traces.start(requestId);
         set.headers["x-request-id"] = requestId;
       }
       const fail = (code: ErrorCode): ErrorBody => {
@@ -53,7 +55,9 @@ export function assessRoute({ assess, expectedMode, traces }: AssessRouteDeps) {
 
         let result: unknown;
         try {
-          result = await assess(parsed.request);
+          result = trace
+            ? await runWithTrace(trace, () => assess(parsed.request))
+            : await assess(parsed.request);
         } catch {
           return fail("assessment_unavailable");
         }
