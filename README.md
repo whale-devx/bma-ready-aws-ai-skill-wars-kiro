@@ -43,6 +43,14 @@ This workspace uses Neon Postgres for the source registry and a private `uploads
 3. Start the app. Visit [database readiness](http://127.0.0.1:3100/api/health/database) and [storage readiness](http://127.0.0.1:3100/api/health/storage). These server-side probes check the migrated columns and private bucket, returning HTTP 200 on success or 503 when unavailable.
 4. Run `bun run storage:smoke` for a private object write, read-back and cleanup using a fresh synthetic key.
 
+## Live assessment
+`POST /api/assess` fails closed with 503 until the demo machine opts in. Set `BMA_LIVE_ASSESS=1` to compose the engine, the reviewed knowledge registry and headless Kiro CLI. This needs `kiro-cli` on `PATH` with the event credential in `KIRO_API_KEY`.
+
+```sh
+BMA_LIVE_ASSESS=1 BMA_DEVELOPER_MODE=1 bun run dev --hostname 127.0.0.1 --port 3100
+```
+
+Unit tests use a synthetic model and never call Kiro. Only a run with this switch on counts as live Kiro evidence.
 ## Developer Mode trace
 Developer Mode is for the presenter on the demo machine. It is off by default. When off, `POST /api/assess` sends no `x-request-id` header and `GET /api/dev/trace/:requestId` returns 404.
 
