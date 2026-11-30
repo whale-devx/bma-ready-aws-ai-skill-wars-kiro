@@ -39,9 +39,30 @@ export interface Draft {
   choices: Partial<Record<ChoiceKey, string>>;
   /** Area text is kept while "unknown" is ticked, so unticking restores it. Empty text means unanswered. */
   area: { text: string; unknown: boolean };
+  /**
+   * Checklist declarations by item ID. Unconfirmed items are simply absent.
+   * Contract: "declared" goes in declaredItems; "missing" goes in answers as item.<id>.
+   */
+  declarations: Record<string, Declaration>;
 }
 
-export const emptyDraft: Draft = { situation: "", choices: {}, area: { text: "", unknown: false } };
+export type Declaration = "declared" | "missing";
+
+export const emptyDraft: Draft = {
+  situation: "",
+  choices: {},
+  area: { text: "", unknown: false },
+  declarations: {},
+};
+
+/** Keeps only declarations for items in the latest checklist (old-route items are dropped). */
+export function pruneDeclarations(
+  declarations: Draft["declarations"],
+  itemIds: readonly string[],
+): Draft["declarations"] {
+  const keep = new Set(itemIds);
+  return Object.fromEntries(Object.entries(declarations).filter(([id]) => keep.has(id)));
+}
 
 export interface DraftErrors {
   situation?: SituationIssue;
@@ -74,7 +95,14 @@ export function prepareRequest(draft: Draft): Prepared {
   }
   if (areaValue !== undefined) answers.area_sqm = areaValue;
 
+  const declaredItems: string[] = [];
+  for (const [id, state] of Object.entries(draft.declarations)) {
+    if (state === "declared") declaredItems.push(id);
+    else answers[`item.${id}`] = "missing";
+  }
+
   const request: AssessRequest = { situation: draft.situation.trim() };
   if (Object.keys(answers).length > 0) request.answers = answers as AnswerSet;
+  if (declaredItems.length > 0) request.declaredItems = declaredItems.sort();
   return { ok: true, request };
 }

@@ -87,3 +87,6 @@ export function WorkspaceStatus() {
 
 export type { AssessmentIntakeProps } from "./assessment/AssessmentIntake";
 export { AssessmentIntake } from "./assessment/AssessmentIntake";
+export { AppShell } from "./layout/AppShell";
+export type { WelcomeScreenProps } from "./welcome/WelcomeScreen";
+export { WelcomeScreen } from "./welcome/WelcomeScreen";
