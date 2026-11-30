@@ -47,6 +47,7 @@ export interface KiroInvokeOptions {
 const defaultSpawn: SpawnFn = (command, args, options) =>
   nodeSpawn(command, [...args], {
     ...options,
+    env: options.env as NodeJS.ProcessEnv,
     shell: false,
     stdio: ["pipe", "pipe", "ignore"],
   }) as unknown as ProcessLike;
