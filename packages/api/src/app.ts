@@ -1,5 +1,6 @@
 import { openapi } from "@elysiajs/openapi";
 import { Elysia, t } from "elysia";
+import { type AssessRouteDeps, assessRoute, unavailableAssess } from "./assess/route";
 import { checkDatabase } from "./db/client";
 import { checkStorage } from "./storage";
 
@@ -22,10 +23,15 @@ function readinessRoute(path: string, check: () => Promise<void>) {
   );
 }
 
-export const app = new Elysia({ prefix: "/api" })
-  .use(openapi({ path: "/openapi", specPath: "/openapi/json" }))
-  .get("/health", () => ({ status: "ok" as const }), {
-    response: { 200: okResponse },
-  })
-  .use(readinessRoute("/health/database", checkDatabase))
-  .use(readinessRoute("/health/storage", checkStorage));
+export const app = createApp({ assess: unavailableAssess, expectedMode: "live" });
+
+export function createApp(deps: AssessRouteDeps) {
+  return new Elysia({ prefix: "/api" })
+    .use(openapi({ path: "/openapi", specPath: "/openapi/json" }))
+    .get("/health", () => ({ status: "ok" as const }), {
+      response: { 200: okResponse },
+    })
+    .use(readinessRoute("/health/database", checkDatabase))
+    .use(readinessRoute("/health/storage", checkStorage))
+    .use(assessRoute(deps));
+}
