@@ -11,7 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
-import logo from "../assets/bma-ready-logo.png";
+import { AppShell } from "../layout/AppShell";
 import { type AssessOutcome, postAssessment } from "./client";
 import { choiceLegend, choiceOptions, copy, optionLabel, statusLabel } from "./copy";
 import {
@@ -37,7 +37,6 @@ type Step = "describe" | "evaluating" | "clarify" | "result" | "edit" | "error";
 type Failure = Exclude<AssessOutcome, { kind: "success" }>;
 
 const browserFetch: FetchLike = (input, init) => globalThis.fetch(input, init);
-const logoSrc = typeof logo === "string" ? logo : logo.src;
 
 export function AssessmentIntake({
   fetch = browserFetch,
@@ -155,152 +154,137 @@ export function AssessmentIntake({
   };
 
   return (
-    <div className="bma-app" lang="th">
-      <header className="bma-app__header">
-        <img src={logoSrc} alt={copy.brandAlt} width={160} height={68} className="bma-app__logo" />
-      </header>
-      <main className="bma-app__main">
-        {step === "describe" && (
-          <DescribeStep
-            ids={ids}
-            draft={draft}
-            errors={errors}
-            backHref={backHref}
-            headingRef={headingRef}
-            situationRef={situationRef}
-            onChange={(situation) => setDraft((d) => ({ ...d, situation }))}
-            onUseExample={() => {
-              setDraft((d) => ({ ...d, situation: copy.exampleText }));
-              situationRef.current?.focus();
-            }}
-            onSubmit={onSubmit("describe")}
-          />
-        )}
+    <AppShell homeHref={backHref}>
+      {step === "describe" && (
+        <DescribeStep
+          ids={ids}
+          draft={draft}
+          errors={errors}
+          backHref={backHref}
+          headingRef={headingRef}
+          situationRef={situationRef}
+          onChange={(situation) => setDraft((d) => ({ ...d, situation }))}
+          onUseExample={() => {
+            setDraft((d) => ({ ...d, situation: copy.exampleText }));
+            situationRef.current?.focus();
+          }}
+          onSubmit={onSubmit("describe")}
+        />
+      )}
 
-        {step === "evaluating" && (
-          <section className="bma-col bma-col--narrow" aria-labelledby={`${ids}-eval`}>
-            <div className="bma-card">
-              <div role="status" aria-live="polite" className="bma-eval">
-                <h1
-                  id={`${ids}-eval`}
-                  ref={headingRef}
-                  tabIndex={-1}
-                  className="bma-h1 bma-h1--card"
-                >
-                  {copy.evaluating}
-                </h1>
-                <div className="bma-progress" aria-hidden="true" />
-                <p className="bma-hint">{copy.pleaseWait}</p>
-              </div>
-              <details className="bma-details">
-                <summary>{copy.yourInput}</summary>
-                <p className="bma-hint">{draft.situation.trim()}</p>
-              </details>
-              <Button className="bma-btn bma-btn--secondary" onPress={cancelEvaluation}>
-                <ArrowLeft aria-hidden="true" focusable="false" size={18} />
-                {copy.backToEdit}
+      {step === "evaluating" && (
+        <section className="bma-col bma-col--narrow" aria-labelledby={`${ids}-eval`}>
+          <div className="bma-card">
+            <div role="status" aria-live="polite" className="bma-eval">
+              <h1 id={`${ids}-eval`} ref={headingRef} tabIndex={-1} className="bma-h1 bma-h1--card">
+                {copy.evaluating}
+              </h1>
+              <div className="bma-progress" aria-hidden="true" />
+              <p className="bma-hint">{copy.pleaseWait}</p>
+            </div>
+            <details className="bma-details">
+              <summary>{copy.yourInput}</summary>
+              <p className="bma-hint">{draft.situation.trim()}</p>
+            </details>
+            <Button className="bma-btn bma-btn--secondary" onPress={cancelEvaluation}>
+              <ArrowLeft aria-hidden="true" focusable="false" size={18} />
+              {copy.backToEdit}
+            </Button>
+          </div>
+        </section>
+      )}
+
+      {step === "clarify" && result && (
+        <section className="bma-col bma-col--narrow" aria-labelledby={`${ids}-clarify`}>
+          <form className="bma-card" onSubmit={onSubmit("clarify")} noValidate>
+            <h1
+              id={`${ids}-clarify`}
+              ref={headingRef}
+              tabIndex={-1}
+              className="bma-h1 bma-h1--card"
+            >
+              {copy.clarifyTitle}
+            </h1>
+            {result.questions.map((q) => (
+              <QuestionField
+                key={q.key}
+                ids={ids}
+                questionKey={q.key}
+                text={q.text}
+                draft={draft}
+                errors={errors}
+                areaRef={areaRef}
+                onChoice={setChoice}
+                onArea={setArea}
+              />
+            ))}
+            <details className="bma-details">
+              <summary>{copy.showDescription}</summary>
+              <p className="bma-hint">{draft.situation.trim()}</p>
+            </details>
+            <div className="bma-row">
+              <Button type="submit" className="bma-btn">
+                <Search aria-hidden="true" focusable="false" size={18} />
+                {copy.recheck}
               </Button>
+              <button type="button" className="bma-link" onClick={() => go("describe")}>
+                {copy.editDescription}
+              </button>
             </div>
-          </section>
-        )}
+          </form>
+        </section>
+      )}
 
-        {step === "clarify" && result && (
-          <section className="bma-col bma-col--narrow" aria-labelledby={`${ids}-clarify`}>
-            <form className="bma-card" onSubmit={onSubmit("clarify")} noValidate>
-              <h1
-                id={`${ids}-clarify`}
-                ref={headingRef}
-                tabIndex={-1}
-                className="bma-h1 bma-h1--card"
-              >
-                {copy.clarifyTitle}
-              </h1>
-              {result.questions.map((q) => (
-                <QuestionField
-                  key={q.key}
-                  ids={ids}
-                  questionKey={q.key}
-                  text={q.text}
-                  draft={draft}
-                  errors={errors}
-                  areaRef={areaRef}
-                  onChoice={setChoice}
-                  onArea={setArea}
-                />
-              ))}
-              <details className="bma-details">
-                <summary>{copy.showDescription}</summary>
-                <p className="bma-hint">{draft.situation.trim()}</p>
-              </details>
-              <div className="bma-row">
-                <Button type="submit" className="bma-btn">
-                  <Search aria-hidden="true" focusable="false" size={18} />
-                  {copy.recheck}
-                </Button>
-                <button type="button" className="bma-link" onClick={() => go("describe")}>
-                  {copy.editDescription}
-                </button>
-              </div>
-            </form>
-          </section>
-        )}
-
-        {step === "result" && result && (
-          // Interim summary. The full S05 overview and checklist belong to issue #4.
-          <section className="bma-col" aria-labelledby={`${ids}-result`}>
-            <div className="bma-card">
-              <h1
-                id={`${ids}-result`}
-                ref={headingRef}
-                tabIndex={-1}
-                className="bma-h1 bma-h1--card"
-              >
-                {statusLabel[result.status]}
-              </h1>
-              {result.notice && <p>{result.notice}</p>}
-              <div className="bma-row">
-                <Button className="bma-btn" onPress={openEdit}>
-                  <PencilLine aria-hidden="true" focusable="false" size={18} />
-                  {copy.editFacts}
-                </Button>
-                <button type="button" className="bma-link" onClick={() => go("describe")}>
-                  {copy.editDescription}
-                </button>
-              </div>
+      {step === "result" && result && (
+        // Interim summary. The full S05 overview and checklist belong to issue #4.
+        <section className="bma-col" aria-labelledby={`${ids}-result`}>
+          <div className="bma-card">
+            <h1 id={`${ids}-result`} ref={headingRef} tabIndex={-1} className="bma-h1 bma-h1--card">
+              {statusLabel[result.status]}
+            </h1>
+            {result.notice && <p>{result.notice}</p>}
+            <div className="bma-row">
+              <Button className="bma-btn" onPress={openEdit}>
+                <PencilLine aria-hidden="true" focusable="false" size={18} />
+                {copy.editFacts}
+              </Button>
+              <button type="button" className="bma-link" onClick={() => go("describe")}>
+                {copy.editDescription}
+              </button>
             </div>
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        {step === "edit" && (
-          <EditStep
-            ids={ids}
-            draft={draft}
-            snapshot={editSnapshot ?? draft}
-            errors={errors}
-            headingRef={headingRef}
-            areaRef={areaRef}
-            onChoice={setChoice}
-            onArea={setArea}
-            onSubmit={onSubmit("edit")}
-            onCancel={cancelEdit}
-          />
-        )}
+      {step === "edit" && (
+        <EditStep
+          ids={ids}
+          draft={draft}
+          snapshot={editSnapshot ?? draft}
+          errors={errors}
+          headingRef={headingRef}
+          areaRef={areaRef}
+          onChoice={setChoice}
+          onArea={setArea}
+          onSubmit={onSubmit("edit")}
+          onCancel={cancelEdit}
+        />
+      )}
 
-        {step === "error" && failure && (
-          <ErrorStep
-            ids={ids}
-            failure={failure}
-            draft={draft}
-            errors={errors}
-            headingRef={headingRef}
-            situationRef={situationRef}
-            onChange={(situation) => setDraft((d) => ({ ...d, situation }))}
-            onRetry={() => submitFrom("error")}
-            onFix={() => go("describe")}
-          />
-        )}
-      </main>
-    </div>
+      {step === "error" && failure && (
+        <ErrorStep
+          ids={ids}
+          failure={failure}
+          draft={draft}
+          errors={errors}
+          headingRef={headingRef}
+          situationRef={situationRef}
+          onChange={(situation) => setDraft((d) => ({ ...d, situation }))}
+          onRetry={() => submitFrom("error")}
+          onFix={() => go("describe")}
+        />
+      )}
+    </AppShell>
   );
 }
 
