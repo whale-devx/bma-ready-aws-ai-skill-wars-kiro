@@ -11,6 +11,7 @@ This folder is optional. It holds local Markdown notes, which you can open as an
 
 Project requirements are in [PRD.md](../PRD.md).
 
+- [U003 evidence review worksheet for EH0207 and EH0206, 2026-11-30](u003-evidence-review-2026-11-30.md) · Rule-by-rule check of the registry against its sources, with interpretations, proposed corrections and a blank reviewer sign-off. Awaiting a reviewer.
 - [U003 source register for EH0207 and EH0206, 2026-11-30](u003-source-register-2026-11-30.md) · Explains the draft [rule and evidence registry](../packages/knowledge/data/registry.json): sources read, item mapping, pending form references and open questions. No record is reviewed yet.
 - [Food-premises routing in Bangkok, reviewed against official sources on 2026-11-29](food-premises-routing.md) · Area thresholds, partial document coverage and unresolved form-version questions; see the pending-review warning in the note.
 
