@@ -134,24 +134,6 @@ export interface NormalizedRequest {
   missingItemIds: ReadonlySet<string>;
   declaredItemIds: ReadonlySet<string>;
 }
-export interface ApplicableRule {
-  id: string;
-  item: ItemDef;
-  applies: boolean;
-  required: boolean;
-}
-export interface RuleSet {
-  serviceId: ServiceId;
-  registry: ItemRegistry;
-  rules: readonly ApplicableRule[];
-  sources: readonly Source[];
-  dataStatus: DataStatus;
-  reviewed: boolean;
-}
-export type LoadRulesResult = { ok: true; rules: RuleSet } | { ok: false };
-export type LoadCatalogResult =
-  | { ok: true; catalog: ItemRegistry; revision: string }
-  | { ok: false };
 export interface ValidationContext {
   facts: VerifiedFacts;
   rules: RuleSet;
