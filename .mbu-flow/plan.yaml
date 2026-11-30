@@ -1,0 +1,115 @@
+# Draft pending MOB review. See MOB-CHECKLIST.md.
+# Unit ownership and disabled helper ticket stubs. The event issue backlog is in tasks/B001/README.md.
+schema_version: 1
+project_id: bma-ready
+intent_id: prd-v2-preflight
+repository: owner/repository  # Placeholder pending canonical checkout
+bolt_id: B001
+contract:
+  id: public-v2-rc2
+  path: contracts/public.md
+  sha256: 9028e8a752bad8c12350206fe9e78a5a1e3e8f1dfa4f4c75c968740a100b9c51
+units:
+  - id: U001
+    title: Frontend and UX
+    objective: "Build Thai intake, clarification and source-backed checklist screens with editable state, official handoff and recovery. Treat export as P1."
+    status: draft
+    depends_on: []
+    owned_paths:
+      - packages/ui/src/
+      - packages/ui/tests/
+      - apps/web/src/app/page.tsx
+      - apps/web/src/app/globals.css
+      - apps/web/src/app/citizen/
+      - apps/web/src/app/business/
+      - apps/web/src/app/assessment/
+      - apps/web/src/app/services/
+    spec: .kiro/specs/u001/requirements.md
+    requirements:
+      - FR-01
+      - FR-04
+      - FR-06
+      - FR-07
+      - FR-08
+      - FR-09
+      - FR-10
+    acceptance_criteria:
+      - "Mobile and keyboard users can complete the core journey. Late responses cannot replace current results. Errors preserve input."
+    test_commands:
+      - "bun test ./packages/ui/tests"
+    test_double: packages/ui/tests/fixtures/assess-http.json
+    tickets:
+      - key: implementation
+        title: "U001 Frontend and UX"
+  - id: U002
+    title: AI engine
+    objective: "Identify supported intent and ask focused questions for material unknowns. Produce a structured assessment grounded in supplied rules."
+    status: draft
+    depends_on: []
+    owned_paths:
+      - packages/engine/src/
+      - packages/engine/tests/
+      - packages/engine/prompts/
+    spec: .kiro/specs/u002/requirements.md
+    requirements:
+      - FR-02
+      - FR-04
+      - FR-05
+      - FR-06
+    acceptance_criteria:
+      - "Ambiguous input prompts clarification. Unsupported intent, facts, and source claims cannot produce a ready result."
+    test_commands:
+      - "bun test ./packages/engine/tests"
+    test_double: packages/engine/tests/fixtures/rules.json
+    tickets:
+      - key: implementation
+        title: "U002 AI engine"
+  - id: U003
+    title: Knowledge and trust
+    objective: "Provide reviewed service records, conditional rules, provenance and applicability validation."
+    status: draft
+    depends_on: []
+    owned_paths:
+      - packages/knowledge/src/
+      - packages/knowledge/tests/
+      - packages/knowledge/data/
+      - knowledge-vault/
+    spec: .kiro/specs/u003/requirements.md
+    requirements:
+      - FR-03
+      - FR-05
+      - FR-09
+    acceptance_criteria:
+      - "Boundary and unknown facts are evaluated consistently. Missing, conflicting or unreviewed evidence prevents a ready claim."
+    test_commands:
+      - "bun test ./packages/knowledge/tests"
+    test_double: packages/knowledge/tests/fixtures/assessment.json
+    tickets:
+      - key: implementation
+        title: "U003 Knowledge and trust"
+  - id: U004
+    title: API and integration
+    objective: "Compose the assessment HTTP endpoint, validate request and response, handle Kiro runtime errors and integrate the selected journey."
+    status: draft
+    depends_on: []
+    owned_paths:
+      - packages/api/src/
+      - packages/api/tests/
+      - apps/web/src/app/api/
+      - tests/integration/
+      - README.md
+    spec: .kiro/specs/u004/requirements.md
+    requirements:
+      - FR-01
+      - FR-05
+      - FR-07
+      - FR-08
+      - FR-09
+    acceptance_criteria:
+      - "Malformed requests and provider failures receive safe contract errors. Clean-start live evidence includes changed input and uncertainty."
+    test_commands:
+      - "bun test ./packages/api/tests"
+    test_double: packages/api/tests/fixtures/collaborators.ts
+    tickets:
+      - key: implementation
+        title: "U004 API and integration"

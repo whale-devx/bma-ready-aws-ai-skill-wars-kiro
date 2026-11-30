@@ -1,0 +1,575 @@
+{
+  "pack_version": "research-draft-1",
+  "as_of": "2026-11-29",
+  "language": "en",
+  "resident_examples_language": "th",
+  "purpose": "Evidence handoff for U003 and Kiro-led review; not a production rule set or a public-contract payload.",
+  "repository": {
+    "url": "https://github.com/whale-devx/bma-ready-aws-ai-skill-wars-kiro",
+    "inspected_commit": "40b44d78d8b78e5e6377c8756a9798592159e6dd",
+    "writes_performed": false,
+    "runtime_tested": false,
+    "kiro_called_in_this_session": false
+  },
+  "global_review_status": "pending_team_human_review",
+  "production_import_allowed": false,
+  "sources": [
+    {
+      "id": "REPO-README",
+      "title": "Repository README",
+      "url": "https://github.com/whale-devx/bma-ready-aws-ai-skill-wars-kiro/blob/40b44d78d8b78e5e6377c8756a9798592159e6dd/README.md",
+      "publisher": "Project team",
+      "kind": "repository_context",
+      "access_method": "authenticated_github_connector",
+      "locator": null,
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "repository_commit": "40b44d78d8b78e5e6377c8756a9798592159e6dd"
+    },
+    {
+      "id": "REPO-ROUTING",
+      "title": "Food-premises routing research note",
+      "url": "https://github.com/whale-devx/bma-ready-aws-ai-skill-wars-kiro/blob/40b44d78d8b78e5e6377c8756a9798592159e6dd/knowledge-vault/food-premises-routing.th.md",
+      "publisher": "Project team",
+      "kind": "repository_context",
+      "access_method": "authenticated_github_connector",
+      "locator": null,
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "repository_commit": "40b44d78d8b78e5e6377c8756a9798592159e6dd"
+    },
+    {
+      "id": "REPO-U003",
+      "title": "U003 knowledge work item",
+      "url": "https://github.com/whale-devx/bma-ready-aws-ai-skill-wars-kiro/blob/40b44d78d8b78e5e6377c8756a9798592159e6dd/tasks/B001/issues/U003.md",
+      "publisher": "Project team",
+      "kind": "repository_context",
+      "access_method": "authenticated_github_connector",
+      "locator": null,
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "repository_commit": "40b44d78d8b78e5e6377c8756a9798592159e6dd"
+    },
+    {
+      "id": "BMA-NOTIFY",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "publisher": "Bangkok Metropolitan Administration",
+      "kind": "service_manual",
+      "access_method": "official_search_index_excerpts_direct_fetch_failed",
+      "locator": "Eligibility; required documents; process steps",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "coverage": "partial",
+      "effective_date": null
+    },
+    {
+      "id": "BMA-LICENCE",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "publisher": "Bangkok Metropolitan Administration",
+      "kind": "service_manual",
+      "access_method": "official_search_index_excerpts_direct_fetch_failed",
+      "locator": "Eligibility; document items 4, 9, 10, 13; process steps",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "coverage": "partial",
+      "effective_date": null
+    },
+    {
+      "id": "BMA-ORD-2026",
+      "title": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง สถานที่จำหน่ายอาหารและสถานที่สะสมอาหาร (ฉบับที่ 2) พ.ศ. 2569",
+      "url": "https://foodsanitation.bangkok.go.th/assets/uploads/document/document/20260410_27078.pdf",
+      "publisher": "Royal Gazette; official copy hosted by BMA Food Sanitation Division",
+      "kind": "legal_instrument",
+      "access_method": "pdf_screenshots_visually_reviewed",
+      "locator": "PDF pages 1–3 (1-based); Gazette volume 143, special part 85 ง, printed page 74",
+      "publication_date": "2026-03-30",
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "signed_date": "2026-03-05",
+      "effective_date": "2026-03-31",
+      "effective_date_basis": "Clause 2: day after Gazette publication",
+      "coverage": "pages_1_to_3_only_of_19"
+    },
+    {
+      "id": "BMA-FLOW-2022",
+      "title": "กระบวนงานการอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่) กรณีใบอนุญาต",
+      "url": "https://foodsanitation.bangkok.go.th/assets/uploads/guidelines/document/20221219_52218.pdf",
+      "publisher": "BMA Food Sanitation Division",
+      "kind": "historical_process_guidance",
+      "access_method": "pdf_text_and_page_1_screenshot",
+      "locator": "PDF page 1, step 3",
+      "publication_date": "2022-12-15",
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "current_validity": "not_established"
+    },
+    {
+      "id": "BMA-GUIDANCE-INDEX",
+      "title": "Food-premises guidance directory",
+      "url": "https://foodsanitation.bangkok.go.th/content/index/guidelines/5",
+      "publisher": "BMA Food Sanitation Division",
+      "kind": "discovery_index",
+      "access_method": "official_search_index_and_cached_html_disagree",
+      "locator": "Indexed entries dated 2026-09-09 and 2026-09-24",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "coverage": "titles_and_dates_only",
+      "warning": "Cached open results omit the newer entries; underlying September documents were not retrieved."
+    },
+    {
+      "id": "OSMEP-DASHBOARD",
+      "title": "SME Big Data Dashboard",
+      "url": "https://smebigdata.sme.go.th/msme/",
+      "publisher": "Office of Small and Medium Enterprises Promotion (OSMEP)",
+      "kind": "market_statistics",
+      "access_method": "html_text",
+      "locator": "Headline SME counts for B.E. 2568",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "data_year": 2025,
+      "geography": "Thailand",
+      "warning": "Read national headline values only. No Bangkok-filtered extract obtained."
+    },
+    {
+      "id": "NSO-2022-TABLE-C",
+      "title": "สำมะโนธุรกิจและอุตสาหกรรม พ.ศ.2565 ธุรกิจทางการค้าและธุรกิจทางการบริการ กรุงเทพมหานคร",
+      "url": "https://www.nso.go.th/public/e-book/Census_Survey/Bangkok_Province/62/",
+      "publisher": "National Statistical Office Thailand",
+      "kind": "market_statistics",
+      "access_method": "html_ebook_text",
+      "locator": "Viewer page 62; printed page 34; Table ค",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "census_year": 2022,
+      "geography": "Bangkok",
+      "warning": "Historical establishment stock; not new applications or startup intentions."
+    },
+    {
+      "id": "NSO-2022-STRUCTURE",
+      "title": "NSO 2022 Bangkok census: legal and economic organization",
+      "url": "https://www.nso.go.th/public/e-book/Census_Survey/Bangkok_Province/11/",
+      "publisher": "National Statistical Office Thailand",
+      "kind": "market_statistics",
+      "access_method": "html_ebook_text",
+      "locator": "Viewer page 11",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "census_year": 2022,
+      "geography": "Bangkok"
+    },
+    {
+      "id": "OSMEP-OPEN-CATALOG",
+      "title": "จำนวนวิสาหกิจขนาดกลางและขนาดย่อม",
+      "url": "https://data.go.th/dataset/number-of-sme",
+      "publisher": "OSMEP, catalogued by DGA",
+      "kind": "dataset_catalogue",
+      "access_method": "html_text",
+      "locator": "Metadata and resource listing",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "metadata_updated": "2025-05-15",
+      "latest_data_year_listed": 2024,
+      "license_label": "Creative Commons Attributions",
+      "license_version": null,
+      "warning": "CSV/XLSX resource content not downloaded or aggregated. Dataset-specific license version not established."
+    },
+    {
+      "id": "BMA-PORTAL",
+      "title": "GOV.BKK public service portal",
+      "url": "https://gov.bangkok.go.th/",
+      "publisher": "Bangkok Metropolitan Administration",
+      "kind": "existing_service",
+      "access_method": "html_text",
+      "locator": "Agencies and systems; public service channels",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "warning": "Portal advertises Gov AI and BMA OSS; no live task completion or AI quality evaluation performed."
+    },
+    {
+      "id": "RATCHATHEWI-CONTACT",
+      "title": "Ratchathewi district management/contact directory",
+      "url": "https://webportal.bangkok.go.th/ratchathewi/page/sub/31471/%25E0%25B8%2584%25E0%25B8%2593%25E0%25B8%25B0%25E0%25B8%259C%25E0%25B8%25B9%25E0%25B9%2589%25E0%25B8%259A%25E0%25B8%25A3%25E0%25B8%25B4%25E0%25B8%25AB%25E0%25B8%25B2%25E0%25B8%25A3%25E0%25B8%25AB%25E0%25B8%2599%25E0%25B9%2588%25E0%25B8%25A7%25E0%25B8%25A2%25E0%25B8%2587%25E0%25B8%25B2%25E0%25B8%2599",
+      "publisher": "Ratchathewi District Office, Bangkok Metropolitan Administration",
+      "kind": "service_directory",
+      "access_method": "official_search_index_excerpt",
+      "locator": "Environment and Sanitation Section: 0 2354 4214",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "warning": "Telephone number observed in official directory; no call placed."
+    },
+    {
+      "id": "NSO-USER-PAGE",
+      "title": "User-supplied NSO ebook page",
+      "url": "https://www.nso.go.th/public/e-book/Census_Survey/Bangkok_Province/10/",
+      "publisher": "National Statistical Office Thailand",
+      "kind": "source_access_record",
+      "access_method": "fetch_failed",
+      "locator": "Viewer page 10",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "warning": "Specific supplied page could not be fetched. Other pages from the same ebook were read."
+    },
+    {
+      "id": "BMA-COMMERCIAL",
+      "title": "การจดทะเบียนพาณิชย์จัดตั้งใหม่",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=c9bbe0e6-b008-487d-9bea-061652f09fcc",
+      "publisher": "Bangkok Metropolitan Administration",
+      "kind": "adjacent_service",
+      "access_method": "official_search_index_excerpt",
+      "locator": "Service name and description",
+      "publication_date": null,
+      "retrieved_on": "2026-11-29",
+      "human_review_status": "pending",
+      "warning": "Discovery only; not reviewed as an applicable requirement for the pilot. Do not impose on every business."
+    }
+  ],
+  "claims": [
+    {
+      "id": "SCOPE-01",
+      "type": "product_constraint",
+      "statement": "Pilot covers a new fixed-location cafe/restaurant, Thai individual, self-filing, Ratchathewi, area greater than zero and at most 300 m².",
+      "source_ids": [
+        "REPO-ROUTING",
+        "REPO-U003"
+      ],
+      "status": "observed_in_repository",
+      "not_a_legal_rule": true
+    },
+    {
+      "id": "RULE-AREA-01",
+      "type": "routing_candidate",
+      "statement": "For the in-scope Bangkok food-premises service, area at most 200 m² uses the notification-certificate route.",
+      "service_label_th": "หนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "project_service_id": "EH0207",
+      "source_ids": [
+        "BMA-NOTIFY",
+        "REPO-ROUTING"
+      ],
+      "status": "source_observed_pending_human_review",
+      "coverage": "routing_only",
+      "effective_from": null
+    },
+    {
+      "id": "RULE-AREA-02",
+      "type": "routing_candidate",
+      "statement": "For the in-scope Bangkok food-premises service, area above 200 m² uses the new-licence route. The prototype further limits support to 300 m².",
+      "service_label_th": "ใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "project_service_id": "EH0206",
+      "source_ids": [
+        "BMA-LICENCE",
+        "REPO-ROUTING"
+      ],
+      "status": "source_observed_pending_human_review",
+      "coverage": "routing_only",
+      "effective_from": null
+    },
+    {
+      "id": "RULE-DEST-01",
+      "type": "destination_candidate",
+      "statement": "Use the Environment and Sanitation Section of the district where the premises are located, or BMA OSS.",
+      "source_ids": [
+        "BMA-NOTIFY",
+        "BMA-LICENCE"
+      ],
+      "status": "source_observed_pending_human_review"
+    },
+    {
+      "id": "CHANGE-FORM-01",
+      "type": "legal_update",
+      "statement": "The 2026 amendment replaces clause 40. Notification forms are attached to the ordinance; licence forms are to be prescribed by the Bangkok Governor.",
+      "source_ids": [
+        "BMA-ORD-2026"
+      ],
+      "status": "visually_observed_pending_human_review",
+      "effective_from": "2026-03-31"
+    },
+    {
+      "id": "CHANGE-FORM-02",
+      "type": "form_version_issue",
+      "statement": "The notification application annex is labelled รสอ.1. The repository and indexed service manual refer to สอ.1. Reconcile legal and operational versions before releasing a form download.",
+      "source_ids": [
+        "BMA-ORD-2026",
+        "BMA-NOTIFY",
+        "REPO-ROUTING"
+      ],
+      "status": "release_blocker"
+    },
+    {
+      "id": "CONFLICT-FORM-03",
+      "type": "unresolved_conflict",
+      "statement": "The indexed licence manual names สอ.2; the 2022 process guide names สอ.1. The currently prescribed Governor licence form was not located.",
+      "source_ids": [
+        "BMA-LICENCE",
+        "BMA-FLOW-2022",
+        "BMA-ORD-2026"
+      ],
+      "status": "release_blocker",
+      "display_form_code": false
+    },
+    {
+      "id": "DOC-RIGHTS-01",
+      "type": "document_requirement_candidate",
+      "statement": "Evidence of a right to use the premises can include consent, title, purchase or lease evidence; a lease is not the only possible evidence.",
+      "source_ids": [
+        "BMA-NOTIFY",
+        "BMA-LICENCE",
+        "BMA-ORD-2026"
+      ],
+      "status": "source_observed_pending_human_review",
+      "coverage": "partial"
+    },
+    {
+      "id": "DOC-MODE-01",
+      "type": "document_handling_candidate",
+      "statement": "The 2026 notification annex separates original evidence to present from copies to attach. Do not convert it to a blanket upload-copies requirement.",
+      "source_ids": [
+        "BMA-ORD-2026"
+      ],
+      "status": "source_observed_pending_human_review",
+      "locator": "PDF page 3"
+    },
+    {
+      "id": "TIME-NOTIFY-01",
+      "type": "published_service_standard",
+      "statement": "Indexed GOV.BKK notification manual states 7 working days after complete-document verification.",
+      "source_ids": [
+        "BMA-NOTIFY"
+      ],
+      "value": 7,
+      "unit": "working_days",
+      "clock_start": "official_document_completeness_verification",
+      "observed_processing_time": false,
+      "status": "pending_freshness_and_district_review"
+    },
+    {
+      "id": "TIME-LICENCE-01",
+      "type": "published_service_standard",
+      "statement": "Indexed GOV.BKK licence manual states 30 working days after complete-document verification. Do not conflate this with statutory day-count provisions or promise an approval date.",
+      "source_ids": [
+        "BMA-LICENCE"
+      ],
+      "value": 30,
+      "unit": "working_days",
+      "clock_start": "official_document_completeness_verification",
+      "observed_processing_time": false,
+      "status": "pending_freshness_and_legal_day_count_review"
+    },
+    {
+      "id": "METRIC-NSO-01",
+      "type": "historical_market_stock",
+      "label": "Bangkok trade and service establishments",
+      "value": 256484,
+      "unit": "establishments",
+      "census_year": 2022,
+      "geography": "Bangkok",
+      "source_ids": [
+        "NSO-2022-TABLE-C"
+      ],
+      "not_new_business_demand": true
+    },
+    {
+      "id": "METRIC-NSO-02",
+      "type": "historical_market_stock",
+      "label": "Bangkok food and beverage service establishments",
+      "value": 51012,
+      "unit": "establishments",
+      "census_year": 2022,
+      "geography": "Bangkok",
+      "source_ids": [
+        "NSO-2022-TABLE-C"
+      ],
+      "not_current_licence_count": true,
+      "not_pilot_addressable_total": true
+    },
+    {
+      "id": "METRIC-NSO-03",
+      "type": "historical_market_structure",
+      "label": "Share with 1–5 persons engaged",
+      "numerator": 211058,
+      "denominator": 256484,
+      "calculation": "211058 / 256484 * 100",
+      "value": 82.3,
+      "unit": "percent",
+      "census_year": 2022,
+      "source_ids": [
+        "NSO-2022-TABLE-C"
+      ],
+      "status": "calculated_from_source",
+      "warning": "Do not call this the statutory MSME definition."
+    },
+    {
+      "id": "METRIC-NSO-04",
+      "type": "historical_market_structure",
+      "label": "Individually owned legal form",
+      "value": 69.9,
+      "unit": "percent",
+      "census_year": 2022,
+      "source_ids": [
+        "NSO-2022-STRUCTURE"
+      ]
+    },
+    {
+      "id": "METRIC-NSO-05",
+      "type": "historical_market_structure",
+      "label": "Single-office organization",
+      "value": 92.8,
+      "unit": "percent",
+      "census_year": 2022,
+      "source_ids": [
+        "NSO-2022-STRUCTURE"
+      ]
+    },
+    {
+      "id": "METRIC-OSMEP-01",
+      "type": "national_market_stock",
+      "label": "SME count displayed for B.E. 2568",
+      "value": 3283650,
+      "unit": "enterprises",
+      "data_year": 2025,
+      "geography": "Thailand",
+      "source_ids": [
+        "OSMEP-DASHBOARD"
+      ],
+      "not_bangkok_total": true
+    },
+    {
+      "id": "METRIC-OSMEP-02",
+      "type": "national_registration_flow",
+      "label": "SME juristic-person establishments displayed for B.E. 2568",
+      "value": 85133,
+      "unit": "juristic_person_establishments",
+      "data_year": 2025,
+      "geography": "Thailand",
+      "source_ids": [
+        "OSMEP-DASHBOARD"
+      ],
+      "not_all_shop_openings": true,
+      "not_bangkok_total": true
+    }
+  ],
+  "blockers": [
+    "Notification form reference must be reconciled against the 2026 ordinance and current district/OSS workflow.",
+    "Current Governor-prescribed licence application form remains unlocated.",
+    "September 2026 guidance titles found, but underlying texts were not retrieved.",
+    "No complete human-reviewed, district-specific document checklist is established.",
+    "No Bangkok new-business-intention count or annual new food-premises application count established.",
+    "No observed user rework, time-saving or adoption baseline.",
+    "No implementation, live Kiro integration or application tests performed."
+  ],
+  "proposed_acceptance_checks": [
+    {
+      "id": "K01",
+      "input_change": "All other pilot conditions satisfied; area 200",
+      "expected": "Notification route EH0207",
+      "kind": "proposed_acceptance_check",
+      "executed": false
+    },
+    {
+      "id": "K02",
+      "input_change": "All other pilot conditions satisfied; area 200.01",
+      "expected": "New-licence route EH0206; no rounding to 200",
+      "kind": "proposed_acceptance_check",
+      "executed": false
+    },
+    {
+      "id": "K03",
+      "input_change": "Area missing",
+      "expected": "Ask for area; do not pick a route",
+      "kind": "proposed_acceptance_check",
+      "executed": false
+    },
+    {
+      "id": "K04",
+      "input_change": "District missing",
+      "expected": "Ask where premises are located; do not assume Ratchathewi",
+      "kind": "proposed_acceptance_check",
+      "executed": false
+    },
+    {
+      "id": "K05",
+      "input_change": "Area zero, negative or malformed",
+      "expected": "Request a valid positive area",
+      "kind": "proposed_acceptance_check",
+      "executed": false
+    },
+    {
+      "id": "K06",
+      "input_change": "Area >300, other district, juristic person, proxy, mobile premises or renewal",
+      "expected": "Explain prototype scope and offer official handoff; never claim the business is legally prohibited",
+      "kind": "proposed_acceptance_check",
+      "executed": false
+    },
+    {
+      "id": "K07",
+      "input_change": "No lease, but a premises-use consent document is declared",
+      "expected": "Consider an alternative evidence category; do not demand a lease solely because it is missing; actual sufficiency remains subject to review",
+      "kind": "proposed_acceptance_check",
+      "executed": false
+    },
+    {
+      "id": "K08",
+      "input_change": "Request current licence form number",
+      "expected": "Show unresolved status and official handoff, not a guessed code",
+      "kind": "proposed_acceptance_check",
+      "executed": false
+    },
+    {
+      "id": "K09",
+      "input_change": "Kiro timeout or retrieval failure",
+      "expected": "Keep user input, show failure and retry/handoff; never substitute an undisclosed replay",
+      "kind": "proposed_acceptance_check",
+      "executed": false
+    },
+    {
+      "id": "K10",
+      "input_change": "Incomplete, stale or conflicting critical evidence",
+      "expected": "Block ready-to-submit claim and show exactly what is unresolved",
+      "kind": "proposed_acceptance_check",
+      "executed": false
+    }
+  ],
+  "knowledge_design_recommendation": {
+    "collections": [
+      "regulatory_rules",
+      "service_directory",
+      "market_evidence",
+      "evaluation_cases"
+    ],
+    "keep_market_evidence_out_of_legal_routing": true,
+    "fields": [
+      "claim_id",
+      "source_id",
+      "service",
+      "geography",
+      "applicability",
+      "source_locator",
+      "publication_date",
+      "effective_from",
+      "effective_to",
+      "retrieved_on",
+      "reviewer",
+      "review_status",
+      "coverage",
+      "conflicts",
+      "fallback"
+    ],
+    "null_means_unknown_not_not_required": true,
+    "pipeline": "Kiro classify/extract -> deterministic scope and area checks -> retrieve reviewed rules -> validate provenance/conflicts -> Kiro explain with evidence IDs -> user review -> official handoff"
+  },
+  "rights_note": "Original summaries only. Retain source attribution. OSMEP catalogue lists Creative Commons Attributions without a verified version. No blanket reuse licence was established for entire source sites or assets."
+}

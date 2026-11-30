@@ -1,0 +1,22 @@
+schema_version: 1
+autonomy:
+  enabled: false
+  ticket_creation: autonomous
+scope:
+  repositories: []
+  allowed_paths:
+    - src/
+    - tests/
+    - README.md
+  protected_paths:
+    - .github/
+    - .kiro/
+    - contracts/
+    - package.json
+    - package-lock.json
+limits:
+  max_units: 4
+  max_tickets_per_intent: 4
+  max_parallel_units: 4
+ticketing:
+  provider: github

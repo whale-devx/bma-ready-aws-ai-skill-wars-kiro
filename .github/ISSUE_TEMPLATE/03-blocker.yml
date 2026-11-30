@@ -1,0 +1,73 @@
+name: "03 · Blocker / bug"
+description: "Escalate a delivery blocker, contract drift or reproducible bug."
+title: "[BLOCKER] "
+body:
+  -
+    type: "markdown"
+    attributes:
+      value: "ถ้าแก้ใน issue เดิมได้ ให้ comment แทนการสร้างใหม่. หยุด affected work เมื่อ contract drift, shared path conflict หรือ evidence ไม่พอ; แจ้ง MOB โดยไม่เปลี่ยน policy/contract เอง."
+  -
+    type: "input"
+    id: "affected-work"
+    attributes:
+      label: "Affected work"
+      description: "ระบุ Bolt / Unit / issue link หรือรหัสการ์ดเดิม"
+      placeholder: "B001 / U003-02 / #number"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "owner-deadline"
+    attributes:
+      label: "Owner / deadline (ICT)"
+      description: "ระบุ @username ผู้รับผิดชอบหลักหนึ่งคน และเวลาส่งมอบ; ตั้ง Assignee จริงใน sidebar ด้วย"
+      placeholder: "@username · YYYY-MM-DD HH:mm +07:00"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "impact"
+    attributes:
+      label: "Impact"
+      description: "ระบุผลกระทบต่อ core และการส่งงาน"
+      options:
+        - "P0 · Blocks gate / core demo"
+        - "P1 · Degrades delivery"
+        - "P2 · Non-core"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "reproduction"
+    attributes:
+      label: "Reproduction / observed vs expected"
+      description: "แนบ commit, fixture/real mode, steps, expected, actual, redacted logs; ห้ามแนบ secrets หรือข้อมูลส่วนบุคคล"
+      value: "- Revision / mode:\n- Steps:\n- Expected:\n- Observed:\n- Evidence:"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "decision"
+    attributes:
+      label: "Containment / decision needed"
+      description: "ระบุ affected paths, งานที่หยุด, workaround ที่ปลอดภัย และผู้ต้องตัดสินใจ (MOB หากเป็น shared contract)"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "acceptance"
+    attributes:
+      label: "Acceptance criteria"
+      description: "ระบุเงื่อนไขตรวจรับและ FR/T ที่เกี่ยวข้อง; ยังไม่ต้องติ๊กตอนเปิด issue"
+      value: "- [ ] "
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "evidence"
+    attributes:
+      label: "Evidence at handoff"
+      description: "เติมตอนตรวจรับ: revision/PR, command, timestamp, exit code, result, redacted evidence link และข้อจำกัด; ห้ามติ๊กก่อนสังเกตผล"
+      value: "Pending — add evidence before acceptance."
+    validations:
+      required: false

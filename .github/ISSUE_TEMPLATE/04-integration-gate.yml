@@ -1,0 +1,70 @@
+name: "04 · Integration gate"
+description: "Accept unit handoffs and verify clean-start live integration through U004."
+title: "[U004-03] "
+body:
+  -
+    type: "markdown"
+    attributes:
+      value: "สำหรับ B001 ใช้การ์ด U004-03 เดิม; ไม่เปิด integration issue ซ้ำ. Unit tests ที่ใช้ fixture ไม่ใช่หลักฐาน live inference."
+  -
+    type: "input"
+    id: "work-reference"
+    attributes:
+      label: "Work reference"
+      description: "ระบุ Bolt + รหัสการ์ดเดิม + ลิงก์ spec/card; ใช้รหัสใหม่หลัง MOB ตกลงเท่านั้น"
+      placeholder: "B001 / U002-01 / tasks/B001/issues/cards/U002-01.md"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "owner-deadline"
+    attributes:
+      label: "Owner / deadline (ICT)"
+      description: "ระบุ @username ผู้รับผิดชอบหลักหนึ่งคน และเวลาส่งมอบ; ตั้ง Assignee จริงใน sidebar ด้วย"
+      placeholder: "@username · YYYY-MM-DD HH:mm +07:00"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "dependencies"
+    attributes:
+      label: "Dependencies / readiness"
+      description: "อ้าง issue จริง (#number) หรือรหัสการ์ดและสถานะ; ถ้าไม่มีให้ระบุ none"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "baseline"
+    attributes:
+      label: "Approved baseline / unit revisions"
+      description: "ระบุ contract ID + SHA-256 และ U001-U004 revision/PR พร้อมผล independent tests; ระบุข้อจำกัดทุก Unit"
+      value: "- Contract ID / SHA-256:\n- U001:\n- U002:\n- U003:\n- U004:"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "scenario"
+    attributes:
+      label: "Live scenarios / expected results"
+      description: "ระบุ input, expected output, source/coverage และ failure case ตาม contract; อ้าง fixture paths จาก backlog"
+      value: "- Missing area / clarification:\n- 200 m² vs 200.01 m² (route boundary):\n- Edited input / changed result:\n- Timeout / unavailable rules / safe retry:"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "verification"
+    attributes:
+      label: "Integration acceptance checklist"
+      description: "ติ๊กหลังตรวจจริงเท่านั้น; ใช้คำสั่งจริงจาก README/spec และบันทึก mode/trace"
+      value: "- [ ] Clean start, frozen install, lint, typecheck, unit tests, build, E2E\n- [ ] Actual Kiro invocation and redacted stage trace linked; no replay claimed as live\n- [ ] Changed input and missing information yield contract-correct results\n- [ ] Source IDs/coverage and failure/retry verified\n- [ ] MOB informed of gate result and remaining risks"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "evidence"
+    attributes:
+      label: "Evidence at handoff"
+      description: "เติมตอนตรวจรับ: revision/PR, command, timestamp, exit code, result, redacted evidence link และข้อจำกัด; ห้ามติ๊กก่อนสังเกตผล"
+      value: "Pending — add evidence before acceptance."
+    validations:
+      required: false

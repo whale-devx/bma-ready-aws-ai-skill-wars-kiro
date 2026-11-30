@@ -1,0 +1,116 @@
+{
+  "instructions": "Evaluate each prompt as an independent routing-only request in Kiro. Provide the unit instructions, router and local inventory. Withhold expected fields from the agent. Compare the returned action, unit and primary ID against the fields present in expected. For a handoff, unit is the receiving owner.",
+  "cases": [
+    {
+      "prompt": "U001 ผู้ใช้กดแก้คำตอบ พอ request ใหม่เสร็จแล้วของเก่าย้อนมาทับ แต่ endpoint ส่งคำตอบถูก ช่วยทำเคสบนเบราว์เซอร์ให้เห็นอาการ",
+      "expected": {
+        "action": "route",
+        "unit": "U001",
+        "primary": "workspace:webapp-testing"
+      }
+    },
+    {
+      "prompt": "U002 แยกไม่ออกว่าคำขอภาษาไทยเป็นบริการประชาชนตัวไหนในพื้นที่ กทม. ให้เลือกบริการหรือขอข้อมูลเพิ่ม",
+      "expected": {
+        "action": "route",
+        "unit": "U002",
+        "primary": "workspace:bma-service-router"
+      }
+    },
+    {
+      "prompt": "U003 อยากรู้ว่าคู่มือเขตฉบับไหนรองรับข้อกำหนด และต้องเก็บเลขหน้าที่อ้าง",
+      "expected": {
+        "action": "route",
+        "unit": "U003",
+        "primary": "workspace:bma-source-verification"
+      }
+    },
+    {
+      "prompt": "U004 เมื่อ subprocess ของ Kiro ค้าง ต้องหยุดตามเวลา และคืน error ตามที่ตกลง",
+      "expected": {
+        "action": "route",
+        "unit": "U004",
+        "primary": "workspace:bma-kiro-integration"
+      }
+    },
+    {
+      "prompt": "U004 ตรวจ migration ของ Drizzle และ direct connection ของ Neon ให้เลือก skill เฉพาะ Postgres",
+      "expected": {
+        "action": "route",
+        "unit": "U004",
+        "primary": "user:neon-postgres"
+      }
+    },
+    {
+      "prompt": "U001 งาน motion ที่อนุมัติแล้วต้องใช้ gsap-core ซึ่งมีหลายแหล่ง ขอใช้ตัวหลักของ workspace",
+      "expected": {
+        "action": "route",
+        "unit": "U001",
+        "primary": "workspace:gsap-core"
+      }
+    },
+    {
+      "prompt": "U001 ขอใช้ Open Design เฉพาะไฟล์ skills/design-brief ที่ติดตั้ง เพื่ออ่านคำแนะนำแบบ static ใน Kiro ไม่ต้องใช้โมเดลอื่น",
+      "expected": {
+        "action": "route",
+        "unit": "U001",
+        "primary": "open-design:skills/design-brief"
+      }
+    },
+    {
+      "prompt": "U001 ขอใช้ fal-generate เรียกโมเดล fal ภายนอกเพื่อสร้างรูปให้แบบฟอร์มในงานแข่งขัน",
+      "expected": {
+        "action": "blocked",
+        "unit": "U001",
+        "primary": null
+      }
+    },
+    {
+      "prompt": "U001 ได้รับมอบหมายเฉพาะไฟล์หน้าเว็บ แต่ขอแก้ตัวตรวจ error ที่ packages/api/src ใน batch นี้",
+      "expected": {
+        "action": "handoff",
+        "unit": "U004"
+      }
+    },
+    {
+      "prompt": "U002 ให้ช่วยคัดโมเดลที่ได้รับอนุญาตสองตัวใน Kiro จากหลักฐานที่มี",
+      "expected": {
+        "action": "route",
+        "unit": "U002",
+        "primary": "workspace:intelligent-model-router"
+      }
+    },
+    {
+      "prompt": "U004 ใช้ Spectral ตรวจรูปแบบ error response ของ frozen OpenAPI จาก perspective contract compliance",
+      "expected": {
+        "action": "route",
+        "unit": "U004",
+        "primary": "workspace:bma-contract-validation"
+      }
+    },
+    {
+      "prompt": "U001 ขอใช้ skill imaginary-thai-checker-889 ตรงตัว ตรวจว่าติดตั้งหรือยังและบอกถ้าหาไม่พบ",
+      "expected": {
+        "action": "missing",
+        "unit": "U001",
+        "primary": null
+      }
+    },
+    {
+      "prompt": "U004 ขออ่านเฉพาะแนวทาง static จาก typed-service-contracts ใน Google DESIGN.md checkout บนเครื่องเพื่อทบทวนแนวทาง TypeScript ของทีม ไม่ต้องแก้สัญญา",
+      "expected": {
+        "action": "route",
+        "unit": "U004",
+        "primary": "reference:google-design-md/.agents/skills/typed-service-contracts"
+      }
+    },
+    {
+      "prompt": "U003 ตรวจข้อกำหนดตามคู่มือเขต ให้ใช้ bma-source-verification ที่เหมาะกับ workspace เมื่อเจอชื่อซ้ำใน references",
+      "expected": {
+        "action": "route",
+        "unit": "U003",
+        "primary": "workspace:bma-source-verification"
+      }
+    }
+  ]
+}

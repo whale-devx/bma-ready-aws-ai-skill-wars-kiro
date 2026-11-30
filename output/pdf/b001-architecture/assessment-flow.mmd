@@ -1,0 +1,25 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","actorBkg":"#e6f3ee","actorBorder":"#447363","actorTextColor":"#18392e","signalColor":"#365a4b","signalTextColor":"#203c32","labelBoxBkgColor":"#f4e7c0","labelBoxBorderColor":"#aa8b39","labelTextColor":"#473b1c","loopTextColor":"#564723","noteBkgColor":"#f8f4e7","noteBorderColor":"#b8a66b","noteTextColor":"#413d2b"},"sequence":{"useMaxWidth":false,"actorMargin":22,"width":115,"height":35,"messageMargin":18,"noteMargin":5,"mirrorActors":false,"diagramMarginX":8,"diagramMarginY":8,"wrap":false}}}%%
+sequenceDiagram
+    participant UI as U001 · Browser
+    participant A as U004 · API
+    participant E as U002 · Engine
+    participant K as Kiro via U004
+    participant R as U003 · Rules
+    UI->>A: Thai request + edits
+    A->>E: Valid input, bounded ports
+    E->>K: Classify facts
+    K-->>E: Candidate facts
+    Note over E: Apply explicit edits
+    alt Unknown or outside scope
+        E-->>A: Clarify or hand off
+    else In scope
+        E->>R: Retrieve service rules
+        R-->>E: Items, sources, coverage
+        Note over E: Analyze gaps and decide
+        E->>K: Generate explanation
+        K-->>E: Proposed reasons and IDs
+        E->>R: Validate against same rules
+        R-->>E: Vetted result or rejection
+        E-->>A: Result or safe error
+    end
+    A-->>UI: Latest result, question or error

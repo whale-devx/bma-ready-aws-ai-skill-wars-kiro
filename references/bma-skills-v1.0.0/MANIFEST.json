@@ -1,0 +1,101 @@
+{
+  "version": "1.0.0-reference",
+  "skills": [
+    {
+      "catalog": 80,
+      "name": "bma-civic-ux",
+      "owner": "U001",
+      "path": ".kiro/skills/bma-civic-ux/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "8244d24c2691df325c6a546747f513a32f1cd62ac65fe9a4f99b5b89aa3a5e2a"
+    },
+    {
+      "catalog": 81,
+      "name": "bma-thai-copywriting",
+      "owner": "U001",
+      "path": ".kiro/skills/bma-thai-copywriting/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "76cfb647d60959a658303f1a321218fd099dd8ee8082203f366bfccb82b5f34c"
+    },
+    {
+      "catalog": 82,
+      "name": "bma-readiness",
+      "owner": "U002",
+      "path": ".kiro/skills/bma-readiness/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "62ff3e22ffc3913dfd449bfa34342d1a34b2f4d89aac76746d09c2e3f94432b1"
+    },
+    {
+      "catalog": 83,
+      "name": "bma-service-router",
+      "owner": "U002",
+      "path": ".kiro/skills/bma-service-router/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "7adc872f76a1587f433611bfcc5695932ecac696a8413c102796f806667c3a0d"
+    },
+    {
+      "catalog": 84,
+      "name": "bma-prompt-evaluation",
+      "owner": "U002",
+      "path": ".kiro/skills/bma-prompt-evaluation/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "a2c9f71a13f8acd6368c4eac5164a947cd9f00585eacf4acea21370c7aa7800d"
+    },
+    {
+      "catalog": 85,
+      "name": "bma-source-verification",
+      "owner": "U003",
+      "path": ".kiro/skills/bma-source-verification/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "733abed052966d9100f612383cb6cf3299b0e0e98100e198e6139eefc0ef095d"
+    },
+    {
+      "catalog": 86,
+      "name": "bma-rule-extraction",
+      "owner": "U003",
+      "path": ".kiro/skills/bma-rule-extraction/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "7518736f1860347619634f2a95b65b2792f0fc6fdb33ba7aabe3295be89d34de"
+    },
+    {
+      "catalog": 87,
+      "name": "bma-data-quality",
+      "owner": "U003",
+      "path": ".kiro/skills/bma-data-quality/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "f8ea330e777470991ab304e8cbd1eabc27f8761f34b5495afa34aa4dc1f8f3ab"
+    },
+    {
+      "catalog": 88,
+      "name": "bma-contract-validation",
+      "owner": "U004",
+      "path": ".kiro/skills/bma-contract-validation/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "54105174a9964fc92c19727ffe474356b9134cb7d415ce559be2dd0724a7fda3"
+    },
+    {
+      "catalog": 89,
+      "name": "bma-kiro-integration",
+      "owner": "U004",
+      "path": ".kiro/skills/bma-kiro-integration/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "4252119392eb2dc07297495b5b3962aac79702280a8f4430fc5b662fc379e191"
+    },
+    {
+      "catalog": 90,
+      "name": "bma-unit-delivery",
+      "owner": "Shared",
+      "path": ".kiro/skills/bma-unit-delivery/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "63a730f485fcf60333f52f009c276e35ce2c8f79b1f69c3abf7d7aa14a5b5690"
+    },
+    {
+      "catalog": 91,
+      "name": "bma-demo-readiness",
+      "owner": "Shared",
+      "path": ".kiro/skills/bma-demo-readiness/SKILL.md",
+      "status": "reference-draft",
+      "sha256": "bab11a833b1d440b0131bd2aadc10502ebaf3cf69fdf55a1dd55f60f302bee19"
+    }
+  ]
+}

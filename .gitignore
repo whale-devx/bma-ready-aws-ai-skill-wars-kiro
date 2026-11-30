@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.bun/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Build output
+build/
+dist/
+coverage/
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Obsidian personal state (shared vault content stays tracked)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workplace.json
+.obsidian/cache
+.obsidian/graph.json
+.obsidian/plugins/
+.obsidian/themes/
+.trash/
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Lockfiles are tracked on purpose: do not add bun.lock or bun.lockb here.
+.neon
+
+# Local upstream design checkouts
+/references/awesome-design-md/
+/references/google-design-md/
+
+# Local Python bytecode
+__pycache__/
+*.pyc

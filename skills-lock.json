@@ -1,0 +1,490 @@
+{
+  "version": 2,
+  "skills": {
+    "accessibility-engineering": {
+      "source": "./.kiro/skills/addy-accessibility-engineering",
+      "sourceType": "local",
+      "computedHash": "a707e1fa740914470fbc9544eb725e08e9c7816cafad6bd4ed5f4e0d44b23170"
+    },
+    "agent-architecture": {
+      "source": "./.kiro/skills/agent-architecture",
+      "sourceType": "local",
+      "computedHash": "8b3b845ea287e3ed7ad746e72c644cd3811861133a667f03c82c48092bf14fc8"
+    },
+    "animations": {
+      "source": "./.kiro/skills/animations",
+      "sourceType": "local",
+      "computedHash": "a3d68fb2494f76480d508710c2cbb3faae964c65e14a5735a663d77bf533d0e3"
+    },
+    "anthropic-skill-creator": {
+      "source": "./.kiro/skills/skill-creator",
+      "sourceType": "local",
+      "computedHash": "68f4457b2d775440f48b055907a19c5d81626489cc5fedb24e5e4fbfc50d1d34"
+    },
+    "api-and-interface-design": {
+      "source": "./.kiro/skills/addy-api-and-interface-design",
+      "sourceType": "local",
+      "computedHash": "f8cb4ee59fe787bf94bfe40086ca4652d3cb738e16805d10acca2da3b80a001e"
+    },
+    "api-design-principles": {
+      "source": "./.kiro/skills/api-design-principles",
+      "sourceType": "local",
+      "computedHash": "cd8889e86d651fbc7ec5f1cdf1920cdc0fa6bd2ca6ca01b8d93e9d2f6b54c7a6"
+    },
+    "architecture-patterns": {
+      "source": "./.kiro/skills/architecture-patterns",
+      "sourceType": "local",
+      "computedHash": "bfd02e3b52c08838d3a93ac17def96318a41a00f77798f162bfb78669d38e713"
+    },
+    "before-you-build": {
+      "source": "./.kiro/skills/before-you-build",
+      "sourceType": "local",
+      "computedHash": "2e32fee5864a438144d5fd4867cf1580cb185388b8e784faadff6122cdf137f5"
+    },
+    "bma-civic-ux": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-civic-ux",
+      "sourceType": "local",
+      "computedHash": "a4c082e3297c8880fbf90b4d19d0b30a932a015c09bf1d873673f6a0d0686869"
+    },
+    "bma-contract-validation": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-contract-validation",
+      "sourceType": "local",
+      "computedHash": "833090156ad6b2b9e42f55d18462ba89da5250664961ac4db5f09752d0420a4f"
+    },
+    "bma-data-quality": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-data-quality",
+      "sourceType": "local",
+      "computedHash": "54253f2911da23c73a508b4ab68c833ee71ababbfab1e04255c2ebe873ebfca0"
+    },
+    "bma-demo-readiness": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-demo-readiness",
+      "sourceType": "local",
+      "computedHash": "0680a2769247c78989be896e06350bbb97576aa5f5f5a06ac9a7be65a01b65d6"
+    },
+    "bma-kiro-integration": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-kiro-integration",
+      "sourceType": "local",
+      "computedHash": "ae2be5dc106da67425a3c21f780cbf79f95d036c9c269026c7a109659839c4af"
+    },
+    "bma-prompt-evaluation": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-prompt-evaluation",
+      "sourceType": "local",
+      "computedHash": "209f1a3187b34a96f32dd2e850c3929651e972acf9429beda2b5df5466cd601c"
+    },
+    "bma-readiness": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-readiness",
+      "sourceType": "local",
+      "computedHash": "3ebcfb9a095512bd86a726c0d1b8396a34744553c7661b42d9d9e9b8f2cd0df7"
+    },
+    "bma-rule-extraction": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-rule-extraction",
+      "sourceType": "local",
+      "computedHash": "97084dfc76452c465494d6845794ebff6e71c951bb051aa49e9ca24f245337de"
+    },
+    "bma-service-router": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-service-router",
+      "sourceType": "local",
+      "computedHash": "b2b92b823f410939b3779786457688e91c88ded74d3fa3e3e9149ffee23bfada"
+    },
+    "bma-source-verification": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-source-verification",
+      "sourceType": "local",
+      "computedHash": "894a8225595c0d035e0bf90d096e094c358f2149de599e697d1ed2e3573443f0"
+    },
+    "bma-thai-copywriting": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-thai-copywriting",
+      "sourceType": "local",
+      "computedHash": "6dd1f99249987e3cab6b4d9e3a11997cf8ca6901574d38994488b00a0b0a5101"
+    },
+    "bma-unit-delivery": {
+      "source": "./references/bma-skills-v1.0.0/.kiro/skills/bma-unit-delivery",
+      "sourceType": "local",
+      "computedHash": "4dac4ffc7574fc3eee9397b8a858081bf4051af2b685f972fd24325fa0ad78b1"
+    },
+    "browser-testing-with-devtools": {
+      "source": "./.kiro/skills/addy-browser-testing-with-devtools",
+      "sourceType": "local",
+      "computedHash": "4e76269b455e079e76f29e11fdd80c61a7dd6ef0ab12e26432ea1b782c0a245e"
+    },
+    "build-awwwards-quality-sites": {
+      "source": "./.kiro/skills/build-awwwards-quality-sites",
+      "sourceType": "local",
+      "computedHash": "8a661b539323c08d28ece1b242de7285403469bfc0a09028f783cfc9338dcae6"
+    },
+    "build-threejs-scroll-worlds": {
+      "source": "./.kiro/skills/build-threejs-scroll-worlds",
+      "sourceType": "local",
+      "computedHash": "d6d4d42844d6462066b0502789b3bbd2529b620dfc273c4f7c530692953ed350"
+    },
+    "cinematic-scroll-storytelling": {
+      "source": "./.kiro/skills/cinematic-scroll-storytelling",
+      "sourceType": "local",
+      "computedHash": "43323e819aecaa8a4fde5d45a900070a5cdf87982187837ea58fb463cb18f86a"
+    },
+    "code-review-and-quality": {
+      "source": "./.kiro/skills/addy-code-review-and-quality",
+      "sourceType": "local",
+      "computedHash": "c04b5cb0f38ea3aec41b0219478124a9b38d467c3cecd82cdf0ad694d9403628"
+    },
+    "code-simplification": {
+      "source": "./.kiro/skills/addy-code-simplification",
+      "sourceType": "local",
+      "computedHash": "48e59225ea45232623e47d35d4ac6028fb2f37a9fbbc0563313d67bab448f664"
+    },
+    "diagnosing-bugs": {
+      "source": "./.kiro/skills/diagnose",
+      "sourceType": "local",
+      "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513"
+    },
+    "doc-and-modernize": {
+      "source": "./.kiro/skills/doc-and-modernize",
+      "sourceType": "local",
+      "computedHash": "15f49342b82814a4bd84cf498309b6ca9bbd6a59765c76fb84c167a28810de8b"
+    },
+    "documentation-and-adrs": {
+      "source": "./.kiro/skills/addy-documentation-and-adrs",
+      "sourceType": "local",
+      "computedHash": "deb39d7c8157563bc14a48f0d22003c82f4d8370b69c96efde476fe12318d188"
+    },
+    "dynamic-decks": {
+      "source": "./.kiro/skills/dynamic-decks",
+      "sourceType": "local",
+      "computedHash": "6da01e883cbb919d8ca1f7137792ab24bca71c50530e1a547f7bb7c2b7d8b835"
+    },
+    "fact-checker": {
+      "source": "./.kiro/skills/fact-checker",
+      "sourceType": "local",
+      "computedHash": "5949f603095fc14304488e12f62b8692db7b8dc8a0e6376112de227883257a85"
+    },
+    "frontend-slides": {
+      "source": "./.kiro/skills/frontend-slides",
+      "sourceType": "local",
+      "computedHash": "29cc5539fa82c85c38bdf6292e87182545650a30cd1ff20484d9d657c8e6aed7"
+    },
+    "frontend-ui-engineering": {
+      "source": "./.kiro/skills/addy-frontend-ui-engineering",
+      "sourceType": "local",
+      "computedHash": "ed0577a6473f4c90b809115925b34402658d320a4da3e47a7614fbe6733a1a82"
+    },
+    "git-flowkit": {
+      "source": "whale-devx/git-flowkit-skills",
+      "commit": "e580c903ae3fd238136385b4a77deeb0b17dcc3c",
+      "sourceType": "github",
+      "skillPath": "skills/git-flowkit/SKILL.md",
+      "computedHash": "1719c665dd69f0f6ad8924e81963d71dd3a5e303977181ee05eab8fe93cea8c0"
+    },
+    "git-workflow-and-versioning": {
+      "source": "./.kiro/skills/addy-git-workflow-and-versioning",
+      "sourceType": "local",
+      "computedHash": "860b88bf82d823eaed15b9b9fa9ce4273f94c7bdcf3aeaa3e6649eb578763d4b"
+    },
+    "github-markdown-studio": {
+      "source": "whale-devx/github-markdown-studio-skills",
+      "commit": "24a1c32e925bad47e03c4f9142d371a4a0c1d398",
+      "sourceType": "github",
+      "skillPath": "skills/github-markdown-studio/SKILL.md",
+      "computedHash": "326370dd38dfac18b3714dd6ac54c5b81eec0ce8e9acaace544d71dcc68b82fd"
+    },
+    "glass-dark-ui": {
+      "source": "./.kiro/skills/glass-dark-ui",
+      "sourceType": "local",
+      "computedHash": "8392c1d894523aca29e4bc343d4a538a0d67e6b76461749f18695b998b6a4dd9"
+    },
+    "grill-with-docs": {
+      "source": "./.kiro/skills/grill-with-docs",
+      "sourceType": "local",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8"
+    },
+    "gsap-core": {
+      "source": "./.kiro/skills/gsap-core",
+      "sourceType": "local",
+      "computedHash": "dfc8ba849fa8b81c8cc60964ee2a5fa8db4b2a2611801cf549a5b267b8284fa5"
+    },
+    "gsap-plugins": {
+      "source": "./.kiro/skills/gsap-plugins",
+      "sourceType": "local",
+      "computedHash": "328b52a98e9704c0349ba2cee23a6a92376c06b6b1fd3e60e5c20395b55e25e8"
+    },
+    "gsap-scrolltrigger": {
+      "source": "./.kiro/skills/gsap-scrolltrigger",
+      "sourceType": "local",
+      "computedHash": "c29c5a0fb1506a7f577fe68282eafc6df14b8d2b8ecd24f1f05836f5a0957b67"
+    },
+    "gsap-scrolltrigger-storytelling": {
+      "source": "./.kiro/skills/gsap-scrolltrigger-storytelling",
+      "sourceType": "local",
+      "computedHash": "717c449bfbbb0a976cd0957563eff9e263f44ec0f8f7cf0a77c3a45a4586d279"
+    },
+    "gsap-timeline": {
+      "source": "./.kiro/skills/gsap-timeline",
+      "sourceType": "local",
+      "computedHash": "622140f48b7aa6bcf2f4d4c050b8fa20effa533688a1650854f5ffc1be169a0b"
+    },
+    "handoff": {
+      "source": "./.kiro/skills/handoff",
+      "sourceType": "local",
+      "computedHash": "f60a2c3688379b7a306b3a7b8dd4120eab39da44c74fa2cb62d6424935f04aa7"
+    },
+    "hyperframes": {
+      "source": "./.kiro/skills/hyperframes",
+      "sourceType": "local",
+      "computedHash": "c1306398a0593a57fa56711d6dd809b3d0198055551c68201cccb593d6916c2d"
+    },
+    "impeccable": {
+      "source": "./.kiro/skills/impeccable",
+      "sourceType": "local",
+      "computedHash": "47349d0c1b0e6ca6847fbc19741f2ead7e2d5ee1ef120b5442f1d33453971a9d"
+    },
+    "improve-codebase-architecture": {
+      "source": "./.kiro/skills/improve-codebase-architecture",
+      "sourceType": "local",
+      "computedHash": "f0820b18426a7d9a6c823a890988ba0ac70bf0fd596d30d7ef07c88558728c23"
+    },
+    "incremental-implementation": {
+      "source": "./.kiro/skills/addy-incremental-implementation",
+      "sourceType": "local",
+      "computedHash": "0d61dbaaa3a1222ea1cd7b497f65694c793b256b7f82d227b856cde25057ebfa"
+    },
+    "intelligent-model-router": {
+      "source": "whale-devx/intelligent-model-router-skills",
+      "commit": "fe840a4e08c2d7265fc40fd74bfae3943dcb3e97",
+      "sourceType": "github",
+      "skillPath": "skills/intelligent-model-router/SKILL.md",
+      "computedHash": "3bafdd8e749a8a763b62751ad138d322a9a978068cb0bb967444776e19ab24f0"
+    },
+    "living-docs": {
+      "source": "./.kiro/skills/living-docs",
+      "sourceType": "local",
+      "computedHash": "d725353f10aef771fa54ff34379a6e1da8615b649f2a2f2bc2fc7c62f0205952"
+    },
+    "masked-reveal": {
+      "source": "./.kiro/skills/masked-reveal",
+      "sourceType": "local",
+      "computedHash": "1ac997fd07a8c840e192bb34ed3af22e32a8ab73cbaf937b86a4d3bd4db13417"
+    },
+    "mbu-flow": {
+      "source": "whale-devx/mbu-flow-skills",
+      "commit": "2a55ea460d353e28f2e60a2b063fe0b3982dddef",
+      "sourceType": "github",
+      "skillPath": "skills/mbu-flow/SKILL.md",
+      "computedHash": "3160995bbe43be4aa27cd5bfa5d6e54921ecfdf25680bb8588fb5fc1a2abe5a3"
+    },
+    "motion-design": {
+      "source": "./.kiro/skills/motion-design",
+      "sourceType": "local",
+      "computedHash": "be5bc38a720ec04b0c78ebf33b30e2bc8fde2d0cb3c5d4f37d383059d341802f"
+    },
+    "motion-web-design": {
+      "source": "./.kiro/skills/motion-web-design",
+      "sourceType": "local",
+      "computedHash": "79d67506ba76908ed64fa850637ccb6ee345562a746dd54f70ead67994254bbb"
+    },
+    "nodejs-backend-patterns": {
+      "source": "./.kiro/skills/nodejs-backend-patterns",
+      "sourceType": "local",
+      "computedHash": "e478380e9c9d245d0c4caf6574d00934aca71fc62101e571262cdd26f958f4f1"
+    },
+    "observability-and-instrumentation": {
+      "source": "./.kiro/skills/addy-observability-and-instrumentation",
+      "sourceType": "local",
+      "computedHash": "3720071b84c8ee80bd5649dbc66da14a5a7b94262c672ca56bcb5b7480b463c4"
+    },
+    "openapi-to-application-code": {
+      "source": "./.kiro/skills/openapi-to-application-code",
+      "sourceType": "local",
+      "computedHash": "35cc721e6b9aca87dffeaa3b94469be596209783dc9de4191305576cbf5d2dab"
+    },
+    "performance-optimization": {
+      "source": "./.kiro/skills/addy-performance-optimization",
+      "sourceType": "local",
+      "computedHash": "5408f84feeed8c4e5abf5ee6b557e6d4e22a838c95e9d98bf64f49f4d1d16c7e"
+    },
+    "pitch-deck": {
+      "source": "./.kiro/skills/yc-pitch-deck",
+      "sourceType": "local",
+      "computedHash": "ef2b7c6e396d29eb15c8fbc93f298a66a696a025bad5005bff2a8626d55ffefd"
+    },
+    "playwright-generate-test": {
+      "source": "./.kiro/skills/playwright-generate-test",
+      "sourceType": "local",
+      "computedHash": "eb31a06952f1e0ba2edfe075be31b490b1859f0d47fe1b9930a69225055febbf"
+    },
+    "presentation": {
+      "source": "./.kiro/skills/presentation",
+      "sourceType": "local",
+      "computedHash": "d66a98d40e26ad86df70892256a876f191c640c09996f1c755dfa9356ff01051"
+    },
+    "presentation-builder": {
+      "source": "./.kiro/skills/presentation-builder",
+      "sourceType": "local",
+      "computedHash": "eba220744a9b20e50fb842e05eea7ce741aec34d86530c92eb1b515cd01d9220"
+    },
+    "progressive-blur": {
+      "source": "./.kiro/skills/progressive-blur",
+      "sourceType": "local",
+      "computedHash": "ab7a7e828421336bd2e6f231e6be5d5942c72bff213bebaeeeafe5d9246b81d3"
+    },
+    "prompt-engineering-patterns": {
+      "source": "./.kiro/skills/prompt-engineering-patterns",
+      "sourceType": "local",
+      "computedHash": "19df76da97709cf86875b769626a5c178ce20f9cc9e5e3bf96821518a736b38c"
+    },
+    "prompter": {
+      "source": "whale-devx/prompter-skills",
+      "commit": "7e466dbfd466e9fb6bff86f8302fdfa7dbc52162",
+      "sourceType": "github",
+      "skillPath": "skills/prompter/SKILL.md",
+      "computedHash": "4baacb3e46b15a95bc5f0a0e98cfab7a547a3aaa39243953a1277fa581f0274b"
+    },
+    "promptfoo-evals": {
+      "source": "./.kiro/skills/promptfoo-evals",
+      "sourceType": "local",
+      "computedHash": "bae68891d839ae202338c083cc2cc51f13296970871ce7f1bd5832cc138fbb87"
+    },
+    "scroll-scrubbed-visual-sequence": {
+      "source": "./.kiro/skills/scroll-scrubbed-visual-sequence",
+      "sourceType": "local",
+      "computedHash": "59f4790741896332dbf7580d65c19bc53d31dd1ffc093162d00efc04fc3222a2"
+    },
+    "scroll-scrubbed-word-reveal": {
+      "source": "./.kiro/skills/scroll-scrubbed-word-reveal",
+      "sourceType": "local",
+      "computedHash": "4224ffc3710eaf188c49dc578746bd76e2a8e024bc1994ab2ddc45b795069180"
+    },
+    "scroll-world-storytelling": {
+      "source": "./.kiro/skills/scroll-world-storytelling",
+      "sourceType": "local",
+      "computedHash": "6587379aa49ae8972bba02f10e3091b191c953f22ff77c6ff792e06aa0aac8dd"
+    },
+    "security-and-hardening": {
+      "source": "./.kiro/skills/addy-security-and-hardening",
+      "sourceType": "local",
+      "computedHash": "208e6266166f4a97792a391487f8df528c6a02ad70a0a86ada699836b2a70730"
+    },
+    "shipping-and-launch": {
+      "source": "./.kiro/skills/addy-shipping-and-launch",
+      "sourceType": "local",
+      "computedHash": "19d787c1f9daaf7a2982cd181dbed5f014d2fc208a8b2f37a550a594f83ed9c3"
+    },
+    "skeuomorphic-ui": {
+      "source": "./.kiro/skills/skeuomorphic-ui",
+      "sourceType": "local",
+      "computedHash": "ff9664d2a665cb426cd8367941586c41fca6ef8537a5a414bf46ff6aa6202148"
+    },
+    "software-architecture": {
+      "source": "./.kiro/skills/software-architecture",
+      "sourceType": "local",
+      "computedHash": "4ad3f1fe3d763fdb7eda5fdcd827fd4266810acf3be13201522c471d46cb4d84"
+    },
+    "staggered-word-reveal": {
+      "source": "./.kiro/skills/staggered-word-reveal",
+      "sourceType": "local",
+      "computedHash": "59f6f7a10c3fd22c4f1b0373b9b7ea1b1eb0ac6cdd94c790bd188ad8da820f92"
+    },
+    "systematic-debugging": {
+      "source": "./.kiro/skills/systematic-debugging",
+      "sourceType": "local",
+      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782"
+    },
+    "test-driven-development": {
+      "source": "./.kiro/skills/test-driven-development",
+      "sourceType": "local",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04"
+    },
+    "threejs-animation": {
+      "source": "./.kiro/skills/threejs-animation",
+      "sourceType": "local",
+      "computedHash": "2686d953e17a59121254760b34b3af59c861a29fac28cd5f40f9b054e916ccfb"
+    },
+    "threejs-asset-pipeline": {
+      "source": "./.kiro/skills/threejs-asset-pipeline",
+      "sourceType": "local",
+      "computedHash": "9187f3f4ccb4961ed13a903a351e8acc84fd3a8fb270d303b38d88f951f4797e"
+    },
+    "threejs-fundamentals": {
+      "source": "./.kiro/skills/threejs-fundamentals",
+      "sourceType": "local",
+      "computedHash": "268a79c9d3f35bd7deffc65293f4bd1bcc141b496c69b0f67e9886fc28def4b2"
+    },
+    "threejs-geometry": {
+      "source": "./.kiro/skills/threejs-geometry",
+      "sourceType": "local",
+      "computedHash": "4762a54ba7a32357b80135b0c33cca56cccfb708c1e23d2f8aabd3bd8acc8a95"
+    },
+    "threejs-interaction": {
+      "source": "./.kiro/skills/threejs-interaction",
+      "sourceType": "local",
+      "computedHash": "160f06e61488f74734eaf75ef51e8a55624777e3ffa3d6a0fd4f325813ceff87"
+    },
+    "threejs-lighting": {
+      "source": "./.kiro/skills/threejs-lighting",
+      "sourceType": "local",
+      "computedHash": "025264a0e58480fe4a573391d8e7cba119f45ea1a35643a8d938fa44cc8df42e"
+    },
+    "threejs-loaders": {
+      "source": "./.kiro/skills/threejs-loaders",
+      "sourceType": "local",
+      "computedHash": "9947526431eff5a4e0b3f813ad1c701daf50cbdfeb3c50d116af697e87e8bdbd"
+    },
+    "threejs-materials": {
+      "source": "./.kiro/skills/threejs-materials",
+      "sourceType": "local",
+      "computedHash": "138b23dd0b365bc6ee2f20eebcf1fcfb426b6acaeeda18c57c88039f8628d9aa"
+    },
+    "threejs-performance": {
+      "source": "./.kiro/skills/threejs-performance",
+      "sourceType": "local",
+      "computedHash": "edc078cf2cb729eb4a808ee3c202f4bdbda40a0beb6e34f2cf7b1f5003f11783"
+    },
+    "threejs-postprocessing": {
+      "source": "./.kiro/skills/threejs-postprocessing",
+      "sourceType": "local",
+      "computedHash": "d64cfe3bd54fe32a7267aa833bdfb320504747576ddc96500e44767792720e86"
+    },
+    "threejs-react-three-fiber": {
+      "source": "./.kiro/skills/threejs-react-three-fiber",
+      "sourceType": "local",
+      "computedHash": "68a27f2c540653a732e8339b35a51d135fc26acbd9a4258e02cc301e2290f594"
+    },
+    "threejs-shaders": {
+      "source": "./.kiro/skills/threejs-shaders",
+      "sourceType": "local",
+      "computedHash": "4ba49c86b4233fb1fb4321509fd7baefaf05fa139c6ce6090a8ef5096616f38d"
+    },
+    "threejs-textures": {
+      "source": "./.kiro/skills/threejs-textures",
+      "sourceType": "local",
+      "computedHash": "c9d53239206d8d152de16bfa630760f289616c86c43b47e94599be3b19c32d05"
+    },
+    "ui-ux-pro-max": {
+      "source": "./.kiro/skills/ui-ux-pro-max",
+      "sourceType": "local",
+      "computedHash": "afed70612f3b12d464c4730404d2757d72b61fc90ff06071def58ec50e98a851"
+    },
+    "verification-before-completion": {
+      "source": "./.kiro/skills/verification-before-completion",
+      "sourceType": "local",
+      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319"
+    },
+    "web-design-guidelines": {
+      "source": "./.kiro/skills/web-design-guidelines",
+      "sourceType": "local",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71"
+    },
+    "webapp-testing": {
+      "source": "./.kiro/skills/webapp-testing",
+      "sourceType": "local",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d"
+    },
+    "webapp-testing-copilot": {
+      "source": "./.kiro/skills/webapp-testing-copilot",
+      "sourceType": "local",
+      "computedHash": "ed184c28f5f224ad14fd9c56996c854981a8a5dce76827ceb3bb5ace3b8cfa8d"
+    },
+    "writing-for-agents": {
+      "source": "./.kiro/skills/writing-for-agents",
+      "sourceType": "local",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca"
+    }
+  }
+}

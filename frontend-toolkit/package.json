@@ -1,0 +1,1 @@
+{"name":"bma-ready-frontend-toolkit","private":true,"dependencies":{"@opentelemetry/api":"^1.9.1","@opentelemetry/sdk-trace-node":"^2.12.1","@opentelemetry/sdk-trace-web":"^2.12.1","ajv":"^8.20.0","ajv-formats":"^3.0.1","lucide-static":"^1.81.0","msw":"^3.0.8"}}
