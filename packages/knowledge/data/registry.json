@@ -1,0 +1,1075 @@
+{
+  "schemaVersion": 1,
+  "revision": "u003-registry-2026-11-30-r1",
+  "notice": "Draft evidence. U003 read every source on 2026-11-30. No human reviewer is recorded, so no record is reviewed and coverage stays partial.",
+  "reviews": [],
+  "thresholds": [
+    {
+      "id": "threshold-notification-max-area",
+      "micro": "200000000",
+      "inclusive": true,
+      "basis": "official_source",
+      "status": "candidate",
+      "sourceIds": ["gb-eh0207-cond", "gb-eh0206-cond"],
+      "note": "200 m² inclusive selects EH0207; above 200 m² selects EH0206. Observed on both GOV.BKK pages; candidate until a reviewer is recorded."
+    },
+    {
+      "id": "threshold-pilot-max-area",
+      "micro": "300000000",
+      "inclusive": true,
+      "basis": "pilot_scope",
+      "status": "contract_scope",
+      "sourceIds": [],
+      "note": "Pilot coverage ceiling from contracts/public.md. Not an official legal threshold. EH0206 document 10 separately cites premises above 300 m²."
+    }
+  ],
+  "sources": [
+    {
+      "id": "gb-eh0207-cond",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "เงื่อนไขการยื่นคำขอ: สถานที่ที่มีพื้นที่ไม่เกิน 200 ตารางเมตร",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-chan",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "ช่องทางการให้บริการ ข้อ 1–2",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-01",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 1",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-02",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 2",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-03",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 3",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-04",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 4",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-05",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 5",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-06",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 6",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-07",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 7",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-08",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 8",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-09",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 9",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-10",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 10",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-11",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 11",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-12",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 12",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-13",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 13",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0207-doc-14",
+      "title": "การขอรับหนังสือรับรองการแจ้งจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=929784a3-ad8c-495c-84cf-3dec63d380bf",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 14",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-notification"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-cond",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "เงื่อนไขการยื่นคำขอ: สถานที่ที่มีพื้นที่เกิน 200 ตารางเมตร",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-chan",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "ช่องทางการให้บริการ ข้อ 1–2",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-01",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 1",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-02",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 2",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-03",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 3",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-04",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 4",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-05",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 5",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-06",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 6",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-07",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 7",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-08",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 8",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-09",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 9",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-10",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 10",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-11",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 11",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-12",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 12",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-13",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 13",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-14",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 14",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-15",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 15",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-16",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 16",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "gb-eh0206-doc-17",
+      "title": "การขอรับใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่)",
+      "url": "https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b",
+      "issuer": "กรุงเทพมหานคร · คู่มือสำหรับประชาชน GOV.BKK",
+      "locator": "รายการเอกสารหลักฐานประกอบการยื่นคำขอ ลำดับที่ 17",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "hd-flow-2022-step3",
+      "title": "กระบวนงานการอนุญาตจัดตั้งสถานที่จำหน่ายอาหารหรือสถานที่สะสมอาหาร (รายใหม่) กรณีใบอนุญาต",
+      "url": "https://foodsanitation.bangkok.go.th/assets/uploads/guidelines/document/20221219_52218.pdf",
+      "issuer": "กองสุขาภิบาลอาหาร สำนักอนามัย กรุงเทพมหานคร",
+      "locator": "PDF หน้า 1 ขั้นตอนที่ 3 ช่องแบบฟอร์ม/เอกสารประกอบ",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": null,
+      "documentDate": "2022-12-15",
+      "serviceIds": ["food-premises-license"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rg-2026-food-premises-amend-2",
+      "title": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง สถานที่จำหน่ายอาหารและสถานที่สะสมอาหาร (ฉบับที่ 2) พ.ศ. 2569",
+      "url": "https://foodsanitation.bangkok.go.th/assets/uploads/document/document/20260410_27078.pdf",
+      "issuer": "ราชกิจจานุเบกษา (สำเนาเผยแพร่โดยกองสุขาภิบาลอาหาร สำนักอนามัย กรุงเทพมหานคร)",
+      "locator": "เล่ม 143 ตอนพิเศษ 85 ง หน้า 74 (PDF หน้า 1) ข้อ 2–3",
+      "checkedOn": "2026-11-30",
+      "effectiveDate": "2026-03-31",
+      "documentDate": "2026-03-30",
+      "serviceIds": ["food-premises-notification", "food-premises-license"],
+      "evidenceState": "draft"
+    }
+  ],
+  "items": [
+    {
+      "id": "thai-id-card",
+      "label": "บัตรประจำตัวประชาชนของผู้ยื่นคำขอ (คนไทย)",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "juristic-person-certificate",
+      "label": "หนังสือรับรองนิติบุคคลและบัตรของผู้แทน (กรณีนิติบุคคล)",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "foreign-passport-work-permit",
+      "label": "หนังสือเดินทางและใบอนุญาตทำงาน (กรณีบุคคลต่างด้าว)",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "application-form",
+      "label": "แบบคำขอของบริการนี้ (ยืนยันเลขแบบฟอร์มล่าสุดกับสำนักงานเขตก่อนยื่น)",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "name-change-certificate",
+      "label": "ใบสำคัญการเปลี่ยนชื่อหรือทะเบียนสมรส (ถ้ามี)",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "house-registration-applicant",
+      "label": "สำเนาทะเบียนบ้านของผู้ยื่นคำขอ",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "house-registration-premises",
+      "label": "สำเนาทะเบียนบ้านของสถานที่ตั้งสถานประกอบการ",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "vehicle-registration-book",
+      "label": "ใบคู่มือจดทะเบียนรถ (กรณีฟู้ดทรัค)",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "food-hygiene-training",
+      "label": "หลักฐานผ่านการอบรมหลักสูตรสุขาภิบาลอาหารของผู้ประกอบกิจการและผู้สัมผัสอาหาร",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "power-of-attorney",
+      "label": "หนังสือมอบอำนาจพร้อมสำเนาบัตรของผู้มอบและผู้รับมอบ (กรณีมอบอำนาจ)",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "premises-right-evidence",
+      "label": "หลักฐานสิทธิใช้อาคารหรือพื้นที่ เช่น หนังสือยินยอมให้ใช้พื้นที่ โฉนด สัญญาซื้อขาย หรือสัญญาเช่า",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "vehicle-owner-consent",
+      "label": "หนังสือยินยอมให้ใช้รถจากเจ้าของหรือผู้ครอบครองรถ (กรณีฟู้ดทรัค)",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "medical-certificate",
+      "label": "ใบรับรองแพทย์ของผู้ประกอบกิจการและผู้สัมผัสอาหาร",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "location-sketch-map",
+      "label": "แผนที่สังเขปแสดงที่ตั้งสถานประกอบการ",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "premises-plan-or-photos",
+      "label": "แผนผังหรือภาพถ่ายภายในและภายนอกสถานประกอบการ",
+      "serviceIds": ["food-premises-notification", "food-premises-license"]
+    },
+    {
+      "id": "land-use-notice",
+      "label": "หนังสือแจ้งการใช้ประโยชน์ที่ดินหรือเปลี่ยนแปลงการใช้ประโยชน์ที่ดินในเขตผังเมืองรวมกรุงเทพมหานคร",
+      "serviceIds": ["food-premises-license"]
+    },
+    {
+      "id": "building-control-permit",
+      "label": "หลักฐานการอนุญาตตามกฎหมายควบคุมอาคาร (กรณีพื้นที่มากกว่า 300 ตารางเมตร)",
+      "serviceIds": ["food-premises-license"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-eh0207-route-area",
+      "serviceId": "food-premises-notification",
+      "kind": "route",
+      "itemId": null,
+      "condition": {
+        "kind": "always"
+      },
+      "required": false,
+      "statement": "สถานที่จำหน่ายหรือสะสมอาหารที่มีพื้นที่ไม่เกิน 200 ตารางเมตร ยื่นขอหนังสือรับรองการแจ้ง",
+      "sourceIds": ["gb-eh0207-cond"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-route-area",
+      "serviceId": "food-premises-license",
+      "kind": "route",
+      "itemId": null,
+      "condition": {
+        "kind": "always"
+      },
+      "required": false,
+      "statement": "สถานที่จำหน่ายหรือสะสมอาหารที่มีพื้นที่เกิน 200 ตารางเมตร ยื่นขอใบอนุญาต",
+      "sourceIds": ["gb-eh0206-cond"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-handoff",
+      "serviceId": "food-premises-notification",
+      "kind": "handoff",
+      "itemId": null,
+      "condition": {
+        "kind": "always"
+      },
+      "required": false,
+      "statement": "ยื่นด้วยตนเองที่ฝ่ายสิ่งแวดล้อมและสุขาภิบาล สำนักงานเขตที่สถานประกอบการตั้งอยู่ หรือผ่านระบบ BMA OSS",
+      "sourceIds": ["gb-eh0207-chan"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-handoff",
+      "serviceId": "food-premises-license",
+      "kind": "handoff",
+      "itemId": null,
+      "condition": {
+        "kind": "always"
+      },
+      "required": false,
+      "statement": "ยื่นด้วยตนเองที่ฝ่ายสิ่งแวดล้อมและสุขาภิบาล สำนักงานเขตที่สถานประกอบการตั้งอยู่ หรือผ่านระบบ BMA OSS",
+      "sourceIds": ["gb-eh0206-chan"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-thai-id-card",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "thai-id-card",
+      "condition": {
+        "kind": "fact",
+        "fact": "nationality",
+        "op": "eq",
+        "value": "thai"
+      },
+      "required": true,
+      "statement": "ผู้ยื่นที่เป็นคนไทยใช้บัตรประจำตัวประชาชน",
+      "sourceIds": ["gb-eh0207-doc-01"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-thai-id-card",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "thai-id-card",
+      "condition": {
+        "kind": "fact",
+        "fact": "nationality",
+        "op": "eq",
+        "value": "thai"
+      },
+      "required": true,
+      "statement": "ผู้ยื่นที่เป็นคนไทยใช้บัตรประจำตัวประชาชน",
+      "sourceIds": ["gb-eh0206-doc-01"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-juristic-person-certificate",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "juristic-person-certificate",
+      "condition": {
+        "kind": "fact",
+        "fact": "applicantType",
+        "op": "ne",
+        "value": "natural_person"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีผู้ยื่นเป็นนิติบุคคล",
+      "sourceIds": ["gb-eh0207-doc-02"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-juristic-person-certificate",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "juristic-person-certificate",
+      "condition": {
+        "kind": "fact",
+        "fact": "applicantType",
+        "op": "ne",
+        "value": "natural_person"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีผู้ยื่นเป็นนิติบุคคล",
+      "sourceIds": ["gb-eh0206-doc-02"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-foreign-passport-work-permit",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "foreign-passport-work-permit",
+      "condition": {
+        "kind": "fact",
+        "fact": "nationality",
+        "op": "ne",
+        "value": "thai"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีผู้ยื่นเป็นบุคคลต่างด้าว",
+      "sourceIds": ["gb-eh0207-doc-01"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-foreign-passport-work-permit",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "foreign-passport-work-permit",
+      "condition": {
+        "kind": "fact",
+        "fact": "nationality",
+        "op": "ne",
+        "value": "thai"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีผู้ยื่นเป็นบุคคลต่างด้าว",
+      "sourceIds": ["gb-eh0206-doc-03"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-application-form",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "application-form",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "ยื่นแบบคำขอของบริการ เลขแบบฟอร์มรอยืนยัน ดู formReferences",
+      "sourceIds": ["gb-eh0207-doc-03"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-application-form",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "application-form",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "ยื่นแบบคำขอของบริการ เลขแบบฟอร์มรอยืนยัน ดู formReferences",
+      "sourceIds": ["gb-eh0206-doc-04"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-name-change-certificate",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "name-change-certificate",
+      "condition": {
+        "kind": "unmodelled",
+        "note": "ใช้เมื่อผู้ยื่นเคยเปลี่ยนชื่อหรือจดทะเบียนสมรส ซึ่งไม่มีคำถามในสัญญา"
+      },
+      "required": false,
+      "statement": "ยื่นเฉพาะกรณีที่มี",
+      "sourceIds": ["gb-eh0207-doc-04"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-name-change-certificate",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "name-change-certificate",
+      "condition": {
+        "kind": "unmodelled",
+        "note": "ใช้เมื่อผู้ยื่นเคยเปลี่ยนชื่อหรือจดทะเบียนสมรส ซึ่งไม่มีคำถามในสัญญา"
+      },
+      "required": false,
+      "statement": "ยื่นเฉพาะกรณีที่มี",
+      "sourceIds": ["gb-eh0206-doc-05"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-house-registration-applicant",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "house-registration-applicant",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "สำเนาทะเบียนบ้านของผู้ยื่นคำขอ",
+      "sourceIds": ["gb-eh0207-doc-05"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-house-registration-applicant",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "house-registration-applicant",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "สำเนาทะเบียนบ้านของผู้ยื่นคำขอ",
+      "sourceIds": ["gb-eh0206-doc-06"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-house-registration-premises",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "house-registration-premises",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "สำเนาทะเบียนบ้านของสถานที่ตั้งสถานประกอบการ",
+      "sourceIds": ["gb-eh0207-doc-06"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-house-registration-premises",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "house-registration-premises",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "สำเนาทะเบียนบ้านของสถานที่ตั้งสถานประกอบการ",
+      "sourceIds": ["gb-eh0206-doc-07"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-vehicle-registration-book",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "vehicle-registration-book",
+      "condition": {
+        "kind": "fact",
+        "fact": "premisesType",
+        "op": "ne",
+        "value": "fixed_food_premises"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีฟู้ดทรัค",
+      "sourceIds": ["gb-eh0207-doc-07"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-vehicle-registration-book",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "vehicle-registration-book",
+      "condition": {
+        "kind": "fact",
+        "fact": "premisesType",
+        "op": "ne",
+        "value": "fixed_food_premises"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีฟู้ดทรัค",
+      "sourceIds": ["gb-eh0206-doc-08"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-food-hygiene-training",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "food-hygiene-training",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "หลักฐานการอบรมสุขาภิบาลอาหาร",
+      "sourceIds": ["gb-eh0207-doc-08"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-food-hygiene-training",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "food-hygiene-training",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "หลักฐานการอบรมสุขาภิบาลอาหาร",
+      "sourceIds": ["gb-eh0206-doc-11"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-power-of-attorney",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "power-of-attorney",
+      "condition": {
+        "kind": "fact",
+        "fact": "filing",
+        "op": "ne",
+        "value": "self"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีมอบอำนาจให้ผู้อื่นยื่นแทน",
+      "sourceIds": ["gb-eh0207-doc-09"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-power-of-attorney",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "power-of-attorney",
+      "condition": {
+        "kind": "fact",
+        "fact": "filing",
+        "op": "ne",
+        "value": "self"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีมอบอำนาจให้ผู้อื่นยื่นแทน",
+      "sourceIds": ["gb-eh0206-doc-12"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-premises-right-evidence",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "premises-right-evidence",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "หลักฐานสิทธิใช้พื้นที่ ใช้เอกสารประเภทใดประเภทหนึ่งตามตัวอย่าง ไม่จำเป็นต้องเป็นสัญญาเช่า",
+      "sourceIds": ["gb-eh0207-doc-10"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-premises-right-evidence",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "premises-right-evidence",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "หลักฐานสิทธิใช้พื้นที่ ใช้เอกสารประเภทใดประเภทหนึ่งตามตัวอย่าง ไม่จำเป็นต้องเป็นสัญญาเช่า",
+      "sourceIds": ["gb-eh0206-doc-13"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-vehicle-owner-consent",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "vehicle-owner-consent",
+      "condition": {
+        "kind": "fact",
+        "fact": "premisesType",
+        "op": "ne",
+        "value": "fixed_food_premises"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีฟู้ดทรัค",
+      "sourceIds": ["gb-eh0207-doc-11"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-vehicle-owner-consent",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "vehicle-owner-consent",
+      "condition": {
+        "kind": "fact",
+        "fact": "premisesType",
+        "op": "ne",
+        "value": "fixed_food_premises"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีฟู้ดทรัค",
+      "sourceIds": ["gb-eh0206-doc-14"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-medical-certificate",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "medical-certificate",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "ใบรับรองแพทย์ของผู้ประกอบกิจการและผู้สัมผัสอาหาร",
+      "sourceIds": ["gb-eh0207-doc-12"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-medical-certificate",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "medical-certificate",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "ใบรับรองแพทย์ของผู้ประกอบกิจการและผู้สัมผัสอาหาร",
+      "sourceIds": ["gb-eh0206-doc-15"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-location-sketch-map",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "location-sketch-map",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "แผนที่สังเขปแสดงที่ตั้ง",
+      "sourceIds": ["gb-eh0207-doc-13"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-location-sketch-map",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "location-sketch-map",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "แผนที่สังเขปแสดงที่ตั้ง",
+      "sourceIds": ["gb-eh0206-doc-16"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0207-premises-plan-or-photos",
+      "serviceId": "food-premises-notification",
+      "kind": "document",
+      "itemId": "premises-plan-or-photos",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "แผนผังหรือภาพถ่ายภายในและภายนอก",
+      "sourceIds": ["gb-eh0207-doc-14"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-premises-plan-or-photos",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "premises-plan-or-photos",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "แผนผังหรือภาพถ่ายภายในและภายนอก",
+      "sourceIds": ["gb-eh0206-doc-17"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-land-use-notice",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "land-use-notice",
+      "condition": {
+        "kind": "always"
+      },
+      "required": true,
+      "statement": "หนังสือแจ้งการใช้ประโยชน์ที่ดินตามผังเมืองรวมกรุงเทพมหานคร",
+      "sourceIds": ["gb-eh0206-doc-09"],
+      "evidenceState": "draft"
+    },
+    {
+      "id": "rule-eh0206-building-control-permit",
+      "serviceId": "food-premises-license",
+      "kind": "document",
+      "itemId": "building-control-permit",
+      "condition": {
+        "kind": "area_above",
+        "micro": "300000000"
+      },
+      "required": true,
+      "statement": "ใช้เฉพาะกรณีพื้นที่มากกว่า 300 ตารางเมตร ซึ่งอยู่นอกขอบเขตนำร่อง",
+      "sourceIds": ["gb-eh0206-doc-10"],
+      "evidenceState": "draft"
+    }
+  ],
+  "formReferences": [
+    {
+      "id": "form-eh0206-application",
+      "serviceId": "food-premises-license",
+      "itemId": "application-form",
+      "status": "pending_confirmation",
+      "resolvedValue": null,
+      "observed": [
+        {
+          "sourceId": "gb-eh0206-doc-04",
+          "value": "สอ. 2"
+        },
+        {
+          "sourceId": "hd-flow-2022-step3",
+          "value": "สอ.1"
+        }
+      ],
+      "relatedSourceIds": ["rg-2026-food-premises-amend-2"],
+      "note": "GOV.BKK EH0206 and the Health Department licence flowchart disagree. The 2026 amendment (clause 3) leaves licence forms to a Governor's announcement, which was not located. Do not show or choose a form number."
+    },
+    {
+      "id": "form-eh0207-application",
+      "serviceId": "food-premises-notification",
+      "itemId": "application-form",
+      "status": "pending_confirmation",
+      "resolvedValue": null,
+      "observed": [
+        {
+          "sourceId": "gb-eh0207-doc-03",
+          "value": "สอ.1"
+        }
+      ],
+      "relatedSourceIds": ["rg-2026-food-premises-amend-2"],
+      "note": "No direct conflict observed. The 2026 amendment (clause 3) moves notification forms to the ordinance annex, which U003 has not read. Keep pending until the annex form label is checked."
+    }
+  ],
+  "openQuestions": [
+    "Which licence application form is currently prescribed by the Governor under the 2026 amendment clause 3?",
+    "Does the notification annex of the 2026 amendment rename form สอ.1 (staged research reports รสอ.1, not re-read by U003)?",
+    "Neither GOV.BKK page states an effective date. Confirm with the issuer before any record is marked reviewed.",
+    "Who is the human reviewer for these records? No review record exists yet."
+  ]
+}
