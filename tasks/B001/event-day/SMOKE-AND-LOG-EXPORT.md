@@ -1,6 +1,6 @@
 # Smoke and log export procedure
 
-Status: steps written by MOB on 2026-11-30. The credential smoke passed; the log export method is still pending. See Results. Run each step on the team laptop and record the result in MOB-02. Steps marked UNKNOWN depend on information the organizer has not provided in writing.
+Status: steps written by MOB on 2026-11-30. The credential smoke passed and MOB confirmed the log export method. See Results. Run each step on the team laptop and record the result in MOB-02. Steps marked UNKNOWN depend on information the organizer has not provided in writing.
 
 ## Credential and runtime smoke
 
@@ -14,8 +14,8 @@ Status: steps written by MOB on 2026-11-30. The credential smoke passed; the log
 ## Kiro Activity Log export
 
 1. Start the event Kiro session when the event opens, and note the start time in Bangkok time.
-2. The organizer's export method and JSON format: UNKNOWN. Ask the organizer on site and record the answer here before relying on it.
-   Candidate methods from the [Kiro CLI session management docs](https://kiro.dev/docs/cli/chat/session-management/), checked on 2026-11-30. None of them is named "Activity Log", so use one only after the organizer confirms it:
+2. Export method: MOB (`whale-devx`) confirmed on 2026-11-30 that the Kiro Activity Log is exported from the Kiro IDE Command Palette (Cmd+Shift+P). The exact command name is not recorded here; pick the export entry in the palette.
+   Fallback options from the [Kiro CLI session management docs](https://kiro.dev/docs/cli/chat/session-management/), checked on 2026-11-30. Use them only if the Kiro IDE export is unavailable:
    - `/chat save <file>.zip` inside a V3 session saves a session archive. It is a zip file, not JSON.
    - `/chat save-via-script <script-path>` passes the session as JSON to a script on stdin.
    - `kiro-cli chat --list-sessions --format json` lists saved sessions as JSON. It holds session metadata, not the conversation.
@@ -37,3 +37,4 @@ Status: steps written by MOB on 2026-11-30. The credential smoke passed; the log
 | 2026-11-30 11:20 | Deadline | A synthetic `explain` call with a 1.5 s deadline returned `timeout` at 1.51 s, and no `kiro-cli chat` process was left running. |
 | 2026-11-30 11:10 | Runtime checks (steps 2–4) | `bun run lint`, `bun run typecheck`, `bun run test:unit` and `bun run build` passed on the M1 branch. See the M1 pull request. |
 | 2026-11-30 11:10 | Log export method | Pending. The organizer's export method has not been obtained. Candidate methods are listed in step 2 of the export section. |
+| 2026-11-30 11:25 | Log export method | Confirmed by MOB: Kiro IDE Command Palette (Cmd+Shift+P) export. The export itself happens at DEMO-03, after the last Kiro work. |
