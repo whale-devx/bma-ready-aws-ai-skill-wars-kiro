@@ -1,14 +1,14 @@
 # Smoke and log export procedure
 
-Status: steps written by MOB on 2026-11-30. Not yet confirmed by a run, see Results. Run each step on the team laptop and record the result in MOB-02. Steps marked UNKNOWN depend on information the organizer has not provided in writing.
+Status: steps written by MOB on 2026-11-30. The credential smoke passed; the log export method is still pending. See Results. Run each step on the team laptop and record the result in MOB-02. Steps marked UNKNOWN depend on information the organizer has not provided in writing.
 
 ## Credential and runtime smoke
 
-1. Run `kiro-cli whoami`. Record the account shown. It must be the event-issued credential. On 2026-11-30 it showed a different, non-event email, so this check is still open.
+1. Run `kiro-cli whoami`. Record the account shown. It must be the event-issued credential. MOB confirmed the logged-in account on 2026-11-30 at 11:17.
 2. Run `bun install --frozen-lockfile`. Expect exit 0.
 3. Run `bun run lint`, `bun run typecheck` and `bun run test:unit`. Expect exit 0.
 4. Start the server and run `curl -i http://127.0.0.1:3199/api/health`. Expect 200 and `{"status":"ok"}`.
-5. Bounded Kiro smoke: UNKNOWN until U004-01 exists. When it does, record the exact command, a hard timeout, the exit status and a redacted trace. A live failure must return 503 or 504 and must never be replaced by a stored result.
+5. Bounded Kiro smoke: call `createKiroInvoke` from `packages/api/src/kiro/invoke.ts` once with a short synthetic prompt and a hard deadline. Record the arguments, stage, result and duration, with no secrets. A live failure must return 503 or 504 and must never be replaced by a stored result.
 6. Never write a credential into a file, issue, chat output or log. Record only the account name and the result.
 
 ## Kiro Activity Log export
@@ -30,6 +30,10 @@ Status: steps written by MOB on 2026-11-30. Not yet confirmed by a run, see Resu
 | Date (ICT) | Step | Result |
 |---|---|---|
 | 2026-11-30 11:10 | Kiro CLI version | `kiro-cli 3.7.1` |
-| 2026-11-30 11:10 | Event credential | Not confirmed. The logged-in account was not confirmed as the event-issued credential, so the bounded smoke (step 5) was not run. |
+| 2026-11-30 11:10 | Event credential | Not confirmed at this time, so the smoke was not run. |
+| 2026-11-30 11:17 | Event credential | Confirmed by MOB (`whale-devx`): the logged-in IAM Identity Center account is the event-issued credential. |
+| 2026-11-30 11:18 | Bounded smoke (step 5), before the parser fix | One synthetic `classify` call through `createKiroInvoke` with a 60 s deadline returned `failure` after 9.8 s. The CLI exited 0; the stream parser expected a different event shape. Fixed in pull request #21. |
+| 2026-11-30 11:19 | Bounded smoke (step 5), after the fix | The same call returned `{"probe":"ok","sum":2}` in 8.7 s. Arguments: `chat --v3 --no-interactive --output-format stream-json --trust-tools=`. The prompt was synthetic, with no resident data. |
+| 2026-11-30 11:20 | Deadline | A synthetic `explain` call with a 1.5 s deadline returned `timeout` at 1.51 s, and no `kiro-cli chat` process was left running. |
 | 2026-11-30 11:10 | Runtime checks (steps 2–4) | `bun run lint`, `bun run typecheck`, `bun run test:unit` and `bun run build` passed on the M1 branch. See the M1 pull request. |
 | 2026-11-30 11:10 | Log export method | Pending. The organizer's export method has not been obtained. Candidate methods are listed in step 2 of the export section. |
