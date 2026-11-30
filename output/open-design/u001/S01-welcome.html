@@ -1,0 +1,52 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S01 · Welcome and journey selection</title>
+<style>
+@font-face{font-family:Inter;src:url(../../../presentation/assets/fonts/Inter-Variable.ttf);font-weight:100 900}
+@font-face{font-family:Kanit;src:url(../../../presentation/assets/fonts/Kanit-Regular.ttf);font-weight:400;unicode-range:U+0E00-0E7F}
+@font-face{font-family:Kanit;src:url(../../../presentation/assets/fonts/Kanit-SemiBold.ttf);font-weight:600;unicode-range:U+0E00-0E7F}
+:root{--cream:#FAF6E9;--ink:#1F2A22;--green:#1F6B3F;--card:#fff;--line:#d9d2bb}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e4d0;font-family:Kanit,Inter,sans-serif;color:var(--ink);line-height:1.7;font-size:16px;padding:32px;display:flex;gap:48px;align-items:flex-start;flex-wrap:wrap}
+.label{font:600 13px Inter,sans-serif;color:#555;margin:0 0 8px}
+.frame{background:var(--cream);overflow:hidden;box-shadow:0 2px 12px #0002;position:relative}
+.desktop{width:1440px;height:900px}.mobile{width:360px;height:800px}
+.page{display:flex;flex-direction:column;height:100%}
+header{padding:20px 48px}.mobile header{padding:16px}
+header img{height:72px;display:block}
+main{flex:1;display:flex;justify-content:center}
+.col{width:760px;max-width:100%;padding:72px 0 0}.mobile .col{padding:24px 16px 0}
+h1{text-wrap:balance;font-weight:600;font-size:44px;line-height:1.35;margin:0 0 20px}.mobile h1{font-size:28px}
+.scope{font-size:18px;margin:0 0 32px}
+.scope strong{font-weight:600}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;min-width:44px;padding:0 32px;background:var(--green);color:#fff;font:600 18px Kanit,Inter,sans-serif;border:0;border-radius:12px;text-decoration:none}
+.mobile .cta{display:flex;width:100%}
+.cta:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.cta.focus{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.browse{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;color:var(--green);font-weight:600}
+.privacy{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:16px}
+.slot{display:inline-block;font:12px Inter,sans-serif;color:#7a6a2a;background:#fff3c4;padding:0 6px;border-radius:4px}
+.note{font:13px/1.5 Inter,sans-serif;color:#555;max-width:360px}
+</style></head><body>
+<div><p class="label">S01 · Desktop 1440×900 · light</p>
+<div class="frame desktop"><div class="page">
+<header><img src="assets/bma-ready-logo-light-transparent.png" alt="BMA Ready"></header>
+<main><div class="col">
+<h1>จะเปิดร้านในกรุงเทพฯ ต้องเตรียมอะไรบ้าง?</h1>
+<p class="scope">โครงการนำร่องนี้ช่วยเตรียมเอกสารสำหรับ<strong>ร้านอาหารหรือคาเฟ่ที่จะเปิดใหม่ มีหน้าร้านถาวรในเขตราชเทวี พื้นที่ไม่เกิน 300 ตร.ม.</strong> สำหรับบุคคลธรรมดาสัญชาติไทยที่ไปยื่นด้วยตนเอง</p>
+<a class="cta focus" href="#S02">เริ่มตรวจความพร้อม</a><br>
+<a class="browse" href="#S19">ดูบริการและคู่มือทางการ</a>
+<p class="privacy">ไม่ต้องกรอกเลขบัตรประชาชนหรือแนบเอกสาร</p>
+</div></main></div></div>
+<p class="note">Annotations: CTA → S02 (primary, above fold, no preselected facts). Link → S19. S14 entry hidden unless citizen track enabled <span class="slot">slot: trackEnabled</span>. Reading column 760 px.</p></div>
+<div><p class="label">S01 · Mobile 360×800 · light · CTA focused</p>
+<div class="frame mobile"><div class="page">
+<header><img src="assets/bma-ready-logo-light-transparent.png" alt="BMA Ready"></header>
+<main><div class="col">
+<h1>จะเปิดร้านในกรุงเทพฯ ต้องเตรียมอะไรบ้าง?</h1>
+<p class="scope">โครงการนำร่องนี้ช่วยเตรียมเอกสารสำหรับ<strong>ร้านอาหารหรือคาเฟ่ที่จะเปิดใหม่ มีหน้าร้านถาวรในเขตราชเทวี พื้นที่ไม่เกิน 300 ตร.ม.</strong> สำหรับบุคคลธรรมดาสัญชาติไทยที่ไปยื่นด้วยตนเอง</p>
+<a class="cta focus" href="#S02">เริ่มตรวจความพร้อม</a>
+<a class="browse" href="#S19">ดูบริการและคู่มือทางการ</a>
+<p class="privacy">ไม่ต้องกรอกเลขบัตรประชาชนหรือแนบเอกสาร</p>
+</div></main></div></div>
+<p class="note">Annotations: stack scope → CTA → privacy. CTA is in flow, not sticky, so it cannot cover focused content. Touch targets ≥ 44 px.</p></div>
+</body></html>
