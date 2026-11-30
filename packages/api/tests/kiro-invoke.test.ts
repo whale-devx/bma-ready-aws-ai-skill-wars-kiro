@@ -37,8 +37,21 @@ function setup(
   const invoke = createKiroInvoke({ spawn, env: { PATH: "/bin" }, ...options });
   return { invoke, procs, spawned };
 }
-const event = (text: string) =>
-  `${JSON.stringify({ update: { sessionUpdate: "agent_message_chunk", content: { type: "text", text } } })}\n`;
+// Mirrors the stream-json shape observed with Kiro CLI 3.7.1 on 2026-11-30.
+const line = (type: string, data: Record<string, unknown>) => `${JSON.stringify({ type, data })}\n`;
+const event = (finalText: string) =>
+  line("runStarted", { engine: "v3" }) +
+  line("sessionUpdate", {
+    sessionId: "s",
+    update: { sessionUpdate: "agent_message_chunk", content: { type: "text", text: finalText } },
+  }) +
+  line("runFinished", {
+    sessionId: "s",
+    status: "success",
+    stopReason: "end_turn",
+    finalText,
+    finalTextTruncated: false,
+  });
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const prompt = { stage: "classify", payload: "synthetic prompt" } as const;
 
@@ -49,8 +62,9 @@ describe("createKiroInvoke", () => {
     await tick();
     expect(procs[0]?.written).toBe("synthetic prompt");
     expect(procs[0]?.ended).toBe(true);
-    procs[0]?.out(event('{"a":'));
-    procs[0]?.out(event("1}"));
+    const stream = event('{"a":1}');
+    procs[0]?.out(stream.slice(0, 40));
+    procs[0]?.out(stream.slice(40));
     procs[0]?.emit("close", 0);
     expect(await pending).toEqual({ ok: true, value: { a: 1 } });
     expect(spawned[0]?.command).toBe("kiro-cli");
