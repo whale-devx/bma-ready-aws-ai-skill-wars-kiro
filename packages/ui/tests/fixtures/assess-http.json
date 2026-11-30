@@ -1,0 +1,164 @@
+{
+  "_note": "TEST DOUBLE ONLY. Sample data labelled dataStatus sample or partial. Never import from runtime code, never serve to a user and never present as an AI result.",
+  "requests": {
+    "missingArea": {
+      "situation": "ฉันเป็นบุคคลธรรมดาสัญชาติไทย จะยื่นเรื่องเองเพื่อเปิดร้านกาแฟประจำที่แห่งใหม่ในเขตราชเทวี กรุงเทพฯ ต้องเตรียมอะไรบ้าง",
+      "answers": {},
+      "declaredItems": []
+    },
+    "area200": {
+      "situation": "ฉันเป็นบุคคลธรรมดาสัญชาติไทย จะยื่นเรื่องเองเพื่อเปิดร้านกาแฟประจำที่แห่งใหม่ในเขตราชเทวี กรุงเทพฯ ต้องเตรียมอะไรบ้าง",
+      "answers": {
+        "area_sqm": "200"
+      },
+      "declaredItems": []
+    },
+    "area20001": {
+      "situation": "ฉันเป็นบุคคลธรรมดาสัญชาติไทย จะยื่นเรื่องเองเพื่อเปิดร้านกาแฟประจำที่แห่งใหม่ในเขตราชเทวี กรุงเทพฯ ต้องเตรียมอะไรบ้าง",
+      "answers": {
+        "area_sqm": "200.01"
+      },
+      "declaredItems": []
+    }
+  },
+  "responses": [
+    {
+      "name": "needs_information_missing_area",
+      "httpStatus": 200,
+      "body": {
+        "serviceId": null,
+        "status": "needs_information",
+        "questions": [
+          {
+            "key": "area_sqm",
+            "text": "พื้นที่ร้านกี่ตารางเมตร"
+          }
+        ],
+        "checklist": [],
+        "sources": [],
+        "dataStatus": "unavailable",
+        "mode": "fixture",
+        "notice": "กรุณาตอบคำถามเพื่อให้ประเมินต่อได้"
+      }
+    },
+    {
+      "name": "partial_notification_route",
+      "httpStatus": 200,
+      "body": {
+        "serviceId": "food-premises-notification",
+        "status": "needs_information",
+        "questions": [],
+        "checklist": [
+          {
+            "id": "sample-item-id-card",
+            "label": "Sample item: identity document",
+            "reason": "Sample reason",
+            "required": true,
+            "sourceIds": ["sample-src-1"],
+            "state": "unconfirmed"
+          }
+        ],
+        "sources": [
+          {
+            "id": "sample-src-1",
+            "title": "Sample source (test double, not an official source)",
+            "url": "https://example.invalid/sample-src-1",
+            "locator": "sample",
+            "checkedOn": "2026-11-30",
+            "effectiveDate": null
+          }
+        ],
+        "dataStatus": "partial",
+        "mode": "fixture",
+        "notice": "ข้อมูลบางส่วนยังไม่ครบ โปรดตรวจสอบกับเจ้าหน้าที่"
+      }
+    },
+    {
+      "name": "partial_license_route",
+      "httpStatus": 200,
+      "body": {
+        "serviceId": "food-premises-license",
+        "status": "not_ready",
+        "questions": [],
+        "checklist": [
+          {
+            "id": "sample-item-id-card",
+            "label": "Sample item: identity document",
+            "reason": "Sample reason",
+            "required": true,
+            "sourceIds": ["sample-src-1"],
+            "state": "declared"
+          },
+          {
+            "id": "sample-item-floor-plan",
+            "label": "Sample item: floor plan",
+            "reason": "Sample reason",
+            "required": true,
+            "sourceIds": ["sample-src-1"],
+            "state": "missing"
+          }
+        ],
+        "sources": [
+          {
+            "id": "sample-src-1",
+            "title": "Sample source (test double, not an official source)",
+            "url": "https://example.invalid/sample-src-1",
+            "locator": "sample",
+            "checkedOn": "2026-11-30",
+            "effectiveDate": null
+          }
+        ],
+        "dataStatus": "partial",
+        "mode": "fixture",
+        "notice": "ข้อมูลบางส่วนยังไม่ครบ โปรดตรวจสอบกับเจ้าหน้าที่"
+      }
+    },
+    {
+      "name": "unsupported",
+      "httpStatus": 200,
+      "body": {
+        "serviceId": null,
+        "status": "unsupported",
+        "questions": [],
+        "checklist": [],
+        "sources": [],
+        "dataStatus": "unavailable",
+        "mode": "fixture",
+        "notice": "บริการนี้อยู่นอกขอบเขตของการนำร่อง"
+      }
+    },
+    {
+      "name": "invalid_request",
+      "httpStatus": 400,
+      "body": {
+        "error": {
+          "code": "invalid_request",
+          "message": "ข้อมูลที่ส่งไม่ถูกต้อง กรุณาตรวจสอบแล้วลองอีกครั้ง",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "name": "assessment_unavailable",
+      "httpStatus": 503,
+      "body": {
+        "error": {
+          "code": "assessment_unavailable",
+          "message": "ระบบประเมินใช้งานไม่ได้ชั่วคราว กรุณาลองอีกครั้ง",
+          "retryable": true
+        }
+      }
+    },
+    {
+      "name": "timeout",
+      "httpStatus": 504,
+      "body": {
+        "error": {
+          "code": "timeout",
+          "message": "ใช้เวลานานเกินไป กรุณาลองอีกครั้ง",
+          "retryable": true
+        }
+      }
+    }
+  ]
+}

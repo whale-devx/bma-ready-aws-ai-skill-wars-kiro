@@ -1,0 +1,282 @@
+{
+  "_note": "TEST DOUBLE ONLY. Sample data labelled dataStatus sample or partial. Never import from runtime code, never serve to a user and never present as an AI result.",
+  "loadRules": {
+    "reviewed": {
+      "food-premises-notification": {
+        "ok": true,
+        "rules": {
+          "serviceId": "food-premises-notification",
+          "registry": {
+            "items": [
+              {
+                "id": "sample-item-id-card",
+                "label": "Sample item: identity document",
+                "serviceIds": ["food-premises-notification", "food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              },
+              {
+                "id": "sample-item-floor-plan",
+                "label": "Sample item: floor plan",
+                "serviceIds": ["food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              }
+            ]
+          },
+          "rules": [
+            {
+              "id": "rule-sample-item-id-card",
+              "item": {
+                "id": "sample-item-id-card",
+                "label": "Sample item: identity document",
+                "serviceIds": ["food-premises-notification", "food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              },
+              "applies": true,
+              "required": true
+            }
+          ],
+          "sources": [
+            {
+              "id": "sample-src-1",
+              "title": "Sample source (test double, not an official source)",
+              "url": "https://example.invalid/sample-src-1",
+              "locator": "sample",
+              "checkedOn": "2026-11-30",
+              "effectiveDate": null
+            }
+          ],
+          "dataStatus": "sample",
+          "reviewed": true
+        }
+      },
+      "food-premises-license": {
+        "ok": true,
+        "rules": {
+          "serviceId": "food-premises-license",
+          "registry": {
+            "items": [
+              {
+                "id": "sample-item-id-card",
+                "label": "Sample item: identity document",
+                "serviceIds": ["food-premises-notification", "food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              },
+              {
+                "id": "sample-item-floor-plan",
+                "label": "Sample item: floor plan",
+                "serviceIds": ["food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              }
+            ]
+          },
+          "rules": [
+            {
+              "id": "rule-sample-item-id-card",
+              "item": {
+                "id": "sample-item-id-card",
+                "label": "Sample item: identity document",
+                "serviceIds": ["food-premises-notification", "food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              },
+              "applies": true,
+              "required": true
+            },
+            {
+              "id": "rule-sample-item-floor-plan",
+              "item": {
+                "id": "sample-item-floor-plan",
+                "label": "Sample item: floor plan",
+                "serviceIds": ["food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              },
+              "applies": true,
+              "required": true
+            }
+          ],
+          "sources": [
+            {
+              "id": "sample-src-1",
+              "title": "Sample source (test double, not an official source)",
+              "url": "https://example.invalid/sample-src-1",
+              "locator": "sample",
+              "checkedOn": "2026-11-30",
+              "effectiveDate": null
+            }
+          ],
+          "dataStatus": "sample",
+          "reviewed": true
+        }
+      }
+    },
+    "partial": {
+      "food-premises-notification": {
+        "ok": true,
+        "rules": {
+          "serviceId": "food-premises-notification",
+          "registry": {
+            "items": [
+              {
+                "id": "sample-item-id-card",
+                "label": "Sample item: identity document",
+                "serviceIds": ["food-premises-notification", "food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              },
+              {
+                "id": "sample-item-floor-plan",
+                "label": "Sample item: floor plan",
+                "serviceIds": ["food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              }
+            ]
+          },
+          "rules": [
+            {
+              "id": "rule-sample-item-id-card",
+              "item": {
+                "id": "sample-item-id-card",
+                "label": "Sample item: identity document",
+                "serviceIds": ["food-premises-notification", "food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              },
+              "applies": true,
+              "required": true
+            }
+          ],
+          "sources": [
+            {
+              "id": "sample-src-1",
+              "title": "Sample source (test double, not an official source)",
+              "url": "https://example.invalid/sample-src-1",
+              "locator": "sample",
+              "checkedOn": "2026-11-30",
+              "effectiveDate": null
+            }
+          ],
+          "dataStatus": "partial",
+          "reviewed": true
+        }
+      },
+      "food-premises-license": {
+        "ok": true,
+        "rules": {
+          "serviceId": "food-premises-license",
+          "registry": {
+            "items": [
+              {
+                "id": "sample-item-id-card",
+                "label": "Sample item: identity document",
+                "serviceIds": ["food-premises-notification", "food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              },
+              {
+                "id": "sample-item-floor-plan",
+                "label": "Sample item: floor plan",
+                "serviceIds": ["food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              }
+            ]
+          },
+          "rules": [
+            {
+              "id": "rule-sample-item-id-card",
+              "item": {
+                "id": "sample-item-id-card",
+                "label": "Sample item: identity document",
+                "serviceIds": ["food-premises-notification", "food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              },
+              "applies": true,
+              "required": true
+            },
+            {
+              "id": "rule-sample-item-floor-plan",
+              "item": {
+                "id": "sample-item-floor-plan",
+                "label": "Sample item: floor plan",
+                "serviceIds": ["food-premises-license"],
+                "sourceIds": ["sample-src-1"]
+              },
+              "applies": true,
+              "required": true
+            }
+          ],
+          "sources": [
+            {
+              "id": "sample-src-1",
+              "title": "Sample source (test double, not an official source)",
+              "url": "https://example.invalid/sample-src-1",
+              "locator": "sample",
+              "checkedOn": "2026-11-30",
+              "effectiveDate": null
+            }
+          ],
+          "dataStatus": "partial",
+          "reviewed": true
+        }
+      }
+    },
+    "failing": {
+      "ok": false
+    }
+  },
+  "loadCatalog": {
+    "success": {
+      "ok": true,
+      "catalog": {
+        "items": [
+          {
+            "id": "sample-item-id-card",
+            "label": "Sample item: identity document",
+            "serviceIds": ["food-premises-notification", "food-premises-license"],
+            "sourceIds": ["sample-src-1"]
+          },
+          {
+            "id": "sample-item-floor-plan",
+            "label": "Sample item: floor plan",
+            "serviceIds": ["food-premises-license"],
+            "sourceIds": ["sample-src-1"]
+          }
+        ]
+      },
+      "revision": "sample-catalog-rev-1"
+    },
+    "failing": {
+      "ok": false
+    }
+  },
+  "invoke": {
+    "classify": {
+      "success": {
+        "ok": true,
+        "value": {
+          "fixture": true
+        }
+      },
+      "failure": {
+        "ok": false,
+        "reason": "failure"
+      },
+      "timeout": {
+        "ok": false,
+        "reason": "timeout"
+      }
+    },
+    "explain": {
+      "success": {
+        "ok": true,
+        "value": {
+          "fixture": true
+        }
+      },
+      "failure": {
+        "ok": false,
+        "reason": "failure"
+      },
+      "timeout": {
+        "ok": false,
+        "reason": "timeout"
+      }
+    }
+  },
+  "mode": "fixture"
+}
