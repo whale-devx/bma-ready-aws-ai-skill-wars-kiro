@@ -12,6 +12,14 @@ import { tracedInvoke } from "./trace/context";
 type Store = Pick<typeof knowledgeStore, "loadCatalog" | "loadRules">;
 type EngineRequest = Parameters<typeof assess>[0];
 
+/** PRD NFR-02 proposes 45 s. Observed explain calls took 18 to over 30 s on the demo machine. */
+export const DEFAULT_KIRO_TIMEOUT_MS = 45_000;
+
+export function kiroTimeoutMs(raw = process.env.BMA_KIRO_TIMEOUT_MS): number {
+  const n = Number(raw);
+  return Number.isInteger(n) && n >= 1_000 && n <= 120_000 ? n : DEFAULT_KIRO_TIMEOUT_MS;
+}
+
 export interface LiveAssessOptions {
   invoke?: InvokePort;
   mode?: Mode;
@@ -26,7 +34,7 @@ export function createLiveAssess(options: LiveAssessOptions = {}): AssessFn {
   const store = options.store ?? knowledgeStore;
   const ports = {
     mode: options.mode ?? ("live" as Mode),
-    invoke: tracedInvoke(options.invoke ?? createKiroInvoke()),
+    invoke: tracedInvoke(options.invoke ?? createKiroInvoke({ timeoutMs: kiroTimeoutMs() })),
     loadCatalog: () => store.loadCatalog(),
     loadRules: (
       serviceId: Parameters<Store["loadRules"]>[0],
