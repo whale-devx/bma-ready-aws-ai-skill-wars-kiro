@@ -43,6 +43,13 @@ describe("parseAssessRequest", () => {
     expect(ok({ situation: "x", answers: { area_sqm: 200 } }).ok).toBe(false);
     expect(ok({ situation: "x", answers: { colour: "red" } }).ok).toBe(false);
   });
+  it.each(["constructor", "__proto__", "toString", "hasOwnProperty"])(
+    "rejects the inherited-member answer key %s without throwing",
+    (key) => {
+      const body = JSON.parse(`{"situation":"x","answers":{"${key}":"a"}}`);
+      expect(ok(body).ok).toBe(false);
+    },
+  );
   it("checks enumerated values", () => {
     expect(ok({ situation: "x", answers: { district: "ratchathewi" } }).ok).toBe(true);
     expect(ok({ situation: "x", answers: { district: "bangkok" } }).ok).toBe(false);

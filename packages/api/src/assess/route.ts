@@ -35,22 +35,26 @@ export function assessRoute({ assess, expectedMode }: AssessRouteDeps) {
         set.status = statusFor(code);
         return errorBody(code);
       };
-
-      if (!isJsonContentType(request.headers.get("content-type"))) return fail("invalid_request");
-      const body = await readJsonBody(request);
-      if (body === null) return fail("invalid_request");
-      const parsed = parseAssessRequest(body);
-      if (!parsed.ok) return fail("invalid_request");
-
-      let result: unknown;
+      // Safety net: an unexpected throw must never reach the framework's default 500 text.
       try {
-        result = await assess(parsed.request);
+        if (!isJsonContentType(request.headers.get("content-type"))) return fail("invalid_request");
+        const body = await readJsonBody(request);
+        if (body === null) return fail("invalid_request");
+        const parsed = parseAssessRequest(body);
+        if (!parsed.ok) return fail("invalid_request");
+
+        let result: unknown;
+        try {
+          result = await assess(parsed.request);
+        } catch {
+          return fail("assessment_unavailable");
+        }
+        if (isErrorBody(result)) return fail(result.error.code);
+        if (!isAssessSuccess(result, expectedMode)) return fail("assessment_unavailable");
+        return result;
       } catch {
         return fail("assessment_unavailable");
       }
-      if (isErrorBody(result)) return fail(result.error.code);
-      if (!isAssessSuccess(result, expectedMode)) return fail("assessment_unavailable");
-      return result;
     },
     {
       parse: "none",

@@ -64,7 +64,56 @@ describe("POST /api/assess", () => {
     const res = await h.post(json(body));
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual(errorBody("invalid_request"));
-    expect(((await Promise.resolve(h.calls)) as unknown[]).length).toBe(0);
+    expect(h.calls.length).toBe(0);
+  });
+
+  it.each(["constructor", "__proto__", "toString", "hasOwnProperty"])(
+    "returns 400, not 500, for the inherited-member answer key %s",
+    async (key) => {
+      const h = harness(success());
+      const res = await h.post(`{"situation":"x","answers":{"${key}":"a"}}`);
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual(errorBody("invalid_request"));
+      expect(h.calls.length).toBe(0);
+    },
+  );
+
+  it("returns 400 when the client body stream fails midway", async () => {
+    const h = harness(success());
+    const body = new ReadableStream({
+      pull(controller) {
+        controller.error(new Error("socket reset"));
+      },
+    });
+    const res = await h.app.fetch(
+      new Request("http://localhost/api/assess", {
+        method: "POST",
+        body,
+        headers: { "content-type": "application/json" },
+        duplex: "half",
+      } as RequestInit),
+    );
+    expect(res.status).toBe(400);
+    expect(h.calls.length).toBe(0);
+  });
+
+  it("never returns framework error text when something unexpected throws", async () => {
+    const h = harness(success());
+    const req = new Request("http://localhost/api/assess", {
+      method: "POST",
+      body: json({ situation: "x" }),
+      headers: { "content-type": "application/json" },
+    });
+    Object.defineProperty(req, "body", {
+      get() {
+        throw new Error("internal detail");
+      },
+    });
+    const res = await h.app.fetch(req);
+    expect(res.status).toBe(503);
+    const text = await res.text();
+    expect(text).not.toContain("internal detail");
+    expect(JSON.parse(text)).toEqual(errorBody("assessment_unavailable"));
   });
 
   it("rejects a body over 16 KiB, malformed JSON and a non-JSON media type", async () => {

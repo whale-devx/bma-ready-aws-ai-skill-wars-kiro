@@ -48,8 +48,8 @@ function validAnswers(raw: unknown): Record<string, string> | null {
     } else if (key.startsWith(ITEM_PREFIX)) {
       if (key.length === ITEM_PREFIX.length || value !== "missing") return null;
     } else {
-      const allowed = ENUMS[key];
-      if (!allowed?.includes(value)) return null;
+      // Own keys only: "constructor" or "__proto__" must not resolve to inherited members.
+      if (!Object.hasOwn(ENUMS, key) || !ENUMS[key]?.includes(value)) return null;
     }
     out[key] = value;
   }
@@ -103,15 +103,19 @@ export async function readJsonBody(request: Request): Promise<unknown | null> {
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    total += value.byteLength;
-    if (total > MAX_BODY_BYTES) {
-      await reader.cancel();
-      return null;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
     }
-    chunks.push(value);
+  } catch {
+    return null;
   }
   const bytes = new Uint8Array(total);
   let offset = 0;
