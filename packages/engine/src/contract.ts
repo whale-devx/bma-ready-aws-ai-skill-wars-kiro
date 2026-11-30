@@ -2,8 +2,8 @@
  * Types mirrored from the approved public contract `public-v2-rc2`
  * (contracts/public.md, SHA-256 9028e8a752bad8c12350206fe9e78a5a1e3e8f1dfa4f4c75c968740a100b9c51).
  *
- * `packages/contracts` does not export shared schemas yet (MOB-02). Replace this file with
- * imports from the shared package once MOB publishes it. Do not diverge from the contract here.
+ * `packages/contracts` does not export shared types yet. Replace this file with imports from
+ * the shared package once MOB publishes them. Do not diverge from the contract here.
  */
 
 export type ServiceId = "food-premises-notification" | "food-premises-license";
@@ -98,6 +98,24 @@ export interface ItemDef {
 export interface ItemRegistry {
   items: readonly ItemDef[];
 }
+export interface ApplicableRule {
+  id: string;
+  item: ItemDef;
+  applies: boolean;
+  required: boolean;
+}
+export interface RuleSet {
+  serviceId: ServiceId;
+  registry: ItemRegistry;
+  rules: readonly ApplicableRule[];
+  sources: readonly Source[];
+  dataStatus: DataStatus;
+  reviewed: boolean;
+}
+export type LoadRulesResult = { ok: true; rules: RuleSet } | { ok: false };
+export type LoadCatalogResult =
+  | { ok: true; catalog: ItemRegistry; revision: string }
+  | { ok: false };
 
 export type RawModelValue = unknown;
 export type InvokeResult =
