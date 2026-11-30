@@ -1,5 +1,7 @@
 export { buildClassifyPayload, CLASSIFY_PROMPT_VERSION } from "../prompts/classify";
 export { formatAreaMicro, parseAreaMicro } from "./area";
+export type { AssessDeps, ExpectedAssessment } from "./assess";
+export { assess } from "./assess";
 export type { ClassifyResult, ExtractedFacts } from "./classify";
 export { classifySituation, parseClassifyOutput } from "./classify";
 export type * from "./contract";

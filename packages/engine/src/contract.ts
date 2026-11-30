@@ -110,3 +110,41 @@ export interface KiroPrompt {
 
 /** The injected Kiro invocation port. U004 owns the real implementation. */
 export type Invoke = (prompt: KiroPrompt) => Promise<InvokeResult>;
+export interface NormalizedRequest {
+  situation: string;
+  facts: VerifiedFacts;
+  missingItemIds: ReadonlySet<string>;
+  declaredItemIds: ReadonlySet<string>;
+}
+export interface ApplicableRule {
+  id: string;
+  item: ItemDef;
+  applies: boolean;
+  required: boolean;
+}
+export interface RuleSet {
+  serviceId: ServiceId;
+  registry: ItemRegistry;
+  rules: readonly ApplicableRule[];
+  sources: readonly Source[];
+  dataStatus: DataStatus;
+  reviewed: boolean;
+}
+export type LoadRulesResult = { ok: true; rules: RuleSet } | { ok: false };
+export type LoadCatalogResult =
+  | { ok: true; catalog: ItemRegistry; revision: string }
+  | { ok: false };
+export interface ValidationContext {
+  facts: VerifiedFacts;
+  rules: RuleSet;
+  request: NormalizedRequest;
+}
+export type VettedAssessment = Omit<AssessSuccess, "mode" | "notice">;
+export type ValidationResult = { ok: true; value: VettedAssessment } | { ok: false };
+export interface AssessPorts {
+  loadRules(serviceId: ServiceId, facts: VerifiedFacts): Promise<LoadRulesResult>;
+  invoke(prompt: KiroPrompt): Promise<InvokeResult>;
+  validateAssessment(raw: RawModelValue, ctx: ValidationContext): ValidationResult;
+  loadCatalog(): Promise<LoadCatalogResult>;
+  readonly mode: Mode;
+}
