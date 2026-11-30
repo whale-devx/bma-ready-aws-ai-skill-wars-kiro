@@ -1,6 +1,5 @@
 # Proposal for MOB: AI Document Review & Correction Assistant
 
-[ภาษาไทย](document-review-proposal.th.md)
 
 Status: A proposal from a pre-competition conversation. It is not a Kiro-authored spec, implementation or test evidence. Do not count it directly as competition work. The team must review it and re-create the spec in Kiro according to the rules before approving or developing it.
 

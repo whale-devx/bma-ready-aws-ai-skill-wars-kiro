@@ -5,13 +5,13 @@ body:
   -
     type: "markdown"
     attributes:
-      value: "เลือก MOB-01 หรือ MOB-02 ตาม backlog เดิมก่อนเปิด issue; ค้นทั้ง open/closed เพื่อไม่ให้เกิด issue ซ้ำ. ฟอร์มนี้ไม่ใช่การอนุมัติ contract อัตโนมัติ."
+      value: "Pick MOB-01 or MOB-02 from the existing backlog before opening an issue. Search both open and closed issues to avoid duplicates. This form does not approve the contract automatically."
   -
     type: "input"
     id: "mob-reference"
     attributes:
       label: "MOB / Bolt reference"
-      description: "ระบุ B001 และรหัส MOB พร้อมลิงก์การ์ดต้นทาง"
+      description: "Give B001 and the MOB card ID with a link to the source card"
       placeholder: "B001 / MOB-02 / tasks/B001/issues/cards/MOB-02.md"
     validations:
       required: true
@@ -20,8 +20,8 @@ body:
     id: "owner-deadline"
     attributes:
       label: "Owner / deadline (ICT)"
-      description: "ระบุบทบาท MOB ตามการ์ดและเวลาเป้าหมาย เพิ่ม GitHub assignee เมื่อทีมระบุบุคคลแล้ว"
-      placeholder: "ผู้ประสาน MOB · 30 พ.ย. 10:00 ICT"
+      description: "Give the MOB role from the card and the target time. Add the GitHub assignee once the team names the person."
+      placeholder: "MOB coordinator · 30 Nov 10:00 ICT"
     validations:
       required: true
   -
@@ -29,7 +29,7 @@ body:
     id: "dependencies"
     attributes:
       label: "Dependencies / readiness"
-      description: "อ้าง issue จริง (#number) หรือรหัสการ์ดและสถานะ; ถ้าไม่มีให้ระบุ none"
+      description: "Reference a real issue (#number) or the card ID and its status. Write none if there is no dependency."
     validations:
       required: true
   -
@@ -37,7 +37,7 @@ body:
     id: "outcome"
     attributes:
       label: "Observable outcome"
-      description: "ผลลัพธ์หนึ่งอย่างที่คนตรวจรับสังเกตได้"
+      description: "One outcome that the reviewer can observe"
     validations:
       required: true
   -
@@ -45,7 +45,7 @@ body:
     id: "gate-decision"
     attributes:
       label: "Decision / shared baseline"
-      description: "ระบุ scope, approved paths และ decision owner; สำหรับ contract gate ระบุ ID/path/SHA-256 ที่เสนอ, ผู้อนุมัติและเวลาเมื่อรับรองจริง, fixtures, schema/config/token freeze; MOB-01 ระบุ repo/first commit และข้อกำหนดวันแข่ง"
+      description: "State the scope, approved paths and decision owner. For the contract gate, give the proposed ID, path and SHA-256, the approver and time once actually approved, the fixtures, and the schema, config and token freeze. For MOB-01, give the repo, first commit and event-day requirements."
       value: "- Scope / proposed baseline:\n- Approver / timestamp (pending until approved):\n- Affected units / shared artifacts:\n- Open risks:"
     validations:
       required: true
@@ -54,7 +54,7 @@ body:
     id: "acceptance"
     attributes:
       label: "Acceptance criteria"
-      description: "ระบุเงื่อนไขตรวจรับและ FR/T ที่เกี่ยวข้อง; ยังไม่ต้องติ๊กตอนเปิด issue"
+      description: "State the acceptance conditions and related FR/T items. Do not tick any box when opening the issue."
       value: "- [ ] "
     validations:
       required: true
@@ -63,7 +63,7 @@ body:
     id: "release-check"
     attributes:
       label: "Gate release checklist"
-      description: "เลือกเฉพาะข้อที่เกี่ยวข้อง; บันทึก N/A พร้อมเหตุผล ไม่ถือว่าการเปิด issue เป็นการปล่อย gate"
+      description: "Select only the items that apply. Record N/A with a reason. Opening the issue does not release the gate."
       value: "- [ ] Scope / repository decision recorded (MOB-01)\n- [ ] Approved contract bytes match recorded SHA-256 (MOB-02)\n- [ ] Shared fixtures, ownership and independent unit readiness verified (MOB-02)\n- [ ] Policy/plan reconciliation and offline preview only, if applicable\n- [ ] Approval and evidence linked before releasing dependent work"
     validations:
       required: false
@@ -72,7 +72,7 @@ body:
     id: "evidence"
     attributes:
       label: "Evidence at handoff"
-      description: "เติมตอนตรวจรับ: revision/PR, command, timestamp, exit code, result, redacted evidence link และข้อจำกัด; ห้ามติ๊กก่อนสังเกตผล"
+      description: "Fill in at acceptance: revision or PR, command, timestamp, exit code, result, redacted evidence link and limitations. Do not tick before observing the result."
       value: "Pending — add evidence before acceptance."
     validations:
       required: false

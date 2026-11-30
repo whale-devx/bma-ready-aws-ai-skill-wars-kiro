@@ -4,7 +4,7 @@ Each section contains the exact title, GitHub assignees and ready-to-publish bod
 
 ## MOB-01
 
-Title: `[MOB-01] ตั้ง repo วันแข่งและบันทึกขอบเขตจากโจทย์จริง`
+Title: `[MOB-01] Set up the event-day repo and record scope from the actual brief`
 
 Assignees: @whale-devx
 
@@ -52,7 +52,7 @@ Pending. At handoff, attach the competition-day repo link, the SHA of the first 
 
 ## MOB-02
 
-Title: `[MOB-02] รับรอง contract และตรึงข้อมูลร่วมของสี่ Unit`
+Title: `[MOB-02] Approve the contract and freeze shared data for the four units`
 
 Assignees: @whale-devx
 
@@ -100,7 +100,7 @@ Pending. At handoff, attach the commit of contracts/public.md with its hash, the
 
 ## U001-01
 
-Title: `[U001-01] รับคำบรรยายร้านและถามข้อเท็จจริงที่ยังขาด`
+Title: `[U001-01] Accept the shop description and ask for missing facts`
 
 Assignees: @iThanathat
 
@@ -166,7 +166,7 @@ Pending. At handoff, attach unit test results, a mobile screenshot of the form, 
 
 ## U001-02
 
-Title: `[U001-02] แสดงรายการเตรียมเอกสารพร้อมที่มาและช่องทางยื่น`
+Title: `[U001-02] Show the preparation checklist with sources and submission channels`
 
 Assignees: @iThanathat
 
@@ -236,7 +236,7 @@ Pending. At handoff, attach component test results, a screenshot of the document
 
 ## U001-03
 
-Title: `[U001-03] เก็บคำตอบล่าสุดและลองใหม่ได้หลังหมดเวลา`
+Title: `[U001-03] Keep the latest answers and allow retry after a timeout`
 
 Assignees: @iThanathat
 
@@ -300,7 +300,7 @@ Pending. At handoff, attach test results for the out-of-order response and timeo
 
 ## U002-01
 
-Title: `[U002-01] สกัดข้อเท็จจริงและเลือกคำถามติดตามจากภาษาไทย`
+Title: `[U002-01] Extract facts and choose follow-up questions from Thai input`
 
 Assignees: @bytesbanana
 
@@ -365,7 +365,7 @@ Pending. At handoff, attach unit test results with a set of Thai sample texts, a
 
 ## U002-02
 
-Title: `[U002-02] สร้างคำอธิบายจากกฎและตรวจผลตอบกลับของโมเดล`
+Title: `[U002-02] Generate explanations from rules and validate the model response`
 
 Assignees: @bytesbanana
 
@@ -431,7 +431,7 @@ Pending. At handoff, attach unit test results for each type of rejection, and th
 
 ## U003-01
 
-Title: `[U003-01] จัดทำทะเบียนกฎและหลักฐานของสองเส้นทาง`
+Title: `[U003-01] Build the rule and evidence registry for the two routes`
 
 Assignees: @thanakit-pi
 
@@ -496,7 +496,7 @@ Pending. At handoff, attach the rule catalogue file, schema validation results, 
 
 ## U003-02
 
-Title: `[U003-02] เลือกเส้นทางที่ 200 ตร.ม. และตรวจความครบของหลักฐาน`
+Title: `[U003-02] Select the 200 sq m route and check evidence completeness`
 
 Assignees: @thanakit-pi
 
@@ -562,7 +562,7 @@ Pending. At handoff, attach unit test results for boundary values and the re-run
 
 ## U004-01
 
-Title: `[U004-01] เรียก Kiro จาก backend และยุติคำขอที่หมดเวลา`
+Title: `[U004-01] Call Kiro from the backend and end requests that time out`
 
 Assignees: @whale-devx
 
@@ -627,7 +627,7 @@ Pending. At handoff, attach unit test results, secret-redacted event smoke resul
 
 ## U004-02
 
-Title: `[U004-02] เปิด POST /api/assess ตาม contract ที่ MOB รับรอง`
+Title: `[U004-02] Expose POST /api/assess per the MOB-approved contract`
 
 Assignees: @whale-devx
 
@@ -693,7 +693,7 @@ Pending. At handoff, attach aPI test results, the actual generated OpenAPI, and 
 
 ## U004-03
 
-Title: `[U004-03] พิสูจน์เส้นทางประเมินสดบนเครื่องเดโม`
+Title: `[U004-03] Prove the live assessment path on the demo machine`
 
 Assignees: @whale-devx
 
@@ -745,7 +745,7 @@ Pending. At handoff, attach logs of every command step, e2e results, and a scree
 
 ## DEMO-01
 
-Title: `[DEMO-01] ส่งออก Pitch Deck และซ้อมนำเสนอเต็มรอบ`
+Title: `[DEMO-01] Export the pitch deck and rehearse a full run`
 
 Assignees: @iThanathat, @bytesbanana, @thanakit-pi, @whale-devx
 
@@ -794,7 +794,7 @@ Pending. At handoff, attach the exported deck file and the rehearsal timing log.
 
 ## DEMO-02
 
-Title: `[DEMO-02] บันทึกและตรวจวิดีโอสำรองจากการรันจริง`
+Title: `[DEMO-02] Record and check the backup video from a real run`
 
 Assignees: @iThanathat, @bytesbanana, @thanakit-pi, @whale-devx
 
@@ -840,7 +840,7 @@ Pending. At handoff, attach the video file or link, with a record of its length 
 
 ## DEMO-03
 
-Title: `[DEMO-03] ส่งออก Kiro Activity Log ของวันแข่งขัน`
+Title: `[DEMO-03] Export the event-day Kiro Activity Log`
 
 Assignees: @iThanathat, @bytesbanana, @thanakit-pi, @whale-devx
 
@@ -884,7 +884,7 @@ Pending. At handoff, attach the exported JSON file and the check result record. 
 
 ## DEMO-04
 
-Title: `[DEMO-04] ตรวจสิทธิ์กรรมการและส่งผลงานทั้งสี่รายการ`
+Title: `[DEMO-04] Check judge access and submit all four deliverables`
 
 Assignees: @iThanathat, @bytesbanana, @thanakit-pi, @whale-devx
 

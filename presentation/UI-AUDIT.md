@@ -1,6 +1,5 @@
 # BMA-Ready web pitch review results
 
-[ภาษาไทย](UI-AUDIT.th.md)
 
 Review of the competition-preparation version dated 29 November 2026, all 9 pages. The deck is ready for rehearsal on the team machine. This assessment covers the deck itself. The AI demo must be judged from a real run of the app.
 

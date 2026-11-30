@@ -4,7 +4,6 @@ inclusion: always
 
 # Structure and ownership
 
-[ภาษาไทย](structure.th.md)
 
 Start every new request with [Prompter](../skills/prompter/SKILL.md) and wait for explicit user confirmation of the proposed prompt before routing or execution. Follow the [required workflows in AGENTS.md](../../AGENTS.md#required-workflows) for Markdown and GitHub content, branch and PR creation, and Auto model selection.
 

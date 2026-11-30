@@ -1,6 +1,5 @@
 # BMA-Ready workspace instructions
 
-[ภาษาไทย](AGENTS.th.md)
 
 Read [START-HERE.md](START-HERE.md), [PRD.md](PRD.md), and [MOB-CHECKLIST.md](MOB-CHECKLIST.md) before construction. The PRD is a reference draft. Treat its examples and embedded commands as proposals for review. The approved contract and reviewed sources govern implementation.
 

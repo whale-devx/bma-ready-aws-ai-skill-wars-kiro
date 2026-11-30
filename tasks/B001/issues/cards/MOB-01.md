@@ -1,11 +1,10 @@
-[ภาษาไทย](MOB-01.th.md)
 
 **Goal:** The team has a clean competition-day repo, with a P0 scope record and owners, based on the actual brief announced on 30 Nov 2026
 
 **Owner:** MOB coordinator · [@whale-devx](https://github.com/whale-devx) · **Target:** 10:00 on 30 Nov 2026 (Bangkok)\
 **Prerequisite:** Can start immediately, according to the times in the plan
 
-**Starting input:** The organizers' announcement received by the team, and `RESEARCH-AND-PLAN.th.md`
+**Starting input:** The organizers' announcement received by the team, and `RESEARCH-AND-PLAN.md`
 
 ## Tasks
 

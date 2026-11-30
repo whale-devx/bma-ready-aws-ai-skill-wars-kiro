@@ -1,6 +1,5 @@
 # BMA-Ready | Architecture and evidence for B001
 
-[ภาษาไทย](B001-architecture.th.md)
 
 ## What the team can decide before competition day
 

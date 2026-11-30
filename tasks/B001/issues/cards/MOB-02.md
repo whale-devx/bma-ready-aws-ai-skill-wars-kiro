@@ -1,4 +1,3 @@
-[ภาษาไทย](MOB-02.th.md)
 
 **Goal:** The team freezes the contract and shared data that all four Units can use together, after a verifiable certification
 

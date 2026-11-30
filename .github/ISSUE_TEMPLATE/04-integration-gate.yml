@@ -5,13 +5,13 @@ body:
   -
     type: "markdown"
     attributes:
-      value: "สำหรับ B001 ใช้การ์ด U004-03 เดิม; ไม่เปิด integration issue ซ้ำ. Unit tests ที่ใช้ fixture ไม่ใช่หลักฐาน live inference."
+      value: "For B001, use the existing U004-03 card. Do not open a second integration issue. Unit tests that use fixtures are not evidence of live inference."
   -
     type: "input"
     id: "work-reference"
     attributes:
       label: "Work reference"
-      description: "ระบุ Bolt + รหัสการ์ดเดิม + ลิงก์ spec/card; ใช้รหัสใหม่หลัง MOB ตกลงเท่านั้น"
+      description: "Give the Bolt, the original card ID and a link to the spec or card. Use a new ID only after MOB agrees."
       placeholder: "B001 / U002-01 / tasks/B001/issues/cards/U002-01.md"
     validations:
       required: true
@@ -20,7 +20,7 @@ body:
     id: "owner-deadline"
     attributes:
       label: "Owner / deadline (ICT)"
-      description: "ระบุ @username ผู้รับผิดชอบหลักหนึ่งคน และเวลาส่งมอบ; ตั้ง Assignee จริงใน sidebar ด้วย"
+      description: "Give one primary owner as @username and the delivery time. Also set the real Assignee in the sidebar."
       placeholder: "@username · YYYY-MM-DD HH:mm +07:00"
     validations:
       required: true
@@ -29,7 +29,7 @@ body:
     id: "dependencies"
     attributes:
       label: "Dependencies / readiness"
-      description: "อ้าง issue จริง (#number) หรือรหัสการ์ดและสถานะ; ถ้าไม่มีให้ระบุ none"
+      description: "Reference a real issue (#number) or the card ID and its status. Write none if there is no dependency."
     validations:
       required: true
   -
@@ -37,7 +37,7 @@ body:
     id: "baseline"
     attributes:
       label: "Approved baseline / unit revisions"
-      description: "ระบุ contract ID + SHA-256 และ U001-U004 revision/PR พร้อมผล independent tests; ระบุข้อจำกัดทุก Unit"
+      description: "Give the contract ID and SHA-256, the U001-U004 revisions or PRs with their independent test results, and each unit's limitations"
       value: "- Contract ID / SHA-256:\n- U001:\n- U002:\n- U003:\n- U004:"
     validations:
       required: true
@@ -46,7 +46,7 @@ body:
     id: "scenario"
     attributes:
       label: "Live scenarios / expected results"
-      description: "ระบุ input, expected output, source/coverage และ failure case ตาม contract; อ้าง fixture paths จาก backlog"
+      description: "Give the input, expected output, source and coverage, and failure cases per the contract. Reference the fixture paths from the backlog."
       value: "- Missing area / clarification:\n- 200 m² vs 200.01 m² (route boundary):\n- Edited input / changed result:\n- Timeout / unavailable rules / safe retry:"
     validations:
       required: true
@@ -55,7 +55,7 @@ body:
     id: "verification"
     attributes:
       label: "Integration acceptance checklist"
-      description: "ติ๊กหลังตรวจจริงเท่านั้น; ใช้คำสั่งจริงจาก README/spec และบันทึก mode/trace"
+      description: "Tick only after a real check. Use the actual commands from the README or spec and record the mode and trace."
       value: "- [ ] Clean start, frozen install, lint, typecheck, unit tests, build, E2E\n- [ ] Actual Kiro invocation and redacted stage trace linked; no replay claimed as live\n- [ ] Changed input and missing information yield contract-correct results\n- [ ] Source IDs/coverage and failure/retry verified\n- [ ] MOB informed of gate result and remaining risks"
     validations:
       required: true
@@ -64,7 +64,7 @@ body:
     id: "evidence"
     attributes:
       label: "Evidence at handoff"
-      description: "เติมตอนตรวจรับ: revision/PR, command, timestamp, exit code, result, redacted evidence link และข้อจำกัด; ห้ามติ๊กก่อนสังเกตผล"
+      description: "Fill in at acceptance: revision or PR, command, timestamp, exit code, result, redacted evidence link and limitations. Do not tick before observing the result."
       value: "Pending — add evidence before acceptance."
     validations:
       required: false

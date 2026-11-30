@@ -1,6 +1,5 @@
 # First start on competition day
 
-[ภาษาไทย](FIRST-START.th.md)
 
 **Paste the entire block into the team's authorized Kiro session.** Run it from the new event checkout, or from the preparation checkout if the new one has not yet been created. Have the intended GitHub owner/name and the organizer's on-site changes available. An empty event brief is different from a confirmed “no changes”. The expected result is a GitHub receipt for each of the 16 cards.
 

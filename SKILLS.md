@@ -1,6 +1,5 @@
 # Choose a skill based on the task in BMA-Ready
 
-[ภาษาไทย](SKILLS.th.md)
 
 Once the user confirms the prompt from [Prompter](.kiro/skills/prompter/SKILL.md), call [/skill-routing](.kiro/skills/skill-routing/SKILL.md) with the confirmed prompt, or start from a Unit in the table below. All four Units use this router when starting work and when changing what they will deliver. See [the list of all sources, including Open Design](.agents/skills/skill-routing/references/catalog.md) and [the tool registry from the Install Open Design chat](.agents/skills/skill-routing/references/tools.md)
 

@@ -1,6 +1,5 @@
 # B001 competition preparation and draft GitHub Issues
 
-[ภาษาไทย](README.th.md)
 
 Draft for the BMA-Ready team • 29–30 November 2026 • Bangkok time
 
@@ -18,22 +17,22 @@ There are 16 draft issues in B001. The 10 development items are divided by code 
 
 | GitHub title (copy verbatim) | Issue description in English | Owner | Target time | Issue link |
 |---|---|---|---|---|
-| `[MOB-01] ตั้ง repo วันแข่งและบันทึกขอบเขตจากโจทย์จริง` | [Create the event repository and record the announced scope](issues/cards/MOB-01.md) | MOB coordinator · [@whale-devx](https://github.com/whale-devx) | 10:00 | — |
-| `[MOB-02] รับรอง contract และตรึงข้อมูลร่วมของสี่ Unit` | [Approve the contract and freeze shared inputs](issues/cards/MOB-02.md) | Contract / MOB maintainer · [@whale-devx](https://github.com/whale-devx) | 10:25 | — |
-| `[U001-01] รับคำบรรยายร้านและถามข้อเท็จจริงที่ยังขาด` | [Collect the shop description and ask for missing facts](issues/cards/U001-01.md) | [Thanathat Surakhup](https://github.com/iThanathat) | 11:40 | — |
-| `[U001-02] แสดงรายการเตรียมเอกสารพร้อมที่มาและช่องทางยื่น` | [Show documents, sources and filing channels](issues/cards/U001-02.md) | [Thanathat Surakhup](https://github.com/iThanathat) | 11:40 | — |
-| `[U001-03] เก็บคำตอบล่าสุดและลองใหม่ได้หลังหมดเวลา` | [Keep the latest response and support retry after a timeout](issues/cards/U001-03.md) | [Thanathat Surakhup](https://github.com/iThanathat) | 11:40 | — |
-| `[U002-01] สกัดข้อเท็จจริงและเลือกคำถามติดตามจากภาษาไทย` | [Extract facts and select follow-up questions from Thai input](issues/cards/U002-01.md) | [Saharat Paynok](https://github.com/bytesbanana) | 11:40 | — |
-| `[U002-02] สร้างคำอธิบายจากกฎและตรวจผลตอบกลับของโมเดล` | [Explain the rules and validate model responses](issues/cards/U002-02.md) | [Saharat Paynok](https://github.com/bytesbanana) | 11:40 | — |
-| `[U003-01] จัดทำทะเบียนกฎและหลักฐานของสองเส้นทาง` | [Record rules and evidence for both routes](issues/cards/U003-01.md) | [thanakit-pi](https://github.com/thanakit-pi) | 11:40 | — |
-| `[U003-02] เลือกเส้นทางที่ 200 ตร.ม. และตรวจความครบของหลักฐาน` | [Route at the 200 m² boundary and check the evidence](issues/cards/U003-02.md) | [thanakit-pi](https://github.com/thanakit-pi) | 11:40 | — |
-| `[U004-01] เรียก Kiro จาก backend และยุติคำขอที่หมดเวลา` | [Call Kiro from the backend and terminate timed-out requests](issues/cards/U004-01.md) | [whale-devx](https://github.com/whale-devx) | 11:40 | — |
-| `[U004-02] เปิด POST /api/assess ตาม contract ที่ MOB รับรอง` | [Expose POST /api/assess under the MOB-approved contract](issues/cards/U004-02.md) | [whale-devx](https://github.com/whale-devx) | 11:40 | — |
-| `[U004-03] พิสูจน์เส้นทางประเมินสดบนเครื่องเดโม` | [Verify the live assessment on the demo machine](issues/cards/U004-03.md) | [whale-devx](https://github.com/whale-devx) | 12:25 | — |
-| `[DEMO-01] ส่งออก Pitch Deck และซ้อมนำเสนอเต็มรอบ` | [Export the pitch deck and rehearse the full presentation](issues/cards/DEMO-01.md) | Whole team (All) · Presenter | 13:30 | — |
-| `[DEMO-02] บันทึกและตรวจวิดีโอสำรองจากการรันจริง` | [Record and check the backup video from a real run](issues/cards/DEMO-02.md) | Whole team (All) · Demo maintainer | 13:40 | — |
-| `[DEMO-03] ส่งออก Kiro Activity Log ของวันแข่งขัน` | [Export the competition-day Kiro Activity Log](issues/cards/DEMO-03.md) | Whole team (All) · Evidence maintainer | 13:40 | — |
-| `[DEMO-04] ตรวจสิทธิ์กรรมการและส่งผลงานทั้งสี่รายการ` | [Verify judges’ access and submit all four deliverables](issues/cards/DEMO-04.md) | Whole team (All) · Submitter | 13:50 | — |
+| `[MOB-01] Set up the event-day repo and record scope from the actual brief` | [Create the event repository and record the announced scope](issues/cards/MOB-01.md) | MOB coordinator · [@whale-devx](https://github.com/whale-devx) | 10:00 | — |
+| `[MOB-02] Approve the contract and freeze shared data for the four units` | [Approve the contract and freeze shared inputs](issues/cards/MOB-02.md) | Contract / MOB maintainer · [@whale-devx](https://github.com/whale-devx) | 10:25 | — |
+| `[U001-01] Accept the shop description and ask for missing facts` | [Collect the shop description and ask for missing facts](issues/cards/U001-01.md) | [Thanathat Surakhup](https://github.com/iThanathat) | 11:40 | — |
+| `[U001-02] Show the preparation checklist with sources and submission channels` | [Show documents, sources and filing channels](issues/cards/U001-02.md) | [Thanathat Surakhup](https://github.com/iThanathat) | 11:40 | — |
+| `[U001-03] Keep the latest answers and allow retry after a timeout` | [Keep the latest response and support retry after a timeout](issues/cards/U001-03.md) | [Thanathat Surakhup](https://github.com/iThanathat) | 11:40 | — |
+| `[U002-01] Extract facts and choose follow-up questions from Thai input` | [Extract facts and select follow-up questions from Thai input](issues/cards/U002-01.md) | [Saharat Paynok](https://github.com/bytesbanana) | 11:40 | — |
+| `[U002-02] Generate explanations from rules and validate the model response` | [Explain the rules and validate model responses](issues/cards/U002-02.md) | [Saharat Paynok](https://github.com/bytesbanana) | 11:40 | — |
+| `[U003-01] Build the rule and evidence registry for the two routes` | [Record rules and evidence for both routes](issues/cards/U003-01.md) | [thanakit-pi](https://github.com/thanakit-pi) | 11:40 | — |
+| `[U003-02] Select the 200 sq m route and check evidence completeness` | [Route at the 200 m² boundary and check the evidence](issues/cards/U003-02.md) | [thanakit-pi](https://github.com/thanakit-pi) | 11:40 | — |
+| `[U004-01] Call Kiro from the backend and end requests that time out` | [Call Kiro from the backend and terminate timed-out requests](issues/cards/U004-01.md) | [whale-devx](https://github.com/whale-devx) | 11:40 | — |
+| `[U004-02] Expose POST /api/assess per the MOB-approved contract` | [Expose POST /api/assess under the MOB-approved contract](issues/cards/U004-02.md) | [whale-devx](https://github.com/whale-devx) | 11:40 | — |
+| `[U004-03] Prove the live assessment path on the demo machine` | [Verify the live assessment on the demo machine](issues/cards/U004-03.md) | [whale-devx](https://github.com/whale-devx) | 12:25 | — |
+| `[DEMO-01] Export the pitch deck and rehearse a full run` | [Export the pitch deck and rehearse the full presentation](issues/cards/DEMO-01.md) | Whole team (All) · Presenter | 13:30 | — |
+| `[DEMO-02] Record and check the backup video from a real run` | [Record and check the backup video from a real run](issues/cards/DEMO-02.md) | Whole team (All) · Demo maintainer | 13:40 | — |
+| `[DEMO-03] Export the event-day Kiro Activity Log` | [Export the competition-day Kiro Activity Log](issues/cards/DEMO-03.md) | Whole team (All) · Evidence maintainer | 13:40 | — |
+| `[DEMO-04] Check judge access and submit all four deliverables` | [Verify judges’ access and submit all four deliverables](issues/cards/DEMO-04.md) | Whole team (All) · Submitter | 13:50 | — |
 
 **How to use on competition day** After the brief is released, the MOB adjusts the scope and owners to match the actual brief. In the repo created on competition day, search for the task codes in both open and closed issues. For tasks that are still missing, the responsible person copies the Title from the table and the content from the Description file. After opening, fill in the actual link in the table. Every commit in the competition submission repo must be made after 09:45 Thailand time.
 

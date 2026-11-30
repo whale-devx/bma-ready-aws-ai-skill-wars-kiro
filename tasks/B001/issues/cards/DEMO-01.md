@@ -1,4 +1,3 @@
-[ภาษาไทย](DEMO-01.th.md)
 
 **Goal** The presenter has a final, submission-ready Pitch Deck and has rehearsed a full run on time
 

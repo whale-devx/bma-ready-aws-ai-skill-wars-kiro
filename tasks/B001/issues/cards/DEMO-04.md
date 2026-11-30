@@ -1,4 +1,3 @@
-[ภาษาไทย](DEMO-04.th.md)
 
 **Goal:** The team has submitted all four deliverables, accessible to the judges, and holds a confirmation receipt
 

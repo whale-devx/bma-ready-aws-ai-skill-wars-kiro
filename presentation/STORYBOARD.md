@@ -1,6 +1,5 @@
 # BMA-Ready
 
-[ภาษาไทย](STORYBOARD.th.md)
 
 **7-minute (420-second) pitch storyboard for the competition**
 

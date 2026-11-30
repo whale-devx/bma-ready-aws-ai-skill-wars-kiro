@@ -82,13 +82,13 @@ function findSoffice() {
 // Reads "- **พูด** ..." lines from the storyboard; returns an array of notes indexed by slide.
 function loadSpeakerNotes() {
   const candidates = [
-    path.join(__dirname, 'STORYBOARD.th.md'),
-    path.join(__dirname, '..', 'STORYBOARD.th.md'),
+    path.join(__dirname, 'STORYBOARD.md'),
+    path.join(__dirname, '..', 'STORYBOARD.md'),
   ];
   const file = candidates.find((p) => fs.existsSync(p));
   const notes = new Array(SLIDE_COUNT).fill('');
   if (!file) {
-    console.warn('STORYBOARD.th.md not found; speaker notes skipped');
+    console.warn('STORYBOARD.md not found; speaker notes skipped');
     return notes;
   }
 

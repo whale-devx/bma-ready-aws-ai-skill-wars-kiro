@@ -14,7 +14,7 @@ Local verification on 2026-11-26 passed a frozen Bun install, Biome, strict type
 
 The four Kiro specs describe proposed ownership and acceptance criteria. The [MBUFlow plan](.mbu-flow/plan.yaml) is a draft and becomes eligible for validation once MOB confirms the actual GitHub target, contract, test doubles, and unit readiness. The [policy](.mbu-flow/policy.yaml) has ticket automation disabled and an empty repository allowlist.
 
-After the user confirms the [Prompter](.kiro/skills/prompter/SKILL.md) prompt, each unit starts with [skill-routing](.kiro/skills/skill-routing/SKILL.md). For direct routing, give Kiro the deliverable and expected evidence. Browse alternatives in the [Thai skill guide](SKILLS.th.md). It includes a searchable list of the 95 underlying workspace skills.
+After the user confirms the [Prompter](.kiro/skills/prompter/SKILL.md) prompt, each unit starts with [skill-routing](.kiro/skills/skill-routing/SKILL.md). For direct routing, give Kiro the deliverable and expected evidence. Browse alternatives in the [skill guide](SKILLS.md). It includes a searchable list of the 95 underlying workspace skills.
 
 | Unit | Spec | Delivery skill |
 | --- | --- | --- |

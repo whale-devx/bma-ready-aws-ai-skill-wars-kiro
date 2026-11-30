@@ -1,4 +1,3 @@
-[ภาษาไทย](DEMO-02.th.md)
 
 **Goal:** The team has a backup video from a real run that has been checked for playback
 

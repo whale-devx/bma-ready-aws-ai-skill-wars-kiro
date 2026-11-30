@@ -1,6 +1,5 @@
 # AI Skill Wars for Developer · competitor notice
 
-[ภาษาไทย](ORGANIZER-NOTICE.th.md)
 
 Source: organizer message supplied by the team. It mentions an attached competition booklet. This transcription covers the message; the expanded requirements will be announced at the venue.
 

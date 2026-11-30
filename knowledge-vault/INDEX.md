@@ -11,7 +11,7 @@ This folder is optional. It holds local Markdown notes, which you can open as an
 
 Project requirements are in [PRD.md](../PRD.md).
 
-- [Food-premises routing in Bangkok, reviewed against official sources on 2026-11-29](food-premises-routing.th.md) · Area thresholds, partial document coverage and unresolved form-version questions; see the pending-review warning in the note.
+- [Food-premises routing in Bangkok, reviewed against official sources on 2026-11-29](food-premises-routing.md) · Area thresholds, partial document coverage and unresolved form-version questions; see the pending-review warning in the note.
 
 ## Research awaiting review
 

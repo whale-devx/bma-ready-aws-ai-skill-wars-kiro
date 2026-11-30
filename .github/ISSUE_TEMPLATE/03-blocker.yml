@@ -5,13 +5,13 @@ body:
   -
     type: "markdown"
     attributes:
-      value: "ถ้าแก้ใน issue เดิมได้ ให้ comment แทนการสร้างใหม่. หยุด affected work เมื่อ contract drift, shared path conflict หรือ evidence ไม่พอ; แจ้ง MOB โดยไม่เปลี่ยน policy/contract เอง."
+      value: "If the existing issue can handle it, comment there instead of creating a new one. Stop the affected work on contract drift, a shared path conflict or insufficient evidence. Tell MOB without changing policy or the contract yourself."
   -
     type: "input"
     id: "affected-work"
     attributes:
       label: "Affected work"
-      description: "ระบุ Bolt / Unit / issue link หรือรหัสการ์ดเดิม"
+      description: "Give the Bolt, unit, issue link or original card ID"
       placeholder: "B001 / U003-02 / #number"
     validations:
       required: true
@@ -20,7 +20,7 @@ body:
     id: "owner-deadline"
     attributes:
       label: "Owner / deadline (ICT)"
-      description: "ระบุ @username ผู้รับผิดชอบหลักหนึ่งคน และเวลาส่งมอบ; ตั้ง Assignee จริงใน sidebar ด้วย"
+      description: "Give one primary owner as @username and the delivery time. Also set the real Assignee in the sidebar."
       placeholder: "@username · YYYY-MM-DD HH:mm +07:00"
     validations:
       required: true
@@ -29,7 +29,7 @@ body:
     id: "impact"
     attributes:
       label: "Impact"
-      description: "ระบุผลกระทบต่อ core และการส่งงาน"
+      description: "Describe the impact on the core and on submission"
       options:
         - "P0 · Blocks gate / core demo"
         - "P1 · Degrades delivery"
@@ -41,7 +41,7 @@ body:
     id: "reproduction"
     attributes:
       label: "Reproduction / observed vs expected"
-      description: "แนบ commit, fixture/real mode, steps, expected, actual, redacted logs; ห้ามแนบ secrets หรือข้อมูลส่วนบุคคล"
+      description: "Attach the commit, fixture or real mode, steps, expected and actual results, and redacted logs. Do not attach secrets or personal data."
       value: "- Revision / mode:\n- Steps:\n- Expected:\n- Observed:\n- Evidence:"
     validations:
       required: true
@@ -50,7 +50,7 @@ body:
     id: "decision"
     attributes:
       label: "Containment / decision needed"
-      description: "ระบุ affected paths, งานที่หยุด, workaround ที่ปลอดภัย และผู้ต้องตัดสินใจ (MOB หากเป็น shared contract)"
+      description: "Give the affected paths, the stopped work, a safe workaround and who must decide (MOB for a shared contract)"
     validations:
       required: true
   -
@@ -58,7 +58,7 @@ body:
     id: "acceptance"
     attributes:
       label: "Acceptance criteria"
-      description: "ระบุเงื่อนไขตรวจรับและ FR/T ที่เกี่ยวข้อง; ยังไม่ต้องติ๊กตอนเปิด issue"
+      description: "State the acceptance conditions and related FR/T items. Do not tick any box when opening the issue."
       value: "- [ ] "
     validations:
       required: true
@@ -67,7 +67,7 @@ body:
     id: "evidence"
     attributes:
       label: "Evidence at handoff"
-      description: "เติมตอนตรวจรับ: revision/PR, command, timestamp, exit code, result, redacted evidence link และข้อจำกัด; ห้ามติ๊กก่อนสังเกตผล"
+      description: "Fill in at acceptance: revision or PR, command, timestamp, exit code, result, redacted evidence link and limitations. Do not tick before observing the result."
       value: "Pending — add evidence before acceptance."
     validations:
       required: false

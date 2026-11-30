@@ -1,6 +1,5 @@
 # Research package for review — 29 November 2026
 
-[ภาษาไทย](README.th.md)
 
 **Status: reference documents in the preparation repo / awaiting U003 and a human approving reviewer**
 

@@ -5,13 +5,13 @@ body:
   -
     type: "markdown"
     attributes:
-      value: "ใช้รหัสการ์ดที่มีอยู่ใน B001 backlog; หนึ่ง issue ต่อหนึ่งผลลัพธ์ ไม่จำเป็นต้องสร้าง issue ระดับ Unit เพิ่ม. หยุดเมื่อ MOB-02 ยังไม่ปล่อย gate หรือ contract/ownership เปลี่ยน."
+      value: "Use a card ID that exists in the B001 backlog. One issue per outcome. No extra unit-level issue is needed. Stop if MOB-02 has not released the gate or the contract or ownership changes."
   -
     type: "input"
     id: "work-reference"
     attributes:
       label: "Work reference"
-      description: "ระบุ Bolt + รหัสการ์ดเดิม + ลิงก์ spec/card; ใช้รหัสใหม่หลัง MOB ตกลงเท่านั้น"
+      description: "Give the Bolt, the original card ID and a link to the spec or card. Use a new ID only after MOB agrees."
       placeholder: "B001 / U002-01 / tasks/B001/issues/cards/U002-01.md"
     validations:
       required: true
@@ -20,7 +20,7 @@ body:
     id: "unit"
     attributes:
       label: "Unit"
-      description: "เลือกเจ้าของขอบเขตจากแผนที่ MOB รับรอง"
+      description: "Choose the scope owner from the map MOB approved"
       options:
         - "U001 · Frontend / UX"
         - "U002 · AI engine"
@@ -33,7 +33,7 @@ body:
     id: "owner-deadline"
     attributes:
       label: "Owner / deadline (ICT)"
-      description: "ระบุ @username ผู้รับผิดชอบหลักหนึ่งคน และเวลาส่งมอบ; ตั้ง Assignee จริงใน sidebar ด้วย"
+      description: "Give one primary owner as @username and the delivery time. Also set the real Assignee in the sidebar."
       placeholder: "@username · YYYY-MM-DD HH:mm +07:00"
     validations:
       required: true
@@ -42,7 +42,7 @@ body:
     id: "priority"
     attributes:
       label: "Priority"
-      description: "ใช้ P0 สำหรับเส้นทางหลัก P1 เมื่อ core ผ่านแล้ว"
+      description: "Use P0 for the main path and P1 once the core passes"
       options:
         - "P0 · Core / blocker"
         - "P1 · After core"
@@ -54,7 +54,7 @@ body:
     id: "dependencies"
     attributes:
       label: "Dependencies / readiness"
-      description: "อ้าง issue จริง (#number) หรือรหัสการ์ดและสถานะ; ถ้าไม่มีให้ระบุ none"
+      description: "Reference a real issue (#number) or the card ID and its status. Write none if there is no dependency."
     validations:
       required: true
   -
@@ -62,7 +62,7 @@ body:
     id: "outcome"
     attributes:
       label: "Observable outcome"
-      description: "ผลลัพธ์หนึ่งอย่างที่คนตรวจรับสังเกตได้"
+      description: "One outcome that the reviewer can observe"
     validations:
       required: true
   -
@@ -70,7 +70,7 @@ body:
     id: "boundaries"
     attributes:
       label: "Contract / owned paths / test double"
-      description: "ระบุ approved contract ID + SHA-256, spec FR/T, path ที่แก้ได้ และ fixture ที่ตรึงไว้; ห้ามแก้ shared/protected paths"
+      description: "Give the approved contract ID and SHA-256, the spec FR/T items, the editable paths and the frozen fixtures. Do not edit shared or protected paths."
       value: "- Contract ID / SHA-256:\n- Spec / FR / T:\n- Owned paths:\n- Test double / fixture:"
     validations:
       required: true
@@ -79,7 +79,7 @@ body:
     id: "acceptance"
     attributes:
       label: "Acceptance criteria"
-      description: "ระบุเงื่อนไขตรวจรับและ FR/T ที่เกี่ยวข้อง; ยังไม่ต้องติ๊กตอนเปิด issue"
+      description: "State the acceptance conditions and related FR/T items. Do not tick any box when opening the issue."
       value: "- [ ] "
     validations:
       required: true
@@ -88,7 +88,7 @@ body:
     id: "verification"
     attributes:
       label: "Independent verification / handoff"
-      description: "ระบุคำสั่งตรวจแยก Unit; AI ใช้ test double และแยกจาก live Kiro, Knowledge ระบุ official source/date/coverage/conflict ตามงาน; ส่ง revision และข้อจำกัดให้ U004"
+      description: "Give the unit-level verification command. AI work uses a test double, separate from live Kiro. Knowledge work states the official source, date, coverage and conflicts as relevant. Hand the revision and limitations to U004."
       value: "- Unit test command:\n- AI / knowledge check (if applicable):\n- Handoff to U004:"
     validations:
       required: true
@@ -97,7 +97,7 @@ body:
     id: "evidence"
     attributes:
       label: "Evidence at handoff"
-      description: "เติมตอนตรวจรับ: revision/PR, command, timestamp, exit code, result, redacted evidence link และข้อจำกัด; ห้ามติ๊กก่อนสังเกตผล"
+      description: "Fill in at acceptance: revision or PR, command, timestamp, exit code, result, redacted evidence link and limitations. Do not tick before observing the result."
       value: "Pending — add evidence before acceptance."
     validations:
       required: false

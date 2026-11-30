@@ -1,6 +1,5 @@
 # Routing rules for opening a new restaurant or coffee shop in Bangkok
 
-[ภาษาไทย](food-premises-routing.th.md)
 
 > **Pending further form-version review:** [Draft research set dated 29 Nov 2026](../tasks/B001/review-staging/knowledge-2026-11-29/README.md) identifies issues that must be checked against the 2026 ordinance and the current district office/BMA OSS channels. The form numbers below are retained as notes from the manual read in the earlier round. They do not confirm that these are the current forms. Do not use them as a basis for the terms "ready to submit" or "download the current form" until U003/the reviewer confirms. This new research set is not yet an approved rule.
 

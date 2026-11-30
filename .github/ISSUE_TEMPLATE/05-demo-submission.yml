@@ -5,13 +5,13 @@ body:
   -
     type: "markdown"
     attributes:
-      value: "เลือก DEMO-01 ถึง DEMO-04 ตาม backlog; อย่าเปิดซ้ำหรือใช้ checklist ทั้งหมดแทนการ์ดเดิม. บันทึกสิ่งที่ยังไม่ผ่านอย่างตรงไปตรงมา."
+      value: "Pick DEMO-01 to DEMO-04 from the backlog. Do not open duplicates or use the whole checklist in place of the original card. Record anything that has not passed plainly."
   -
     type: "input"
     id: "demo-reference"
     attributes:
       label: "Demo work reference"
-      description: "ระบุ B001 / DEMO-xx และลิงก์การ์ด"
+      description: "Give B001 / DEMO-xx and a link to the card"
       placeholder: "B001 / DEMO-04 / tasks/B001/issues/cards/DEMO-04.md"
     validations:
       required: true
@@ -20,8 +20,8 @@ body:
     id: "owner-deadline"
     attributes:
       label: "Owner / deadline (ICT)"
-      description: "ระบุทั้งทีม (All) หน้าที่หลักในการ์ดนี้ และเวลาเป้าหมาย งาน DEMO ทั้งสี่การ์ดเป็นความรับผิดชอบร่วมของสมาชิกทั้งสี่คน"
-      placeholder: "ทั้งทีม (All) · ผู้ส่งผลงาน · 30 พ.ย. 13:50 ICT"
+      description: "Give the whole team (All), the lead function on this card and the target time. All four DEMO cards are shared by all four members."
+      placeholder: "Whole team (All) · submitter · 30 Nov 13:50 ICT"
     validations:
       required: true
   -
@@ -29,7 +29,7 @@ body:
     id: "dependencies"
     attributes:
       label: "Dependencies / readiness"
-      description: "อ้าง issue จริง (#number) หรือรหัสการ์ดและสถานะ; ถ้าไม่มีให้ระบุ none"
+      description: "Reference a real issue (#number) or the card ID and its status. Write none if there is no dependency."
     validations:
       required: true
   -
@@ -37,7 +37,7 @@ body:
     id: "outcome"
     attributes:
       label: "Observable outcome"
-      description: "ผลลัพธ์หนึ่งอย่างที่คนตรวจรับสังเกตได้"
+      description: "One outcome that the reviewer can observe"
     validations:
       required: true
   -
@@ -45,7 +45,7 @@ body:
     id: "deliverable"
     attributes:
       label: "Deliverable type"
-      description: "เลือกงานหลักของการ์ด"
+      description: "Choose the main task of the card"
       options:
         - "DEMO-01 · Pitch deck / rehearsal"
         - "DEMO-02 · Backup video"
@@ -58,7 +58,7 @@ body:
     id: "checks"
     attributes:
       label: "Acceptance / evidence required"
-      description: "ใช้เกณฑ์ใน card และประกาศงานล่าสุด; ระบุวิธีตรวจ artifact, file/link, commit, timestamp และผู้รับผิดชอบ"
+      description: "Use the criteria in the card and the latest announcement. Give how the artifact, file or link, commit and timestamp are checked, and who is responsible."
       value: "- [ ] Deliverable-specific checks in linked card passed\n- [ ] Live vs prepared evidence clearly identified\n- [ ] Exported artifact limits / judge access / receipt checked where applicable"
     validations:
       required: true
@@ -67,7 +67,7 @@ body:
     id: "evidence"
     attributes:
       label: "Evidence at handoff"
-      description: "เติมตอนตรวจรับ: revision/PR, command, timestamp, exit code, result, redacted evidence link และข้อจำกัด; ห้ามติ๊กก่อนสังเกตผล"
+      description: "Fill in at acceptance: revision or PR, command, timestamp, exit code, result, redacted evidence link and limitations. Do not tick before observing the result."
       value: "Pending — add evidence before acceptance."
     validations:
       required: false

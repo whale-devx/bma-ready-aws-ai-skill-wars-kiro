@@ -1,6 +1,5 @@
 # B001 — External preflight review and research delta
 
-[ภาษาไทย](EXTERNAL-PREFLIGHT-REVIEW-2026-11-29.th.md)
 
 Review date: 29 November 2026 (Bangkok)\
 Base reviewed through the GitHub connector: [22bb68b90043599af8991db77f5965c09d55ce62](https://github.com/whale-devx/bma-ready-aws-ai-skill-wars-kiro/commit/22bb68b90043599af8991db77f5965c09d55ce62)

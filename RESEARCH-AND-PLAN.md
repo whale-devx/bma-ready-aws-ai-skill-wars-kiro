@@ -1,6 +1,5 @@
 # BMA-Ready research and action plan notes
 
-[ภาษาไทย](RESEARCH-AND-PLAN.th.md)
 
 Pre-competition draft • 29 November 2026 • Prepared in Kiro using an account the team authorized for event preparation
 

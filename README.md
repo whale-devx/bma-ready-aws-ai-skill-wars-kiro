@@ -1,6 +1,5 @@
 # BMA-Ready
 
-[ภาษาไทย](README.th.md)
 
 For the 30 November kickoff, open the [first-start Kiro prompt](tasks/B001/event-day/FIRST-START.md), [prefilled issue packet](tasks/B001/event-day/ISSUE-PACKET.md) and [event readiness checks](tasks/B001/event-day/READINESS.md).
 

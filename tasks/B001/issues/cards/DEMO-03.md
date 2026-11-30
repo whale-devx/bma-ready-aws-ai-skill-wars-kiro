@@ -1,4 +1,3 @@
-[ภาษาไทย](DEMO-03.th.md)
 
 **Goal:** The team has a Kiro Activity Log from competition day that was actually exported and checked to contain no secrets
 

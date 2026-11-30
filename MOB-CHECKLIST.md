@@ -15,7 +15,7 @@ At 2026-11-30 07:09 Bangkok time (UTC+07:00), `whaly-devx` approved `public-v2-r
 | Search for v1 | Compared the expected SHA-256 against 56,643 Markdown/text files and entries in 8 project-related ZIPs under the local workspace, Downloads, Desktop and Documents. Checked the nearby workshop Git history, connected GitHub and Drive searches, mail and relevant project chats. The PRD and plan repeat the expected digest. None of the inspected sources yielded matching bytes or explicit MOB approval. Unavailable or unindexed sources remain possible. |
 | Replacement | [public-v2-rc1](contracts/candidates/public-v2-rc1.md), prepared in the authorized Kiro environment. Proposed SHA-256 `20b60101fdc87120af0fe8dab0bdb8936b5075b0de65b7b049d432265ef40308`. |
 | MOB decision | 2026-11-29 pre-event disposition: retain the candidate for review. The requester delegated the choice (“follow your rec”); the recommended option was to retain the draft. MOB deferred adoption at that review. |
-| Rules | [Official-source review of EH0207 and EH0206](knowledge-vault/food-premises-routing.th.md). Coverage includes the area boundary and selected document conditions. The new-license form number remains open. |
+| Rules | [Official-source review of EH0207 and EH0206](knowledge-vault/food-premises-routing.md). Coverage includes the area boundary and selected document conditions. The new-license form number remains open. |
 | Input-only HTTP bodies | [Missing area](tasks/B001/inputs/area-unknown.json), [200 m²](tasks/B001/inputs/area-200.json), [200.01 m²](tasks/B001/inputs/area-200-01.json). Input envelopes were checked against the candidate types. Live endpoint behavior remains to be measured during integration. |
 
 ## Remaining MOB decisions

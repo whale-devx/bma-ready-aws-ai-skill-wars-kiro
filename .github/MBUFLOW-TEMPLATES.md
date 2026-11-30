@@ -19,7 +19,7 @@ Status: **manual templates for the preparation repository.** These are manual Gi
 | 04 Integration gate | U004-03 | Accept four unit revisions and test real end-to-end behavior; report to MOB. |
 | 05 Demo / submission | DEMO-01..04 | Verify card-specific artifact and submission evidence. |
 
-Use original card titles/IDs, e.g. `[U002-01] สกัดข้อเท็จจริงและเลือกคำถามติดตามจากภาษาไทย`. Search open AND closed issues before creating one; record the real issue link in the existing backlog. Card IDs are not GitHub issue numbers. Use the existing 16 cards, not an extra set of 16 generated issues or an extra issue for every unit. Do not treat the four helper ticket stubs as additional backlog. The current policy's four-ticket-per-intent limit applies to helper creation; this guide does not authorize that helper.
+Use original card titles/IDs, e.g. `[U002-01] Extract facts and choose follow-up questions from Thai input`. Search open AND closed issues before creating one; record the real issue link in the existing backlog. Card IDs are not GitHub issue numbers. Use the existing 16 cards, not an extra set of 16 generated issues or an extra issue for every unit. Do not treat the four helper ticket stubs as additional backlog. The current policy's four-ticket-per-intent limit applies to helper creation; this guide does not authorize that helper.
 
 ## Operational rules
 
