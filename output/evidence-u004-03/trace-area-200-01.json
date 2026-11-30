@@ -1,0 +1,129 @@
+{
+  "requestId": "bd04f675-4e45-447d-8604-326525802b27",
+  "steps": [
+    {
+      "step": "classify",
+      "status": "ok",
+      "durationMs": 10403,
+      "counts": {},
+      "ids": [
+        "food-premises-license"
+      ]
+    },
+    {
+      "step": "retrieve",
+      "status": "ok",
+      "durationMs": 4,
+      "counts": {
+        "rules": 17,
+        "applicable": 11
+      },
+      "ids": [
+        "rule-eh0206-thai-id-card",
+        "rule-eh0206-application-form",
+        "rule-eh0206-name-change-certificate",
+        "rule-eh0206-house-registration-applicant",
+        "rule-eh0206-house-registration-premises",
+        "rule-eh0206-food-hygiene-training",
+        "rule-eh0206-premises-right-evidence",
+        "rule-eh0206-medical-certificate",
+        "rule-eh0206-location-sketch-map",
+        "rule-eh0206-premises-plan-or-photos",
+        "rule-eh0206-land-use-notice",
+        "gb-eh0206-cond",
+        "gb-eh0206-chan",
+        "gb-eh0206-doc-01",
+        "gb-eh0206-doc-04",
+        "gb-eh0206-doc-05",
+        "gb-eh0206-doc-06",
+        "gb-eh0206-doc-07",
+        "gb-eh0206-doc-11",
+        "gb-eh0206-doc-13",
+        "gb-eh0206-doc-15",
+        "gb-eh0206-doc-16",
+        "gb-eh0206-doc-17",
+        "gb-eh0206-doc-09",
+        "hd-flow-2022-step3",
+        "rg-2026-food-premises-amend-2"
+      ]
+    },
+    {
+      "step": "analyze",
+      "status": "ok",
+      "durationMs": 0,
+      "counts": {
+        "declared": 0,
+        "missing": 0
+      },
+      "ids": []
+    },
+    {
+      "step": "decide",
+      "status": "ok",
+      "durationMs": 0,
+      "counts": {
+        "items": 11
+      },
+      "ids": [
+        "needs_information",
+        "data_partial",
+        "evidence_unreviewed",
+        "form_pending:form-eh0206-application",
+        "unconfirmed:thai-id-card",
+        "unconfirmed:application-form",
+        "unconfirmed:house-registration-applicant",
+        "unconfirmed:house-registration-premises",
+        "unconfirmed:food-hygiene-training",
+        "unconfirmed:premises-right-evidence",
+        "unconfirmed:medical-certificate",
+        "unconfirmed:location-sketch-map",
+        "unconfirmed:premises-plan-or-photos",
+        "unconfirmed:land-use-notice"
+      ]
+    },
+    {
+      "step": "generate",
+      "status": "ok",
+      "durationMs": 17175,
+      "counts": {
+        "explanations": 11
+      },
+      "ids": []
+    },
+    {
+      "step": "validate",
+      "status": "ok",
+      "durationMs": 0,
+      "counts": {
+        "checklist": 11,
+        "sources": 11
+      },
+      "ids": [
+        "gb-eh0206-doc-01",
+        "gb-eh0206-doc-04",
+        "gb-eh0206-doc-05",
+        "gb-eh0206-doc-06",
+        "gb-eh0206-doc-07",
+        "gb-eh0206-doc-11",
+        "gb-eh0206-doc-13",
+        "gb-eh0206-doc-15",
+        "gb-eh0206-doc-16",
+        "gb-eh0206-doc-17",
+        "gb-eh0206-doc-09"
+      ]
+    }
+  ],
+  "kiroCalls": 2,
+  "kiro": [
+    {
+      "stage": "classify",
+      "outcome": "ok",
+      "durationMs": 10403
+    },
+    {
+      "stage": "explain",
+      "outcome": "ok",
+      "durationMs": 17173
+    }
+  ]
+}
